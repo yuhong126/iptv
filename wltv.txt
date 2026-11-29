@@ -375,22 +375,6 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 
 
 江苏,#genre#
-江苏综艺,rtsp://112.86.202.37:554/JSBC_iptv/C10000225@JSBC&socks5://36.154.127.230:10006
-江苏综艺,rtsp://157.0.143.37:554/JSBC_iptv/C10000225@JSBC&socks5://36.154.127.230:10006
-江苏城市,rtsp://112.86.202.37:554/JSBC_iptv/C10000224@JSBC&socks5://36.154.127.230:10006
-江苏城市,rtsp://157.0.143.37:554/JSBC_iptv/C10000224@JSBC&socks5://36.154.127.230:10006
-江苏影视,rtsp://112.86.202.37:554/JSBC_iptv/C10000227@JSBC&socks5://36.154.127.230:10006
-江苏影视,rtsp://157.0.143.37:554/JSBC_iptv/C10000227@JSBC&socks5://36.154.127.230:10006
-江苏体育休闲,rtsp://112.86.202.37:554/JSBC_iptv/C10000226@JSBC&socks5://36.154.127.230:10006
-江苏体育休闲,rtsp://157.0.143.37:554/JSBC_iptv/C10000226@JSBC&socks5://36.154.127.230:10006
-江苏教育,rtsp://112.86.202.37:554/JSBC_iptv/C10000231@JSBC&socks5://36.154.127.230:10006
-江苏教育,rtsp://157.0.143.37:554/JSBC_iptv/C10000231@JSBC&socks5://36.154.127.230:10006
-江苏新闻,rtsp://112.86.202.37:554/JSBC_iptv/C10000229@JSBC&socks5://36.154.127.230:10006
-江苏新闻,rtsp://157.0.143.37:554/JSBC_iptv/C10000229@JSBC&socks5://36.154.127.230:10006
-优漫卡通,rtsp://112.86.202.37:554/JSBC_iptv/C10000228@JSBC&socks5://36.154.127.230:10006
-优漫卡通,rtsp://157.0.143.37:554/JSBC_iptv/C10000228@JSBC&socks5://36.154.127.230:10006
-
-
 江苏城市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=3
 江苏综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=4
 江苏影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=5
