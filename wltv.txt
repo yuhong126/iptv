@@ -153,6 +153,7 @@ CETV-4,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227192/in
 厦门卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221226781/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 海峡卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227198/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 三沙卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227172/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+康巴卫视,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227629/index.m3u8&socks5://112.193.99.220:10101
 康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561
 康巴卫视,http://39.135.55.105:6610/PLTV/88888888/224/3221225856/index.m3u8?servicetype=1
 延边卫视,https://srs.iyb983.cn/video/CYS/index.m3u8
@@ -389,12 +390,22 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 优漫卡通,rtsp://112.86.202.37:554/JSBC_iptv/C10000228@JSBC&socks5://36.154.127.230:10006
 优漫卡通,rtsp://157.0.143.37:554/JSBC_iptv/C10000228@JSBC&socks5://36.154.127.230:10006
 
+
+江苏城市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=3
+江苏综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=4
+江苏影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=5
+江苏新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=6
+江苏教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=7
+江苏体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=8
+优漫卡通,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=9
+江苏国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=10
+
 江苏综艺,webview://https://live.jstv.com/?channelId=663
 江苏新闻,webview://https://live.jstv.com/?channelId=668
 江苏城市,webview://https://live.jstv.com/?channelId=669
 江苏影视,webview://https://live.jstv.com/?channelId=664
 江苏教育,webview://https://live.jstv.com/?channelId=666
-江苏体育,webview://https://live.jstv.com/?channelId=665
+江苏体育休闲,webview://https://live.jstv.com/?channelId=665
 江苏国际,webview://https://live.jstv.com/?channelId=671
 优漫卡通,webview://https://live.jstv.com/?channelId=667
 
@@ -890,6 +901,10 @@ GRTN生活,webview://https://www.gdtv.cn/tvChannelDetail/102
 
 
 海南,#genre#
+海南少儿,http://111.29.9.33:6610/000000001000/4600001000000000112/1.m3u8?channel-id=bestzb&Contentid=4600001000000000112&livemode=1&stbId=3ab&socks5://198.176.52.245:10386
+海南新闻,http://111.29.9.33:6610/000000001000/4600001000000000111/1.m3u8?channel-id=bestzb&Contentid=4600001000000000111&livemode=1&stbId=3ab&socks5://198.176.52.245:10386
+海南社会与法,http://111.29.9.33:6610/000000001000/460000100000000057/1.m3u8?channel-id=bestzb&Contentid=460000100000000057&livemode=1&stbId=3ab&socks5://198.176.52.245:10386
+
 
 海南自贸,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=1
 海南新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=3
@@ -927,6 +942,16 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 
 四川,#genre#
+四川经济,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227415/index.m3u8&socks5://112.193.99.220:10101
+四川文旅体育,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227413/index.m3u8&socks5://112.193.99.220:10101
+四川新闻,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227411/index.m3u8&socks5://112.193.99.220:10101
+四川影视文艺,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227409/index.m3u8&socks5://112.193.99.220:10101
+四川科教,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227936/index.m3u8&socks5://112.193.99.220:10101
+四川妇儿,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227405/index.m3u8&socks5://112.193.99.220:10101
+四川乡村,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227403/index.m3u8&socks5://112.193.99.220:10101
+峨眉电影,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227942/index.m3u8&socks5://112.193.99.220:10101
+康巴卫视,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227629/index.m3u8&socks5://112.193.99.220:10101
+
 四川卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016553
 四川新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1844567123037646849
 四川经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016554
