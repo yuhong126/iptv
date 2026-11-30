@@ -8,6 +8,9 @@ CCTV3,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227256/ind
 CCTV4,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227225/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 
 
+CCTV4欧洲,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000071000000305577/main.m3u8&socks5://120.226.188.73:44230
+CCTV4美洲,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000071000000305581/main.m3u8&socks5://120.226.188.73:44230
+
 CCTV4欧洲,webview://https://tv.cctv.com/live/cctveurope/index.shtml
 CCTV4美洲,webview://https://tv.cctv.com/live/cctvamerica/
 
@@ -32,6 +35,19 @@ CCTV15,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221225818/in
 CCTV16,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227125/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CCTV16 4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CCTV17,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221226990/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+
+
+CCTV女性时尚,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244811/main.m3u8&socks5://120.226.188.73:44230
+CCTV央视文化精品,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244810/main.m3u8&socks5://120.226.188.73:44230
+CCTV世界地理,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244805/main.m3u8&socks5://120.226.188.73:44230
+CCTV兵器科技,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244796/main.m3u8&socks5://120.226.188.73:44230
+CCTV电视指南,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244797/main.m3u8&socks5://120.226.188.73:44230
+CCTV怀旧剧场,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244806/main.m3u8&socks5://120.226.188.73:44230
+CCTV第一剧场,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244808/main.m3u8&socks5://120.226.188.73:44230
+CCTV风云剧场,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244807/main.m3u8&socks5://120.226.188.73:44230
+CCTV风云音乐,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244809/main.m3u8&socks5://120.226.188.73:44230
+CCTV风云足球,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244800/main.m3u8&socks5://120.226.188.73:44230
+CCTV央视台球,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000091000000244803/main.m3u8&socks5://120.226.188.73:44230
 
 CCTV第一剧场,rtsp://118.212.169.134/PLTV/88888888/224/3221227225/10000100000000060000000000680077_0.smil&socks5://123.60.5.43:20002
 CCTV风云音乐,rtsp://118.212.169.134/PLTV/88888888/224/3221227226/10000100000000060000000000680078_0.smil&socks5://123.60.5.43:20002
@@ -353,6 +369,12 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 
 
 上海,#genre#
+上海都市,http://39.134.13.35:6610/000000001000/5000000010000018926/1.m3u8?channel-id=bestzb&Contentid=5000000010000018926&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+上海都市,http://39.134.13.35:6610/000000001000/2000000002000000012/1.m3u8?channel-id=hnbblive&Contentid=2000000002000000012&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+上海教育,http://39.134.13.35:6610/000000001000/5000000011000288019/1.m3u8?channel-id=bestzb&Contentid=5000000011000288019&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+上海新闻,http://39.134.13.35:6610/000000001000/2000000002000000005/1.m3u8?channel-id=hnbblive&Contentid=2000000002000000005&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+上海新闻,http://39.134.13.35:6610/000000001000/5000000011000031110/1.m3u8?channel-id=bestzb&Contentid=5000000011000031110&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+
 上海新闻,webview://https://live.kankanews.com/huikan?id=2
 上海都市,webview://https://live.kankanews.com/huikan?id=4
 第一财经,webview://https://live.kankanews.com/huikan?id=5
@@ -380,14 +402,6 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 江苏国际,webview://https://live.jstv.com/?channelId=671
 优漫卡通,webview://https://live.jstv.com/?channelId=667
 
-
-江苏城市,http://ikuai.sunjianwu.fun:8800/udp/239.49.8.107:8000
-江苏综艺,http://ikuai.sunjianwu.fun:8800/udp/239.49.8.108:8000
-江苏体育,http://ikuai.sunjianwu.fun:8800/udp/239.49.8.117:8000
-江苏影视,http://ikuai.sunjianwu.fun:8800/udp/239.49.8.118:8000
-优漫卡通,http://ikuai.sunjianwu.fun:8800/udp/239.49.8.119:8000
-江苏新闻,http://ikuai.sunjianwu.fun:8800/udp/239.49.8.120:8000
-江苏教育,http://ikuai.sunjianwu.fun:8800/udp/239.49.8.122:8000
 
 苏州新闻综合,https://live-auth.51kandianshi.com/szgd/csztv1.m3u8
 苏州社会经济,https://live-auth.51kandianshi.com/szgd/csztv2.m3u8
@@ -784,6 +798,13 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 湖南娱乐,http://218.77.84.102:85/tsfile/live/151/2007_1.m3u8?key=txiptv$湖南/永州/电信
 湖南教育,http://218.77.84.102:85/tsfile/live/156/2011_1.m3u8?key=txiptv$湖南/永州/电信
 
+长沙新闻,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000008000000047429/main.m3u8&socks5://120.226.188.73:44230
+长沙政法,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000008000000047430/main.m3u8&socks5://120.226.188.73:44230
+长沙政法,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000000000000020000000000182540/main.m3u8&socks5://120.226.188.73:44230
+长沙文旅,http://tvgslb.hn.chinamobile.com:8089/180000001002/32024050609475789931438327485597/main.m3u8&socks5://120.226.188.73:44230
+宁乡综合,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000088000000189333/main.m3u8&socks5://120.226.188.73:44230
+常德新闻,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000014000000153736/main.m3u8&socks5://120.226.188.73:44230
+常德新闻,http://gslbserv.taipan.hna.bcs.ottcn.com:8089/180000001002/00000001000000000014000000153736/main.m3u8&socks5://120.226.188.73:44230
 
 湖南卫视,http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8
 湖南经视,https://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNJSMPP360.m3u8
@@ -806,13 +827,31 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 洞头综合,http://l.cztvcloud.com/channels/lantian/SXdongtou1/720p.m3u8
 
 广东,#genre#
+
+广东珠江,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=44
+广东新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=45
+大湾区卫视海外版,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=46
+广东体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=47
+广东民生,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=48
+大湾区卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=51
+广东影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=53
+广东少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=54
+嘉佳卡通,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=66
+广东移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=74
+岭南戏曲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=15
+广东台经典剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=100
+GRTN生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=102
+
+
+
+
 广东4K超,webview://https://www.gdtv.cn/tvChannelDetail/16
 广东珠江,webview://https://www.gdtv.cn/tvChannelDetail/44
 广东新闻,webview://https://www.gdtv.cn/tvChannelDetail/45
 广东民生,webview://https://www.gdtv.cn/tvChannelDetail/48
 广东体育,webview://https://www.gdtv.cn/tvChannelDetail/47
 大湾区卫视,webview://https://www.gdtv.cn/tvChannelDetail/51
-大湾区卫视（海外版）,webview://https://www.gdtv.cn/tvChannelDetail/46
+大湾区卫视海外版,webview://https://www.gdtv.cn/tvChannelDetail/46
 广东影视,webview://https://www.gdtv.cn/tvChannelDetail/53
 广东少儿,webview://https://www.gdtv.cn/tvChannelDetail/54
 嘉佳卡通,webview://https://www.gdtv.cn/tvChannelDetail/66
@@ -1084,6 +1123,10 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 塔城3,http://218.84.35.38:3000/m3u8/live/tctv-3/index.m3u8
 
 电影,#genre#
+CHC家庭影院,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000050000000448840/main.m3u8&socks5://120.226.188.73:44230
+CHC影迷电影,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000050000000448841/main.m3u8&socks5://120.226.188.73:44230
+CHC动作电影,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000050000000448842/main.m3u8&socks5://120.226.188.73:44230
+
 CHC影迷电影,rtsp://118.212.169.134/PLTV/88888888/224/3221227215/10000100000000060000000000680163_0.smil&socks5://123.60.5.43:20002
 CHC家庭影院,rtsp://118.212.169.134/PLTV/88888888/224/3221227213/10000100000000060000000000680164_0.smil&socks5://123.60.5.43:20002
 CHC动作电影,rtsp://118.212.169.134/PLTV/88888888/224/3221227214/10000100000000060000000000680177_0.smil&socks5://123.60.5.43:20002
@@ -1117,6 +1160,49 @@ CHC影迷电影,http://183.237.95.108:9901/tsfile/live/1008_1.m3u8?key=txiptv&pl
 CHC动作电影,http://183.237.95.108:9901/tsfile/live/1006_1.m3u8?key=txiptv&playlive=0&authid=0
 CHC家庭影院,http://183.237.95.108:9901/tsfile/live/1007_1.m3u8?key=txiptv&playlive=0&authid=0
 
+iHOT,#genre#
+爱院线,http://39.134.13.35:6610/000000001000/2000000004000000034/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000034&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱院线,http://39.134.13.35:6610/000000001000/6000000006000030630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000030630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱体育,http://39.134.13.35:6610/000000001000/2000000004000000060/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000060&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱体育,http://39.134.13.35:6610/000000001000/6000000006000290630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000290630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱动漫,http://39.134.13.35:6610/000000001000/6000000006000280630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000280630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱动漫,http://39.134.13.35:6610/000000001000/2000000004000000059/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000059&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱历史,http://39.134.13.35:6610/000000001000/2000000004000000046/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000046&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱历史,http://39.134.13.35:6610/000000001000/6000000006000150630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000150630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱喜剧,http://39.134.13.35:6610/000000001000/6000000006000010630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000010630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱喜剧,http://39.134.13.35:6610/000000001000/2000000004000000032/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000032&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱奇谈,http://39.134.13.35:6610/000000001000/2000000004000000058/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000058&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱奇谈,http://39.134.13.35:6610/000000001000/6000000006000270630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000270630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱幼教,http://39.134.13.35:6610/000000001000/2000000004000000049/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000049&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱幼教,http://39.134.13.35:6610/000000001000/6000000006000180630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000180630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱悬疑,http://39.134.13.35:6610/000000001000/6000000006000050630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000050630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱悬疑,http://39.134.13.35:6610/000000001000/2000000004000000036/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000036&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱旅行,http://39.134.13.35:6610/000000001000/6000000006000250630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000250630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱旅行,http://39.134.13.35:6610/000000001000/2000000004000000056/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000056&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱浪漫,http://39.134.13.35:6610/000000001000/2000000004000000035/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000035&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱浪漫,http://39.134.13.35:6610/000000001000/6000000006000040630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000040630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱玩具,http://39.134.13.35:6610/000000001000/2000000004000000053/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000053&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱玩具,http://39.134.13.35:6610/000000001000/6000000006000220630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000220630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱科学,http://39.134.13.35:6610/000000001000/6000000006000160630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000160630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱科学,http://39.134.13.35:6610/000000001000/2000000004000000047/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000047&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱科幻,http://39.134.13.35:6610/000000001000/2000000004000000033/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000033&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱科幻,http://39.134.13.35:6610/000000001000/6000000006000020630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000020630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱谍战,http://39.134.13.35:6610/000000001000/6000000006000070630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000070630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱谍战,http://39.134.13.35:6610/000000001000/2000000004000000038/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000038&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱赛车,http://39.134.13.35:6610/000000001000/2000000004000000055/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000055&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+爱赛车,http://39.134.13.35:6610/000000001000/6000000006000240630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000240630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+
+求索,#genre#
+求索动物,http://39.134.13.35:6610/000000001000/6000000002000010046/1.m3u8?channel-id=wasusyt&Contentid=6000000002000010046&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+求索动物,http://39.134.13.35:6610/000000001000/2000000004000000009/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000009&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+求索生活,http://39.134.13.35:6610/000000001000/2000000004000000008/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000008&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+求索生活,http://39.134.13.35:6610/000000001000/6000000002000003382/1.m3u8?channel-id=wasusyt&Contentid=6000000002000003382&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+求索科学,http://39.134.13.35:6610/000000001000/2000000004000000011/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000011&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+求索科学,http://39.134.13.35:6610/000000001000/6000000002000032344/1.m3u8?channel-id=wasusyt&Contentid=6000000002000032344&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+求索纪录,http://39.134.13.35:6610/000000001000/6000000002000032052/1.m3u8?channel-id=wasusyt&Contentid=6000000002000032052&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+求索纪录,http://39.134.13.35:6610/000000001000/2000000004000000010/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000010&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+探索纪录,http://39.134.13.35:6610/000000001000/5359008697329269813/1.m3u8?channel-id=wasusyt&Contentid=5359008697329269813&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+探索纪录,http://39.134.13.35:6610/000000001000/2000000004000000007/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000007&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
 
 
 少儿卡通,#genre#
