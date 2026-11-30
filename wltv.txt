@@ -828,23 +828,6 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 
 广东,#genre#
 
-广东珠江,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=44
-广东新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=45
-大湾区卫视海外版,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=46
-广东体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=47
-广东民生,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=48
-大湾区卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=51
-广东影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=53
-广东少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=54
-嘉佳卡通,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=66
-广东移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=74
-岭南戏曲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=15
-广东台经典剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=100
-GRTN生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/gdtv.js?id=102
-
-
-
-
 广东4K超,webview://https://www.gdtv.cn/tvChannelDetail/16
 广东珠江,webview://https://www.gdtv.cn/tvChannelDetail/44
 广东新闻,webview://https://www.gdtv.cn/tvChannelDetail/45
