@@ -761,6 +761,15 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 
 
 山东,#genre#
+山东齐鲁,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=qlpd
+山东新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=ggpd
+山东农科,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=nkpd
+山东少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=sepd
+山东体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=typd
+山东文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=yspd
+山东生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=shpd
+山东综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=zypd
+
 山东齐鲁,webview://https://v.iqilu.com/live/qlpd/
 山东新闻,webview://https://v.iqilu.com/live/ggpd/
 山东农科,webview://https://v.iqilu.com/live/nkpd/
