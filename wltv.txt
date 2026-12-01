@@ -792,6 +792,11 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 
 
 河北,#genre#
+河北经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=jjsh
+河北都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbds
+河北文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbwl
+河北少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbse
+河北农民,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbnm
 
 河北经济,webview://https://www.hebtv.com/19/19js/st/xdszb/index.shtml?index=1
 河北都市,webview://https://www.hebtv.com/19/19js/st/xdszb/index.shtml?index=2
