@@ -381,20 +381,19 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 延边汉语综合,https://srs.iyb983.cn/video/ybtv2/index.m3u8
 
 黑龙江,#genre#
-
-黑龙江农业,http://39.135.133.170/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226242/index.m3u8&socks5://111.43.114.137:1080
-黑龙江影视,http://39.135.133.170/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226298/index.m3u8&socks5://111.43.114.137:1080
-黑龙江都市,http://39.135.133.170/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226301/index.m3u8&socks5://111.43.114.137:1080
-黑龙江新闻,http://39.135.133.170/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226368/index.m3u8&socks5://111.43.114.137:1080
-黑龙江少儿,http://39.135.133.170/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226371/index.m3u8&socks5://111.43.114.137:1080
-黑龙江文体,http://39.135.133.170/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226424/index.m3u8&socks5://111.43.114.137:1080
-
-
 黑龙江影视,https://idclive.hljtv.com:4430/live/hljys_hd.m3u8
 黑龙江文体,https://idclive.hljtv.com:4430/live/hljwy_hd.m3u8
 黑龙江新闻,https://idclive.hljtv.com:4430/live/hljxw_hd.m3u8
 黑龙江都市,https://idclive.hljtv.com:4430/live/dushi_hd.m3u8
 黑龙江农业,https://idclive.hljtv.com:4430/live/hljgg_hd.m3u8
+
+黑龙江影视,http://39.135.133.158/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226298/index.m3u8&socks5://111.43.114.137:1080
+黑龙江新闻,http://39.135.133.180/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226330/index.m3u8&socks5://111.43.114.137:1080
+黑龙江文体,http://39.135.133.157/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226239/index.m3u8&socks5://111.43.114.137:1080
+黑龙江都市,http://39.135.133.169/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226301/index.m3u8&socks5://111.43.114.137:1080
+黑龙江农业,http://39.135.133.158/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226242/index.m3u8&socks5://111.43.114.137:1080
+黑龙江少儿,http://39.135.133.172/ottrrs.hl.chinamobile.com/PLTV/88888888/224/3221226304/index.m3u8&socks5://111.43.114.137:1080
+
 
 黑龙江都市,webview://https://www.hljtv.com/live/folder419/
 黑龙江影视,webview://https://www.hljtv.com/live/folder425/
