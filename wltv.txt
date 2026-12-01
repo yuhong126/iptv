@@ -62,6 +62,20 @@ CCTV兵器科技,rtsp://118.212.169.134/PLTV/88888888/224/3221227216/10000100000
 
 
 
+CCTV第一剧场,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.184:5140
+CCTV风云剧场,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.183:5140
+CCTV风云足球,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.176:5140
+CCTV风云音乐,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.185:5140
+CCTV世界地理,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.179:5140
+CCTV怀旧剧场,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.182:5140
+CCTV兵器科技,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.178:5140
+CCTV女性时尚,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.180:5140
+CCTV高尔夫网球,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.181:5140
+CCTV央视台球,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.177:5140
+CCTV文化精品,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.186:5140
+
+
+
 
 CCTV电视指南,http://hsza.f3322.net:4000/rtp/238.1.79.53:4560
 CCTV兵器科技,http://hsza.f3322.net:4000/rtp/238.1.79.56:4584
@@ -109,6 +123,7 @@ CETV-2,rtsp://61.135.88.136/PLTV/88888892/224/3221226067/10000100000000060000000
 CETV-4,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227192/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CETV-1,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227067/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CETV-4,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227192/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 
 重温经典,http://8.138.7.223/tv/cwjd.php
 
@@ -193,6 +208,10 @@ CCTV16 4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162
 凤凰中文,http://39.135.140.104:6610/PLTV/88888888/224/3221226248/1/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 凤凰资讯,http://39.135.140.104:6610/PLTV/88888888/224/3221226274/1/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 凤凰香港,http://39.135.140.104:6610/PLTV/88888888/224/3221226251/1/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
+
+
+凤凰资讯,http://e1.woc.iiiya.cn:18888/rtp/239.61.2.183:9086
+凤凰中文,http://e1.woc.iiiya.cn:18888/rtp/239.61.2.184:9092
 
 
 凤凰中文,http://221.7.175.154:8445/tsfile/live/1020_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -283,6 +302,7 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 
 
 山西,#genre#
+
 山西卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=0
 黄河电视台,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=1
 山西经济与科技,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=2
@@ -310,6 +330,14 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 
 
 内蒙古,#genre#
+内蒙古蒙古语,http://tv.zhangzp.top:4022/udp/239.125.1.66:5000
+内蒙古卫视,http://tv.zhangzp.top:4022/udp/239.125.1.59:5000
+内蒙古经济,http://tv.zhangzp.top:4022/udp/239.125.1.74:4120
+内蒙古文体,http://tv.zhangzp.top:4022/udp/239.125.1.72:4120
+内蒙古农牧,http://tv.zhangzp.top:4022/udp/239.125.1.73:4120
+内蒙古新闻,http://tv.zhangzp.top:4022/udp/239.125.1.70:4120
+内蒙古蒙语,http://tv.zhangzp.top:4022/udp/239.125.1.71:4120
+内蒙古少儿,http://tv.zhangzp.top:4022/udp/239.125.1.69:4120
 
 内蒙古卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgws
 内蒙古蒙语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgmyws
@@ -387,6 +415,19 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 五星体育,http://39.134.13.35:6610/000000001000/5000000010000017540/1.m3u8?channel-id=bestzb&Contentid=5000000010000017540&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
 第一财经,http://39.134.13.35:6610/000000001000/2000000002000000004/1.m3u8?channel-id=hnbblive&Contentid=2000000002000000004&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
 第一财经,http://39.134.13.35:6610/000000001000/5000000010000027146/1.m3u8?channel-id=bestzb&Contentid=5000000010000027146&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
+
+上海都市,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.53:5140
+上海新闻,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.57:5140
+上海教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.63:5140
+
+五星体育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.58:5140
+第一财经,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.65:5140
+
+
+上海都市,http://www.yyf1991.top:9999/rtp/233.18.204.53:5140
+五星体育,http://www.yyf1991.top:9999/rtp/233.18.204.58:5140
+上海新闻,http://www.yyf1991.top:9999/rtp/233.18.204.57:5140
+
 
 哈哈炫动,http://39.134.13.35:6610/000000001000/5000000011000031123/1.m3u8?channel-id=bestzb&Contentid=5000000011000031123&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
 哈哈炫动,http://39.134.13.35:6610/000000001000/5000000005000031641/1.m3u8?channel-id=bestzb&Contentid=5000000005000031641&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
@@ -781,6 +822,12 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 
 
 湖北,#genre#
+湖北综合,http://www.zyhfm.com:8088/rtp/239.69.1.42:9892
+湖北垄上,http://www.zyhfm.com:8088/rtp/239.69.1.43:9898
+湖北影视,http://www.zyhfm.com:8088/rtp/239.69.1.204:10866
+湖北教育,http://www.zyhfm.com:8088/rtp/239.69.1.206:10878
+湖北经视,http://www.zyhfm.com:8088/rtp/239.69.1.41:9886
+
 湖北卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbws
 湖北经视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbjs
 湖北综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbzh
@@ -853,6 +900,36 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 洞头综合,http://l.cztvcloud.com/channels/lantian/SXdongtou1/720p.m3u8
 
 广东,#genre#
+
+广东珠江,http://linlian123.top:4022/udp/239.77.0.1:5146
+广东新闻,http://linlian123.top:4022/udp/239.77.0.173:5146
+广东民生,http://linlian123.top:4022/udp/239.77.0.225:5146
+广东体育,http://linlian123.top:4022/udp/239.77.0.112:5146
+广东经济科教,http://linlian123.top:4022/udp/239.77.0.85:5146
+广东影视,http://linlian123.top:4022/udp/239.77.0.217:5146
+广东少儿,http://linlian123.top:4022/udp/239.77.0.250:5146
+大湾区卫视,http://linlian123.top:4022/udp/239.77.0.215:5146
+
+
+广州综合,http://linlian123.top:4022/udp/239.253.43.71:5146
+广州新闻,http://linlian123.top:4022/udp/239.253.43.72:5146
+广州影视,http://linlian123.top:4022/udp/239.253.43.73:5146
+广州法治,http://linlian123.top:4022/udp/239.253.43.74:5146
+广州竞赛,http://linlian123.top:4022/udp/239.253.43.75:5146
+
+
+深圳都市,http://linlian123.top:4022/udp/239.77.1.176:5146
+深圳都市,http://linlian123.top:4022/udp/239.77.1.124:5146
+
+深圳电视剧,http://linlian123.top:4022/udp/239.77.1.177:5146
+深圳电视剧,http://linlian123.top:4022/udp/239.77.1.125:5146
+
+深圳财经,http://linlian123.top:4022/udp/239.77.1.242:5146
+深圳娱乐,http://linlian123.top:4022/udp/239.77.1.243:5146
+深圳少儿,http://linlian123.top:4022/udp/239.77.1.244:5146
+深圳公共,http://linlian123.top:4022/udp/239.77.1.178:5146
+深圳公共,http://linlian123.top:4022/udp/239.77.1.126:5146
+
 
 广东4K超,webview://https://www.gdtv.cn/tvChannelDetail/16
 广东珠江,webview://https://www.gdtv.cn/tvChannelDetail/44
@@ -945,6 +1022,18 @@ CQTV新农村,http://home.scanflove.com:7788/rtp/235.254.198.186:7980$重庆cmc3
 CQTV社会与法,http://home.scanflove.com:7788/rtp/235.254.196.210:1112$重庆cmc3+
 CQTV红叶,http://home.scanflove.com:7788/rtp/235.254.196.215:1132$重庆cmc3+
 CQTV汽摩,http://home.scanflove.com:7788/rtp/235.254.196.221:1156$重庆cmc3+
+
+
+CQTV新闻,http://113.205.167.22:8003/udp/225.0.4.188:7980
+CQTV影视剧,http://113.205.167.22:8003/udp/225.0.4.192:7980
+CQTV新农村,http://113.205.167.22:8003/udp/225.0.4.189:7980
+CQTV少儿,http://113.205.167.22:8003/udp/225.0.4.191:7980
+CQTV社会与法,http://113.205.167.22:8003/udp/225.0.4.190:7980
+CQTV红叶,http://113.205.167.22:8003/udp/225.0.4.193:7980
+CQTV红岩文化,http://113.205.167.22:8003/udp/225.0.4.196:7980
+CQTV汽摩,http://113.205.167.22:8003/udp/225.0.4.195:7980
+CQTV移动,http://113.205.167.22:8003/udp/225.0.4.215:7980
+CQTV文体娱乐,http://113.205.167.22:8003/udp/225.0.4.194:7980
 
 CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0
 璧山综合,http://222.179.42.129:8181/hls1.m3u8
@@ -1139,6 +1228,10 @@ CHC动作电影,http://tvgslb.hn.chinamobile.com:8089/180000001002/0000000100000
 CHC影迷电影,rtsp://118.212.169.134/PLTV/88888888/224/3221227215/10000100000000060000000000680163_0.smil&socks5://123.60.5.43:20002
 CHC家庭影院,rtsp://118.212.169.134/PLTV/88888888/224/3221227213/10000100000000060000000000680164_0.smil&socks5://123.60.5.43:20002
 CHC动作电影,rtsp://118.212.169.134/PLTV/88888888/224/3221227214/10000100000000060000000000680177_0.smil&socks5://123.60.5.43:20002
+
+CHC影迷电影,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.175:5140
+CHC家庭影院,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.173:5140
+CHC动作电影,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.174:5140
 
 CHC家庭影院,http://lysj.aylzline.top:8899/rtp/225.1.2.214:11422
 CHC动作电影,http://lysj.aylzline.top:8899/rtp/225.1.2.215:11428
