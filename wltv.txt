@@ -170,7 +170,6 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 厦门卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221226781/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 海峡卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227198/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 三沙卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227172/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-康巴卫视,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227629/index.m3u8&socks5://112.193.99.220:10101
 康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561
 康巴卫视,http://39.135.55.105:6610/PLTV/88888888/224/3221225856/index.m3u8?servicetype=1
 延边卫视,https://srs.iyb983.cn/video/CYS/index.m3u8
@@ -712,9 +711,10 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 
 南昌新闻,http://39.135.140.104:6610/PLTV/88888888/224/3221226382/1/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 南昌都市,http://39.135.140.104:6610/PLTV/88888888/224/3221226385/1/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
+九江新闻,http://hwrr.jx.chinamobile.com:8080/PLTV/88888888/224/3221226417/01.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 九江公共,http://hwrr.jx.chinamobile.com:8080/PLTV/88888888/224/3221226420/01.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 九江教育,http://hwrr.jx.chinamobile.com:8080/PLTV/88888888/224/3221226423/01.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
-九江新闻,http://hwrr.jx.chinamobile.com:8080/PLTV/88888888/224/3221226417/01.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
+
 
 赣州新闻,http://hwrr.jx.chinamobile.com:8080/PLTV/88888888/224/3221226408/01.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 赣州公共,http://hwrr.jx.chinamobile.com:8080/PLTV/88888888/224/3221226412/01.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
@@ -731,14 +731,14 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 江西移动电视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=6
 江西陶瓷,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=7
 
-九江一套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=0
-九江二套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=1
-九江三套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=2
+九江新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=0
+九江公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=1
+九江教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=2
 
 
 南昌新闻,webview://https://www.nctv.net.cn/live?channel=1
 南昌都市,webview://https://www.nctv.net.cn/live?channel=2
-南昌资讯,webview://https://www.nctv.net.cn/live?channel=3
+
 彭泽,https://play-a2.quklive.com:443/live/1775529353213333.m3u8
 
 南昌航空大学,http://iptv.nchu.edu.cn/hls/nchuhd.m3u8
@@ -942,6 +942,26 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 深圳少儿,http://linlian123.top:4022/udp/239.77.1.244:5146
 深圳公共,http://linlian123.top:4022/udp/239.77.1.178:5146
 深圳公共,http://linlian123.top:4022/udp/239.77.1.126:5146
+
+广东卫视4K,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=2567
+广东卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1182
+广东珠江,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1183
+大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
+广东4K超高清,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1198
+广东新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1186
+广东体育,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1184
+广东民生,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1185
+广东影视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1199
+嘉佳卡通,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1187
+大湾区卫视海外版,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1191
+广东少儿,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1200
+广东移动,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=2463
+岭南戏曲,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=2510
+广州综合,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1175
+广州新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1176
+
+
+
 
 
 广东4K超,webview://https://www.gdtv.cn/tvChannelDetail/16
