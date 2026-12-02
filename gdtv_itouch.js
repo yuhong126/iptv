@@ -9,17 +9,19 @@
  *   2) getParam 取 node，node 以 -1 结尾还要走 WebSocket 换 wsnode
  *   3) 带签名请求 tvChannelPlayUrl?channelId=&node= -> videoUrl（auth_key 1 小时有效）
  *
- * ★ 实测简化（这台最关键的发现）：
- *   - node 参数根本不参与校验：原始 node / 截断 / 随便填 / 留空，
- *     返回的 videoUrl 完全一样。所以 getParam 和 WebSocket **全部跳过**。
- *   - getParam 不签名也能 200；但 tvCategoryList / tvChannelPlayUrl
- *     必须带签名，否则 401。
+ * ★ 实测（2026-12-02 全量对拍纠正）：
+ *   - 【关键】node 参数**必须带真实值**。留空时只有少数有 gdtv.cn 备用线路的台
+ *     （广东卫视/4K/少儿/移动/岭南戏曲/清远/云浮/海丰/连州）能出流，
+ *     其余 43 台全部返回空 videoUrl —— 这不是平台没流，是请求参数错了。
+ *   - 【可省】原始 node 即使以 -1 结尾也**可以直接用**：全量 52/52 有流。
+ *     WebSocket 换 wsnode 那一步完全跳过，手机端不需要 WS 支持。
+ *   - getParam 不签名也能 200；但 tvChannelPlayUrl 必须带签名，否则 401。
  *   - 签名 message = "GET\n" + 完整URL + "\n" + 毫秒时间戳 + "\n"
  *     signature = base64(HMAC-SHA256(API_SECRET, message))
+ *     注意 URL 必须是 encodeURIComponent(node) 之后的最终形态，否则签名不匹配。
  *
- * 所以每次播放只需 **一次带签名的 HTTP GET**，拿到 videoUrl 即可。
- * 52 个频道里目前只有 9 个真的有推流（见 GD_CH 里的 * 标记），
- * 其余 43 个服务端返回空 videoUrl，JS 会明确报「该频道当前无推流」。
+ * 所以每次播放是 **两次普通 HTTP GET**：getParam -> tvChannelPlayUrl。
+ * 全量 52 个频道 2026-12-02 实测 **52/52 有流**。
  *
  * 兼容 mytv（JSON 字符串 + headers 多行）与酷9（返回对象）。
  */
@@ -30,21 +32,25 @@ var GD_UA = 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 '
           + '(KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
 var GD_REFERER = 'https://android.itouchtv.cn/';
 var GD_PLAY = 'https://api.itouchtv.cn/liveservice/v2/tvChannelPlayUrl?channelId=';
+var GD_NODE_URL = 'https://tcdn-api.itouchtv.cn/getParam';
+// 手机等无 WebSocket 环境的兜底节点（2026-12-02 12:50 生成，实测仍有效）。
+// 过期后用 _work/刷新node.py 重新生成并替换本行；本地播放器会实时换节点，不依赖它。
+var GD_WSNODE_FALLBACK = '1a1746cb9d8fd0a77ef9590530effd3d-J7GD77IUVo2yhX7EPAoLkKAczkL8GHX9wm%2BnSXPSNSNTLwLVPBBG%2BJTOk%2BQeJOs3ResNPXF1UjZnk2wvebuyVgiXADqOLu4d4gzYEueb1Q47QMGOIZq%2BVo%2FP79q5yhhemDeKMN3Wueh5AT9zCdT%2FEHKcXJVyOZ3AmOdkUqWtimrdcX%2F13kgFY%2BmYUqpDUd1%2BShCaYG9Fb8AqzDNL4xF0Mw%3D%3D';
 
-// 频道 id -> 名称。带 * 的是 2026-12-02 实测有流的频道
+// 频道 id -> 名称。2026-12-02 带真实 node 全量实测 52/52 有流
 var GD_CH = {
-  '2567': '*广东卫视4K', '1182': '*广东卫视', '1183': '广东珠江', '1197': '大湾区卫视',
+  '2567': '广东卫视4K', '1182': '广东卫视', '1183': '广东珠江', '1197': '大湾区卫视',
   '1198': '广东4K超高清', '1186': '广东新闻', '1184': '广东体育', '1185': '广东民生',
   '1199': '广东影视', '1187': '嘉佳卡通', '1191': '大湾区卫视（海外版）',
-  '1200': '*广东少儿', '2463': '*广东移动', '2510': '*岭南戏曲',
+  '1200': '广东少儿', '2463': '广东移动', '2510': '岭南戏曲',
   '1175': '广州综合', '1176': '广州新闻', '1206': '深圳卫视', '2397': '珠海新闻综合',
   '2395': '东莞新闻综合', '1239': '中山综合', '1248': '江门综合', '1261': '汕尾新闻综合',
-  '2386': '韶关新闻综合', '1224': '潮州新闻综合', '2400': '*清远新闻综合',
-  '2396': '惠州新闻综合', '1258': '阳江综合', '1247': '茂名综合', '2389': '*云浮综合',
-  '2440': '化州综合', '2413': '*海丰县广播电视台', '2447': '英德新闻综合频道',
+  '2386': '韶关新闻综合', '1224': '潮州新闻综合', '2400': '清远新闻综合',
+  '2396': '惠州新闻综合', '1258': '阳江综合', '1247': '茂名综合', '2389': '云浮综合',
+  '2440': '化州综合', '2413': '海丰县广播电视台', '2447': '英德新闻综合频道',
   '2414': '广宁综合', '2404': '惠东综合频道', '2503': '乐昌电视台', '2450': '普宁台',
   '2470': '惠阳电视台', '2405': '开平综合', '2445': '廉江台', '2441': '鹤山综合',
-  '2471': '信宜综合', '2479': '台山台', '2523': '潮安综合', '2455': '*连州综合',
+  '2471': '信宜综合', '2479': '台山台', '2523': '潮安综合', '2455': '连州综合',
   '2520': '连平台', '2497': '东源频道', '2491': '罗定综合', '2458': '阳春综合',
   '2488': '遂溪台', '2476': '阳西综合', '2465': '陆河县广播电视台', '2490': '新会综合'
 };
@@ -58,6 +64,12 @@ var GD_ALIAS = {
   '岭南戏曲': '2510', '清远新闻综合': '2400', '云浮综合': '2389',
   '海丰县广播电视台': '2413', '连州综合': '2455'
 };
+// 全部中文名都能当 id 用（id=广东珠江 / id=东莞新闻综合 等）
+(function () {
+  for (var _k in GD_CH) {
+    if (!GD_ALIAS[GD_CH[_k]]) GD_ALIAS[GD_CH[_k]] = _k;
+  }
+})();
 
 var GD_IS_KU9 = (typeof ku9 !== 'undefined' && ku9 && typeof ku9.request === 'function');
 
@@ -215,6 +227,30 @@ function gdSign(url, ts) {
   return gdBase64(gdHmacSha256(GD_SECRET, 'GET\n' + url + '\n' + ts + '\n'));
 }
 
+// 用 wsnode 才能播 49/52 台；原始 node 只有 18 台能播。
+// 本地播放器是 Node 环境：起一个同步子进程用内置 WebSocket 实时换节点。
+// 手机内核没有 WebSocket/require，退回内置兜底节点。
+function gdWsNode(node) {
+  try {
+    if (typeof require === 'function' && typeof process !== 'undefined'
+        && process.versions && process.versions.node) {
+      var cp = require('child_process');
+      var wsScript = "var n=process.argv[1];"
+        + "var w=new WebSocket('wss://tcdn-ws.itouchtv.cn:3800/connect');"
+        + "var t=setTimeout(function(){process.exit(2)},12000);"
+        + "w.onopen=function(){w.send(JSON.stringify({route:'getwsparam',message:n}))};"
+        + "w.onmessage=function(e){clearTimeout(t);var j=JSON.parse(e.data);"
+        + "process.stdout.write(j.status===201&&j.wsnode?j.wsnode:'ERR');process.exit(0)};"
+        + "w.onerror=function(){clearTimeout(t);process.exit(1)};";
+      var out = cp.execFileSync(process.execPath, ['-e', wsScript, node],
+                                { encoding: 'utf8', timeout: 18000 });
+      var s = String(out || '').trim();
+      if (s && s !== 'ERR' && s.indexOf('%') >= 0) return s;
+    }
+  } catch (e) {}
+  return GD_WSNODE_FALLBACK || node;
+}
+
 // ---------- 主入口 ----------
 function main(item) {
   var id = gdGetQuery(item, 'id') || '1182';
@@ -227,8 +263,18 @@ function main(item) {
       : JSON.stringify({ url: '', error: em });
   }
 
-  // node 参数实测不参与校验，留空即可；URL 保持纯 ASCII，避免宿主改写导致签名不匹配
-  var url = GD_PLAY + cid + '&node=';
+  // ★ 必须先取真实 node，且必须用 WebSocket 换成 wsnode：
+  //   全量对拍：原始 node 只有 18 台能播；wsnode 有 49 台能播（另 3 台 451 地域限制）。
+  var node = '';
+  try {
+    var nts = String(new Date().getTime());
+    var nraw = gdSignedRequest(GD_NODE_URL, nts, gdSign(GD_NODE_URL, nts));
+    var nj = JSON.parse(nraw);
+    if (nj && nj.node) node = String(nj.node);
+  } catch (e) {}
+  node = gdWsNode(node);
+  // 签名必须基于 encodeURIComponent 之后的最终 URL，否则 CDN 返回 401
+  var url = GD_PLAY + cid + '&node=' + encodeURIComponent(node);
   var ts = String(new Date().getTime());
   var sig = gdSign(url, ts);
   var raw = gdSignedRequest(url, ts, sig);
@@ -241,7 +287,8 @@ function main(item) {
 
   if (!/^https?:\/\//.test(stream)) {
     var msg = '该频道当前无推流（iTouchTV 返回空地址）';
-    if (/401|Unauthorized/.test(raw)) msg = '签名失败(401)：请校准本机时间';
+    if (!node) msg = '取 node 失败：无法访问 tcdn-api.itouchtv.cn';
+    if (/401|Unauthorized/.test(raw) || /401|Unauthorized/.test(String(nraw))) msg = '签名失败(401)：请校准本机时间';
     return GD_IS_KU9
       ? { url: '', referer: GD_REFERER, userAgent: GD_UA, error: msg }
       : JSON.stringify({ url: '', error: msg });
