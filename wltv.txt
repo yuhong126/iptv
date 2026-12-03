@@ -177,6 +177,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 安多卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/adws.js?id=anduo
 人间卫视,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u8
 农林卫视,webview://http://live.snrtv.com/nl
+大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
 大湾区卫视,webview://https://www.gdtv.cn/tvChannelDetail/51
 
 4K频道,#genre#
@@ -449,6 +450,8 @@ TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive
 江苏体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=8
 优漫卡通,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=9
 江苏国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=10
+
+
 
 江苏综艺,webview://https://live.jstv.com/?channelId=663
 江苏新闻,webview://https://live.jstv.com/?channelId=668
@@ -1044,6 +1047,17 @@ GRTN生活,webview://https://www.gdtv.cn/tvChannelDetail/102
 
 
 重庆,#genre#
+CQTV新闻,http://www.smilehome.top:4022/udp/225.0.4.188:7980
+CQTV影视剧,http://www.smilehome.top:4022/udp/225.0.4.192:7980
+CQTV新农村,http://www.smilehome.top:4022/udp/225.0.4.189:7980
+CQTV少儿,http://www.smilehome.top:4022/udp/225.0.4.191:7980
+CQTV社会与法,http://www.smilehome.top:4022/udp/225.0.4.190:7980
+CQTV红叶,http://www.smilehome.top:4022/udp/225.0.4.193:7980
+CQTV红岩文化,http://www.smilehome.top:4022/udp/225.0.4.196:7980
+CQTV汽摩,http://www.smilehome.top:4022/udp/225.0.4.195:7980
+CQTV移动,http://www.smilehome.top:4022/udp/225.0.4.215:7980
+
+
 
 CQTV新闻,http://home.scanflove.com:7788/rtp/235.254.196.199:7980$重庆电信
 CQTV新闻,http://home.scanflove.com:7788/rtp/235.254.196.199:7980$重庆cmc3+
@@ -1056,17 +1070,6 @@ CQTV社会与法,http://home.scanflove.com:7788/rtp/235.254.196.210:1112$重庆c
 CQTV红叶,http://home.scanflove.com:7788/rtp/235.254.196.215:1132$重庆cmc3+
 CQTV汽摩,http://home.scanflove.com:7788/rtp/235.254.196.221:1156$重庆cmc3+
 
-
-CQTV新闻,http://113.205.167.22:8003/udp/225.0.4.188:7980
-CQTV影视剧,http://113.205.167.22:8003/udp/225.0.4.192:7980
-CQTV新农村,http://113.205.167.22:8003/udp/225.0.4.189:7980
-CQTV少儿,http://113.205.167.22:8003/udp/225.0.4.191:7980
-CQTV社会与法,http://113.205.167.22:8003/udp/225.0.4.190:7980
-CQTV红叶,http://113.205.167.22:8003/udp/225.0.4.193:7980
-CQTV红岩文化,http://113.205.167.22:8003/udp/225.0.4.196:7980
-CQTV汽摩,http://113.205.167.22:8003/udp/225.0.4.195:7980
-CQTV移动,http://113.205.167.22:8003/udp/225.0.4.215:7980
-CQTV文体娱乐,http://113.205.167.22:8003/udp/225.0.4.194:7980
 
 CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD5173881C62BD4ACAD0
 璧山综合,http://222.179.42.129:8181/hls1.m3u8
