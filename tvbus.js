@@ -27,9 +27,10 @@ function main(item) {
 
   var hls = mytv.tvbus('tvbus://' + id);
   if (!hls || hls.indexOf('http') !== 0) {
+    // 桥接失败时返回 ERR:<诊断>，把它显示出来定位根因
+    var diag = (hls || '空返回').substring(0, 160);
     return JSON.stringify({
-      error: 'TVBus 引擎未返回 HLS',
-      hint: '确认已装 TVBus 测试包；首次启动需 3~15 秒；P2P 无种子时也会失败'
+      error: 'TVBus 失败: ' + diag
     });
   }
 
