@@ -273,7 +273,7 @@ TVBS新闻,https://d2jc41c1shgcol.cloudfront.net/live/tvbsnewsqt/playlist.m3u8
 TVB亚洲武侠,http://cdn6.123.rr.kg/163189/yzwx
 TVB娱乐新闻台,http://cc.123.rr.kg/163189/ylxw
 TVB星河,http://cc.123.rr.kg/163189/tvbxh
-TVB星河2,http://cdn6.123.rr.kg/163189/tvbxh
+TVB星河,http://cdn6.123.rr.kg/163189/tvbxh
 三立新闻,https://d2jc41c1shgcol.cloudfront.net/live/iNEWS/playlist.m3u8
 东森新闻,https://d2jc41c1shgcol.cloudfront.net/live/EBCNews/playlist.m3u8
 中天新闻,https://d2jc41c1shgcol.cloudfront.net/live/CtiNEWS1/playlist.m3u8
@@ -283,7 +283,7 @@ TVB星河2,http://cdn6.123.rr.kg/163189/tvbxh
 台视新闻,http://38.64.72.148:80/hls/modn/list/4013/chunklist1.m3u8
 新唐人,https://ntd02.akamaized.net/HD-NY/tracks-v3a1/mono.m3u8
 无线新闻台,http://cc.123.rr.kg/163189/wxxw
-无线新闻台2,http://cdn6.123.rr.kg/163189/wxxwt
+无线新闻台,http://cdn6.123.rr.kg/163189/wxxwt
 民视新闻,https://d2jc41c1shgcol.cloudfront.net/live/ftvnewsqt/playlist.m3u8
 BBC World News,https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8
 
