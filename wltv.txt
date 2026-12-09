@@ -766,6 +766,9 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 江西移动电视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=6
 江西陶瓷,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=7
 
+南昌新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nctv.js?id=ncnews
+南昌都市,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nctv.js?id=nccity
+
 九江新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=0
 九江公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=1
 九江教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=2
