@@ -250,12 +250,8 @@ RHK35,http://120.234.44.98:18180/TV00000000000000000045@HHZT
 凤凰香港,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=hk
 
 
-
-翡翠台,http://183.237.95.108:9901/tsfile/live/1076_1.m3u8?key=txiptv&playlive=0&authid=0
-TVB明珠,http://183.237.95.108:9901/tsfile/live/1009_1.m3u8?key=txiptv&playlive=0&authid=0
 环球电视,http://utv1.hqtvzb.com:9999/hls/world.m3u8
 香港面包台,https://video.bread-tv.com:8091/hls-live24/online/index.m3u8
-香港C+,http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8
 生命电视,http://61.216.67.119:1935/lifetv/lifetv.stream/manifest.m3u8
 台湾|唯心WXTV2,http://61.216.67.119:1935/wxtv/wxtv.stream/playlist.m3u8
 生命电视,https://5ddce30eb4b55.streamlock.net/lifetv/lifetv.stream/playlist.m3u8
@@ -270,10 +266,6 @@ CNA,http://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_
 Hope,http://tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8
 NewsWorld,https://amg01076-lightning-amg01076c5-rakuten-us-1788.playouts.now.amagi.tv/playlist/amg01076-lightning-newsworld-rakutenus/playlist.m3u8
 TVBS新闻,https://d2jc41c1shgcol.cloudfront.net/live/tvbsnewsqt/playlist.m3u8
-TVB亚洲武侠,http://cdn6.123.rr.kg/163189/yzwx
-TVB娱乐新闻台,http://cc.123.rr.kg/163189/ylxw
-TVB星河,http://cc.123.rr.kg/163189/tvbxh
-TVB星河,http://cdn6.123.rr.kg/163189/tvbxh
 三立新闻,https://d2jc41c1shgcol.cloudfront.net/live/iNEWS/playlist.m3u8
 东森新闻,https://d2jc41c1shgcol.cloudfront.net/live/EBCNews/playlist.m3u8
 中天新闻,https://d2jc41c1shgcol.cloudfront.net/live/CtiNEWS1/playlist.m3u8
@@ -282,8 +274,6 @@ TVB星河,http://cdn6.123.rr.kg/163189/tvbxh
 台视HD,http://91.226.96.110:5555/TTV/index.m3u8
 台视新闻,http://38.64.72.148:80/hls/modn/list/4013/chunklist1.m3u8
 新唐人,https://ntd02.akamaized.net/HD-NY/tracks-v3a1/mono.m3u8
-无线新闻台,http://cc.123.rr.kg/163189/wxxw
-无线新闻台,http://cdn6.123.rr.kg/163189/wxxwt
 民视新闻,https://d2jc41c1shgcol.cloudfront.net/live/ftvnewsqt/playlist.m3u8
 BBC World News,https://vs-hls-push-ww-live.akamaized.net/x=4/i=urn:bbc:pips:service:bbc_news_channel_hd/t=3840/v=pv14/b=5070016/main.m3u8
 
@@ -295,7 +285,6 @@ RT News,https://rt-glb.rttv.com/dvr/rtnews/playlist_4500Kb.m3u8
 TBS Seoul,https://cdntv.tbs.seoul.kr/tbs/tbs_tv_web.smil/playlist.m3u8
 TRT World,https://tv-trtworld.medya.trt.com.tr/master_1080.m3u8
 WION,https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8
-半岛阿拉伯语,https://live-hls-web-aja.getaj.net/AJA/index.m3u8
 美国·彭博财经,https://liveprodusphoenixeast.akamaized.net/USPhx-HD/Channel-TX-USPhx-AWS-virginia-1/Source-USPhx-16k-1-s6lk2-BP-07-02-81ykIWnsMsg_live.m3u8
 联合国UNTV,https://cdnapi.kaltura.com/p/2503451/sp/250345100/playManifest/entryId/1_gb6tjmle/protocol/https/format/applehttp/a.m3u8
 韩·KoreaTV,https://hlive.ktv.go.kr/live/klive_h.stream/playlist.m3u8
@@ -1390,12 +1379,6 @@ iHOT,#genre#
 爱赛车,http://39.134.13.35:6610/000000001000/6000000006000240630/1.m3u8?channel-id=wasusyt&Contentid=6000000006000240630&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
 
 求索,#genre#
-求索动物,http://39.134.13.35:6610/000000001000/6000000002000010046/1.m3u8?channel-id=wasusyt&Contentid=6000000002000010046&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
-求索动物,http://39.134.13.35:6610/000000001000/2000000004000000009/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000009&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
-求索生活,http://39.134.13.35:6610/000000001000/2000000004000000008/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000008&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
-求索生活,http://39.134.13.35:6610/000000001000/6000000002000003382/1.m3u8?channel-id=wasusyt&Contentid=6000000002000003382&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
-求索科学,http://39.134.13.35:6610/000000001000/2000000004000000011/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000011&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
-求索科学,http://39.134.13.35:6610/000000001000/6000000002000032344/1.m3u8?channel-id=wasusyt&Contentid=6000000002000032344&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
 求索纪录,http://39.134.13.35:6610/000000001000/6000000002000032052/1.m3u8?channel-id=wasusyt&Contentid=6000000002000032052&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
 求索纪录,http://39.134.13.35:6610/000000001000/2000000004000000010/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000010&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
 探索纪录,http://39.134.13.35:6610/000000001000/5359008697329269813/1.m3u8?channel-id=wasusyt&Contentid=5359008697329269813&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
