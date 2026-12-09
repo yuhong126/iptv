@@ -15,6 +15,8 @@
  * 修复点：官网新增 PoW(x/ts/hash) 参数 + token/guid 变形签名；
  * 盐值表换成官网 xjtvs 前端当前在用的一套（60 组，含今日）。
  * 5 个在播频道实测 m3u8+TS 200（综艺/维语影视官网自身停播）。
+ * 2026-12-09 追加：静态盐表过期后会自动抓官网 bundle 解当天盐值，
+ * 「续期盐值表.bat」从必做降级为可选（官网混淆结构大改时仍需更新解码器）。
  * ============================================================ */
 
 var XJ_API = 'https://slstapi.xjtvs.com.cn/';
@@ -100,12 +102,159 @@ function xjDate(){
   var m = d.getUTCMonth()+1, day = d.getUTCDate();
   return d.getUTCFullYear()+'-'+(m<10?'0':'')+m+'-'+(day<10?'0':'')+day;
 }
-/* 按日期取盐值：命中当天；否则取 <= 今天的最近一条；再否则取第一条 */
+/* ---- 官网 bundle 动态解码：静态表过期时自动抓当天盐值 ---- */
+/* 计算混淆表达式：支持 parseInt(n(数字)) / n(数字) / 四则运算 / 括号 */
+function xjEvalObfExpr(src, S, PI){
+  var pos = 0;
+  function skip(){ while (pos < src.length && /\s/.test(src.charAt(pos))) pos++; }
+  function primary(){
+    skip();
+    if (src.charAt(pos) === '(') {
+      pos++;
+      var v = add();
+      skip();
+      if (src.charAt(pos) === ')') pos++;
+      return v;
+    }
+    var m = /^parseInt\(\s*([A-Za-z_$][\w$]*)\s*\(\s*(\d+)\s*\)\s*(?:,\s*\d+\s*)?\)/.exec(src.substring(pos));
+    if (m) { pos += m[0].length; return PI(S(parseInt(m[2],10))); }
+    m = /^([A-Za-z_$][\w$]*)\s*\(\s*(\d+)\s*\)/.exec(src.substring(pos));
+    if (m) { pos += m[0].length; return PI(S(parseInt(m[2],10))); }
+    m = /^\d+/.exec(src.substring(pos));
+    if (m) { pos += m[0].length; return parseInt(m[0],10); }
+    throw new Error('bad expr at ' + pos);
+  }
+  function unary(){
+    skip();
+    if (src.charAt(pos) === '-') { pos++; return -unary(); }
+    if (src.charAt(pos) === '+') { pos++; return unary(); }
+    return primary();
+  }
+  function mul(){
+    var v = unary();
+    while (true) {
+      skip();
+      var c = src.charAt(pos);
+      if (c === '*' || c === '/') { pos++; var r = unary(); v = (c === '*') ? v*r : v/r; }
+      else break;
+    }
+    return v;
+  }
+  function add(){
+    var v = mul();
+    while (true) {
+      skip();
+      var c = src.charAt(pos);
+      if (c === '+' || c === '-') { pos++; var r = mul(); v = (c === '+') ? v+r : v-r; }
+      else break;
+    }
+    return v;
+  }
+  return add();
+}
+
+/* 从官网前端 bundle 解出 [日期, random_string, random_number] 数组 */
+function xjDecodeSalt(bundle){
+  if (!bundle || bundle.indexOf('const S=jh;') < 0 || bundle.indexOf('const ms=') < 0) return null;
+  try {
+    var seg = bundle.substring(bundle.indexOf('const S=jh;'));
+    var fnMatch = /function\s+([A-Za-z_$][\w$]*)\s*\(\)\s*\{\s*const\s+t\s*=\s*\[/.exec(seg);
+    if (!fnMatch) return null;
+    var lb = seg.indexOf('[', fnMatch.index), depth = 0, le = -1;
+    for (var i=lb;i<seg.length;i++){
+      if (seg.charAt(i) === '[') depth++;
+      else if (seg.charAt(i) === ']') { depth--; if (depth === 0) { le = i; break; } }
+    }
+    if (le < 0) return null;
+    var arr = JSON.parse(seg.substring(lb, le+1));
+    var sAlias = /const\s+S\s*=\s*([A-Za-z_$][\w$]*)\s*;/.exec(seg);
+    if (!sAlias) return null;
+    var realFn = sAlias[1];
+    var jhMatch = new RegExp('function\\s+'+realFn+'\\s*\\([^)]*\\)\\s*\\{\\s*return\\s+\\w+\\s*=\\s*\\w+\\s*-\\s*(\\d+)').exec(seg);
+    if (!jhMatch) return null;
+    var BASE = parseInt(jhMatch[1],10);
+    function S(k){ return arr[k-BASE]; }
+    function PI(v){ var m = /^\s*(-?\d+)/.exec(''+v); return m ? parseInt(m[1],10) : 0; }
+    var rotMatch = /\(function\(t,e\)\{[\s\S]*?\}\)\(\s*([A-Za-z_$][\w$]*)\s*,\s*(\d+)\s*\)/.exec(seg);
+    if (!rotMatch) return null;
+    var TARGET = parseInt(rotMatch[2],10);
+    var rotHead = seg.indexOf('(function(t,e)');
+    var ifPos = seg.indexOf('if(', rotHead);
+    var eqPos = seg.indexOf('===e', ifPos);
+    if (ifPos < 0 || eqPos < 0) return null;
+    var exprSrc = seg.substring(ifPos+3, eqPos);
+    var hit = false;
+    for (var k=0;k<arr.length*3;k++){
+      var val = NaN;
+      try { val = xjEvalObfExpr(exprSrc, S, PI); } catch(e) {}
+      if (val === TARGET) { hit = true; break; }
+      arr.push(arr.shift());
+    }
+    if (!hit) return null;
+
+    var objRe = /const\s+([A-Za-z_$][\w$]*)\s*=\s*\{\};/g;
+    var names = [], mm;
+    while ((mm = objRe.exec(seg))) names.push(mm[1]);
+    var rows = [];
+    for (var n=0;n<names.length;n++){
+      var name = names[n];
+      var esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var re = new RegExp(esc+'(?:\\.(?:([A-Za-z_$][\\w$]*)|S\\((\\d+)\\))|\\[S\\((\\d+)\\)\\])\\s*=\\s*("[^"]*"|S\\(\\d+\\)|-?\\d+)\\s*[,;]', 'g');
+      var d = {}, a;
+      while ((a = re.exec(seg))) {
+        var prop = a[1] || (a[2] ? S(parseInt(a[2],10)) : S(parseInt(a[3],10)));
+        var raw = a[4], v2;
+        if (raw.charAt(0) === '"') v2 = raw.substring(1, raw.length-1);
+        else if (/^S\(\d+\)$/.test(raw)) v2 = S(parseInt(raw.substring(2, raw.length-1),10));
+        else v2 = parseInt(raw,10);
+        d[prop] = v2;
+      }
+      if (d.date && d.random_string && typeof d.random_number === 'number')
+        rows.push([d.date, d.random_string, d.random_number]);
+    }
+    var seen = {}, uniq = [];
+    for (var u=0;u<rows.length;u++){
+      if (!seen[rows[u][0]]) { seen[rows[u][0]] = 1; uniq.push(rows[u]); }
+    }
+    uniq.sort(function(a,b){ return a[0] < b[0] ? -1 : (a[0] > b[0] ? 1 : 0); });
+    return uniq.length ? uniq : null;
+  } catch(e) { return null; }
+}
+
+/* 静态表没有今天时，实时抓官网 JS 解出今天的盐值 */
+function xjFetchLiveSalt(date){
+  try {
+    var html = mytv.get('https://www.xjtvs.com.cn/column/tv/434', XJ_HEADERS);
+    if (!html) return null;
+    var re = /\/_nuxt\/[A-Za-z0-9_-]+\.js/g, m, seen = {}, files = [];
+    while ((m = re.exec(html))) {
+      var f = m[0];
+      if (!seen[f]) { seen[f] = 1; files.push(f); }
+    }
+    for (var i=0;i<files.length;i++){
+      var bundle = mytv.get('https://www.xjtvs.com.cn'+files[i], XJ_HEADERS);
+      if (!bundle || bundle.indexOf('const S=jh;') < 0 || bundle.indexOf('const ms=') < 0) continue;
+      var rows = xjDecodeSalt(bundle);
+      if (!rows) continue;
+      for (var j=0;j<rows.length;j++){
+        if (rows[j][0] === date) return rows[j];
+      }
+    }
+  } catch(e) {}
+  return null;
+}
+
+/* 按日期取盐值：先查静态表；没有则实时抓官网；再没有则取 <= 今天的最近一条 */
 function xjGetSalt(){
-  var date = xjDate(), pick = XJ_SALT[0];
+  var date = xjDate();
   for (var i=0;i<XJ_SALT.length;i++){
     if (XJ_SALT[i][0] === date) return XJ_SALT[i];
-    if (XJ_SALT[i][0] <= date) pick = XJ_SALT[i];
+  }
+  var live = xjFetchLiveSalt(date);
+  if (live) return live;
+  var pick = XJ_SALT[0];
+  for (var j=0;j<XJ_SALT.length;j++){
+    if (XJ_SALT[j][0] <= date) pick = XJ_SALT[j];
   }
   return pick;
 }
