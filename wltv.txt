@@ -89,6 +89,7 @@ CCTV女性时尚,http://hsza.f3322.net:4000/rtp/238.1.79.55:4576
 CCTV世界地理,http://hsza.f3322.net:4000/rtp/238.1.79.60:4616
 CCTV央视台球,http://hsza.f3322.net:4000/rtp/238.1.79.59:4608
 CCTV央视文化精品,http://hsza.f3322.net:4000/rtp/238.1.79.54:4568
+
 CCTV兵器科技,http://ymz.stkeyu.top:8303/udp/239.253.43.18:5146
 CCTV兵器科技,http://ymz.stkeyu.top:8303/udp/239.253.43.9:5146
 CCTV电视指南,http://ymz.stkeyu.top:8303/udp/239.253.43.19:5146
@@ -1050,7 +1051,8 @@ GRTN生活,webview://https://www.gdtv.cn/tvChannelDetail/102
 海南少儿,http://111.29.9.33:6610/000000001000/4600001000000000112/1.m3u8?channel-id=bestzb&Contentid=4600001000000000112&livemode=1&stbId=3ab&socks5://198.176.52.245:10386
 海南新闻,http://111.29.9.33:6610/000000001000/4600001000000000111/1.m3u8?channel-id=bestzb&Contentid=4600001000000000111&livemode=1&stbId=3ab&socks5://198.176.52.245:10386
 海南社会与法,http://111.29.9.33:6610/000000001000/460000100000000057/1.m3u8?channel-id=bestzb&Contentid=460000100000000057&livemode=1&stbId=3ab&socks5://198.176.52.245:10386
-
+海南文旅,http://111.29.9.33:6610/000000001000/4600001000000000113/1.m3u8?Contentid=4600001000000000113&stbId=005103FF00010060000100E400F75DA4&socks5://198.176.52.245:10386
+海南自贸,http://111.29.9.33:6610/000000001000/4600001000000000116/1.m3u8?Contentid=4600001000000000116&stbId=005103FF00010060000100E400F75DA4&socks5://198.176.52.245:10386
 
 海南自贸,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=1
 海南新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=3
