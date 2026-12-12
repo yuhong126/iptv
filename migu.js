@@ -421,6 +421,7 @@ function mgPickId(item){
 }
 
 function main(item){
+  try { console.log('migu warmup'); } catch(e) {}
   var id = mgPickId(item);
   if(MG_ALIAS[id]) id=MG_ALIAS[id];
   if(MG_CH[id]){
