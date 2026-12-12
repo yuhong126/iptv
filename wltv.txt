@@ -167,19 +167,19 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 海南卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227216/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 兵团卫视,rtsp://183.252.176.54/PLTV/88888888/224/3221226804/48628997.smil
 兵团卫视,http://39.135.55.105:6610/PLTV/88888888/224/3221227168/index.m3u8?servicetype=1
-厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws&v=2
+厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws
 厦门卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221226781/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 海峡卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227198/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 三沙卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227172/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561&v=2
+康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561
 康巴卫视,http://39.135.55.105:6610/PLTV/88888888/224/3221225856/index.m3u8?servicetype=1
 延边卫视,https://srs.iyb983.cn/video/CYS/index.m3u8
 延边卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227536/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-安多卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/adws.js?id=anduo&v=2
+安多卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/adws.js?id=anduo
 人间卫视,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u8
-农林卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956904896&v=2
+农林卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956904896
 农林卫视,webview://http://live.snrtv.com/nl
-大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197&v=2
+大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
 大湾区卫视,webview://https://www.gdtv.cn/tvChannelDetail/51
 
 4K频道,#genre#
@@ -242,9 +242,9 @@ RHK35,http://120.234.44.98:18180/TV00000000000000000045@HHZT
 
 
 
-凤凰中文,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=cn&v=2
-凤凰资讯,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=info&v=2
-凤凰香港,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=hk&v=2
+凤凰中文,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=cn
+凤凰资讯,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=info
+凤凰香港,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=hk
 
 
 环球电视,http://utv1.hqtvzb.com:9999/hls/world.m3u8
@@ -307,16 +307,16 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 北京,#genre#
-北京卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=573ib1kp5nk92irinpumbo9krlb&v=2
-北京卫视4K,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=5755n511tbk8flo40l4c71l0sdf&v=2
-北京文艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=54db6gi5vfj8r8q1e6r89imd64s&v=2
-北京纪实科教,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=53bn9rlalq08lmb8nf8iadoph0b&v=2
-北京影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=50mqo8t4n4e8gtarqr3orj9l93v&v=2
-北京财经,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=50e335k9dq488lb7jo44olp71f5&v=2
-北京体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=54hv0f3pq079d4oiil2k12dkvsc&v=2
-北京生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=50j015rjrei9vmp3h8upblr41jf&v=2
-北京新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=53gpt1ephlp86eor6ahtkg5b2hf&v=2
-卡酷少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=55skfjq618b9kcq9tfjr5qllb7r&v=2
+北京卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=573ib1kp5nk92irinpumbo9krlb
+北京卫视4K,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=5755n511tbk8flo40l4c71l0sdf
+北京文艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=54db6gi5vfj8r8q1e6r89imd64s
+北京纪实科教,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=53bn9rlalq08lmb8nf8iadoph0b
+北京影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=50mqo8t4n4e8gtarqr3orj9l93v
+北京财经,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=50e335k9dq488lb7jo44olp71f5
+北京体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=54hv0f3pq079d4oiil2k12dkvsc
+北京生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=50j015rjrei9vmp3h8upblr41jf
+北京新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=53gpt1ephlp86eor6ahtkg5b2hf
+卡酷少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=55skfjq618b9kcq9tfjr5qllb7r
 
 
 北京文艺,http://103.72.172.253:8041/hls/346478234/index.m3u8
@@ -348,12 +348,12 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 山西,#genre#
 
-山西卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=0&v=2
-黄河电视台,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=1&v=2
-山西经济与科技,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=2&v=2
-山西影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=3&v=2
-山西社会与法治,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=4&v=2
-山西文体生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=5&v=2
+山西卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=0
+黄河电视台,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=1
+山西经济与科技,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=2
+山西影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=3
+山西社会与法治,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=4
+山西文体生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sxtv.js?id=5
 
 
 广西,#genre#
@@ -376,43 +376,43 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 内蒙古,#genre#
 
-内蒙古卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgws&v=2
-内蒙古蒙语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgmyws&v=2
-内蒙古新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgxwzh&v=2
-内蒙古经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgjjsh&v=2
-内蒙古少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgse&v=2
-内蒙古文体,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgwtyl&v=2
-内蒙古农牧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgnm&v=2
-内蒙古蒙古语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgmgwh&v=2
+内蒙古卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgws
+内蒙古蒙语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgmyws
+内蒙古新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgxwzh
+内蒙古经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgjjsh
+内蒙古少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgse
+内蒙古文体,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgwtyl
+内蒙古农牧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgnm
+内蒙古蒙古语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgmgwh
 
 
 
 辽宁,#genre#
-辽宁卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnws&v=2
-辽宁都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnds&v=2
-辽宁影视剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnys&v=2
-辽宁教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnjy&v=2
-辽宁生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnsh&v=2
-辽宁体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnty&v=2
-辽宁北方,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnbf&v=2
+辽宁卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnws
+辽宁都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnds
+辽宁影视剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnys
+辽宁教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnjy
+辽宁生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnsh
+辽宁体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnty
+辽宁北方,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnbf
 
 
 吉林,#genre#
-吉林卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1531&v=2
-吉林都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1532&v=2
-吉林生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1534&v=2
-吉林影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1535&v=2
-吉林乡村,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1536&v=2
-吉林综艺文化,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1538&v=2
-长春综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812402&v=2
-吉林新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812373&v=2
-四平新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812374&v=2
-辽源新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812376&v=2
-通化新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812379&v=2
-白山新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812383&v=2
-白城新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812380&v=2
-松原新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812382&v=2
-延边卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812244&v=2
+吉林卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1531
+吉林都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1532
+吉林生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1534
+吉林影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1535
+吉林乡村,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1536
+吉林综艺文化,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=1538
+长春综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812402
+吉林新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812373
+四平新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812374
+辽源新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812376
+通化新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812379
+白山新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812383
+白城新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812380
+松原新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812382
+延边卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812244
 
 延边朝鲜语综,https://srs.iyb983.cn/video/ybtv1/index.m3u8
 延边汉语综合,https://srs.iyb983.cn/video/ybtv2/index.m3u8
@@ -479,14 +479,14 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 江苏,#genre#
-江苏城市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=3&v=2
-江苏综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=4&v=2
-江苏影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=5&v=2
-江苏新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=6&v=2
-江苏教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=7&v=2
-江苏体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=8&v=2
-优漫卡通,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=9&v=2
-江苏国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=10&v=2
+江苏城市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=3
+江苏综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=4
+江苏影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=5
+江苏新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=6
+江苏教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=7
+江苏体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=8
+优漫卡通,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=9
+江苏国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=10
 
 
 
@@ -575,21 +575,21 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 安徽,#genre#
-安徽经济生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=jjshtv&v=2
-安徽影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=ystv&v=2
-安徽综艺体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=zytytv&v=2
-安徽公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=ggtv&v=2
-安徽农业科教,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=nykjtv&v=2
-安徽国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=gjtv&v=2
+安徽经济生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=jjshtv
+安徽影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=ystv
+安徽综艺体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=zytytv
+安徽公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=ggtv
+安徽农业科教,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=nykjtv
+安徽国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=gjtv
 
 安庆新闻,https://aq-live.media.xinhuamm.net:443/r/252b77197b104e1aa2456481204fb656.m3u8?auth_key=2341308330-0-0-4e8ffbdb0c0dcfab23e1b8962730f59d
 安庆经济,https://aq-live.media.xinhuamm.net:443/r/ed093a3514bd4174b1dbd5af8a8e0a9c.m3u8?auth_key=2341308528-0-0-1d8df1d541b495f33875e247c9300fc1
 
-安庆新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=aqpd&v=2
-蚌埠新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=bbtv&v=2
-淮北新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=hbxw&v=2
-六安综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=latv&v=2
-芜湖新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=whxw&v=2
+安庆新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=aqpd
+蚌埠新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=bbtv
+淮北新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=hbxw
+六安综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=latv
+芜湖新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ahsx.js?id=whxw
 
 安徽公共,http://hsza.f3322.net:4000/rtp/238.1.79.43:4456
 安徽公共,http://hsza.f3322.net:4000/rtp/238.1.78.57:6328
@@ -714,25 +714,25 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 福州新闻,http://live.zohi.tv/video/s10001-fztv-1/index.m3u8
 福州生活,http://live.zohi.tv/video/s10001-fztv-3/index.m3u8
 福州少儿,http://live.zohi.tv/video/s10001-fztv-4/index.m3u8
-厦视一套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm1&v=2
-厦视二套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm2&v=2
-厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws&v=2
-厦门移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmyd&v=2
+厦视一套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm1
+厦视二套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm2
+厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws
+厦门移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmyd
 
 平潭综合,rtsp://183.252.176.54/PLTV/88888888/224/3221226735/45469664.smil
 
 
-莆田一套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/pttv.js?id=pttv1&v=2
-莆田二套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/pttv.js?id=pttv2&v=2
-莆田仙游,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/pttv.js?id=ptxy&v=2
+莆田一套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/pttv.js?id=pttv1
+莆田二套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/pttv.js?id=pttv2
+莆田仙游,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/pttv.js?id=ptxy
 
 莆田一套,webview://https://www.ptbtv.com/live/pt1t/
 莆田二套,webview://https://www.ptbtv.com/live/pt2t/
 莆田仙游,webview://https://www.ptbtv.com/live/xyds/
 
 
-泉州新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qztv.js?id=qzzh&v=2
-泉州闽南语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qztv.js?id=qzmny&v=2
+泉州新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qztv.js?id=qzzh
+泉州闽南语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qztv.js?id=qzmny
 
 泉州新闻,webview://https://www.qztv.cn/index/Medias/index/media_id/wq95wqbDnMKyd8KiwqzChnt0w5nChcKowoHCoQ/stream_name/news.html
 泉州闽南语,webview://https://www.qztv.cn/index/Medias/index/media_id/wq95wqbDnMKyd8KiwqzChnt0w5nChcKofcKh/stream_name/mny.html
@@ -747,20 +747,20 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 江西移动电视,rtsp://118.212.169.134/PLTV/88888888/224/3221227285/10000100000000060000000001842697_0.smil&socks5://123.60.5.43:20002
 江西陶瓷,rtsp://118.212.169.134/PLTV/88888888/224/3221227357/424881167.smil&socks5://123.60.5.43:20002
 
-江西都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=1&v=2
-江西经济生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=2&v=2
-江西公共农业,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=3&v=2
-江西少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=4&v=2
-江西新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=5&v=2
-江西移动电视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=6&v=2
-江西陶瓷,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=7&v=2
+江西都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=1
+江西经济生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=2
+江西公共农业,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=3
+江西少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=4
+江西新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=5
+江西移动电视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=6
+江西陶瓷,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jxtv.js?id=7
 
-南昌新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nctv.js?id=ncnews&v=2
-南昌都市,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nctv.js?id=nccity&v=2
+南昌新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nctv.js?id=ncnews
+南昌都市,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nctv.js?id=nccity
 
-九江新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=0&v=2
-九江公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=1&v=2
-九江教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=2&v=2
+九江新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=0
+九江公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=1
+九江教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/jjtv.js?id=2
 
 
 南昌新闻,webview://https://www.nctv.net.cn/live?channel=1
@@ -787,14 +787,14 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 山东,#genre#
-山东齐鲁,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=qlpd&v=2
-山东新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=ggpd&v=2
-山东农科,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=nkpd&v=2
-山东少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=sepd&v=2
-山东体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=typd&v=2
-山东文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=yspd&v=2
-山东生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=shpd&v=2
-山东综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=zypd&v=2
+山东齐鲁,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=qlpd
+山东新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=ggpd
+山东农科,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=nkpd
+山东少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=sepd
+山东体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=typd
+山东文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=yspd
+山东生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=shpd
+山东综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=zypd
 
 山东齐鲁,webview://https://v.iqilu.com/live/qlpd/
 山东新闻,webview://https://v.iqilu.com/live/ggpd/
@@ -819,11 +819,11 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 河北,#genre#
-河北经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=jjsh&v=2
-河北都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbds&v=2
-河北文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbwl&v=2
-河北少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbse&v=2
-河北农民,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbnm&v=2
+河北经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=jjsh
+河北都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbds
+河北文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbwl
+河北少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbse
+河北农民,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hebtv.js?id=hbnm
 
 河北经济,webview://https://www.hebtv.com/19/19js/st/xdszb/index.shtml?index=1
 河北都市,webview://https://www.hebtv.com/19/19js/st/xdszb/index.shtml?index=2
@@ -833,17 +833,17 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 河南,#genre#
-河南卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=145&v=2
-河南都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=141&v=2
-河南民生,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=146&v=2
-河南法治,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=147&v=2
-河南电视剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=148&v=2
-河南新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=149&v=2
-河南公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=151&v=2
-河南乡村,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=152&v=2
-河南梨园,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=154&v=2
-河南文物宝库,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=155&v=2
-河南武术世界,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=156&v=2
+河南卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=145
+河南都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=141
+河南民生,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=146
+河南法治,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=147
+河南电视剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=148
+河南新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=149
+河南公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=151
+河南乡村,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=152
+河南梨园,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=154
+河南文物宝库,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=155
+河南武术世界,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hntv.js?id=156
 
 河南都市,http://lysj.aylzline.top:8899/rtp/225.1.2.56:10330
 河南民生,http://lysj.aylzline.top:8899/rtp/225.1.2.57:10336
@@ -868,12 +868,12 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 湖北教育,http://www.zyhfm.com:8088/rtp/239.69.1.206:10878
 湖北经视,http://www.zyhfm.com:8088/rtp/239.69.1.41:9886
 
-湖北卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbws&v=2
-湖北经视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbjs&v=2
-湖北综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbzh&v=2
-湖北影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbys&v=2
-湖北教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbjy&v=2
-湖北垄上,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbls&v=2
+湖北卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbws
+湖北经视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbjs
+湖北综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbzh
+湖北影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbys
+湖北教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbjy
+湖北垄上,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/hbtv.js?id=hbls
 
 湖北卫视,http://183.94.146.79:9901/tsfile/live/0124_1.m3u8?key=txiptv&playlive=1&authid=0
 湖北经视,http://183.94.146.79:9901/tsfile/live/0128_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -970,22 +970,22 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 深圳公共,http://linlian123.top:4022/udp/239.77.1.178:5146
 深圳公共,http://linlian123.top:4022/udp/239.77.1.126:5146
 
-广东卫视4K,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=2567&v=2
-广东卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1182&v=2
-广东珠江,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1183&v=2
-大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197&v=2
-广东4K超高清,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1198&v=2
-广东新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1186&v=2
-广东体育,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1184&v=2
-广东民生,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1185&v=2
-广东影视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1199&v=2
-嘉佳卡通,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1187&v=2
-大湾区卫视海外版,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1191&v=2
-广东少儿,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1200&v=2
-广东移动,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=2463&v=2
-岭南戏曲,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=2510&v=2
-广州综合,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1175&v=2
-广州新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1176&v=2
+广东卫视4K,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=2567
+广东卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1182
+广东珠江,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1183
+大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
+广东4K超高清,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1198
+广东新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1186
+广东体育,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1184
+广东民生,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1185
+广东影视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1199
+嘉佳卡通,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1187
+大湾区卫视海外版,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1191
+广东少儿,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1200
+广东移动,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=2463
+岭南戏曲,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=2510
+广州综合,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1175
+广州新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1176
 
 
 
@@ -1007,14 +1007,14 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 GRTN生活,webview://https://www.gdtv.cn/tvChannelDetail/102
 
 
-深圳卫视4K,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szws4k&v=2
-深圳卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szws&v=2
-深圳国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szgj&v=2
-深圳都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szds&v=2
-深圳电视剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szdsj&v=2
-深圳财经,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szcjsh&v=2
-深圳少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szse&v=2
-深圳移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szyd&v=2
+深圳卫视4K,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szws4k
+深圳卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szws
+深圳国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szgj
+深圳都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szds
+深圳电视剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szdsj
+深圳财经,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szcjsh
+深圳少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szse
+深圳移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/main/sztv.js?id=szyd
 
 
 佛山顺德,webview://http://xiubo.net/tv/gd/fssd.html
@@ -1055,11 +1055,11 @@ GRTN生活,webview://https://www.gdtv.cn/tvChannelDetail/102
 海南文旅,http://111.29.9.33:6610/000000001000/4600001000000000113/1.m3u8?Contentid=4600001000000000113&stbId=005103FF00010060000100E400F75DA4&socks5://198.176.52.245:10386
 海南自贸,http://111.29.9.33:6610/000000001000/4600001000000000116/1.m3u8?Contentid=4600001000000000116&stbId=005103FF00010060000100E400F75DA4&socks5://198.176.52.245:10386
 
-海南自贸,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=1&v=2
-海南新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=3&v=2
-海南社会与法,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=4&v=2
-海南文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=6&v=2
-海南少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=7&v=2
+海南自贸,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=1
+海南新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=3
+海南社会与法,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=4
+海南文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=6
+海南少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/hnntv.js?id=7
 
 海南自贸,webview://https://service-app.hnntv.cn/AppEngine/appinfo/STHaiNan/share.html?userId=1&appId=STHaiNan&userId=1&channelId=1&qq_aio_chat_type=2
 海南新闻,webview://https://service-app.hnntv.cn/AppEngine/appinfo/STHaiNan/share.html?userId=1&appId=STHaiNan&userId=1&channelId=3&qq_aio_chat_type=2
@@ -1104,14 +1104,14 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 四川,#genre#
 
-四川卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016553&v=2
-四川新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1844567123037646849&v=2
-四川经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016554&v=2
-四川文旅体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016555&v=2
-四川影视文艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016557&v=2
-四川妇女儿童,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016558&v=2
-四川乡村,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016560&v=2
-康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561&v=2
+四川卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016553
+四川新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1844567123037646849
+四川经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016554
+四川文旅体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016555
+四川影视文艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016557
+四川妇女儿童,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016558
+四川乡村,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016560
+康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561
 
 
 峨眉电影,http://118.122.144.115:8888/newlive/live/hls/32/live.m3u8
@@ -1163,9 +1163,9 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 云南影视,http://hwapi.yntv.net/62hdvf/utrat7.m3u8
 
 
-云南都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/yntv.js?id=ynds&v=2
-云南康旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/yntv.js?id=ynkl&v=2
-澜湄国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/yntv.js?id=lmgi&v=2
+云南都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/yntv.js?id=ynds
+云南康旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/yntv.js?id=ynkl
+澜湄国际,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/yntv.js?id=lmgi
 
 
 
@@ -1173,9 +1173,9 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 西双版纳文化旅游,https://channellive.xsbnw.cn/default/nmip-media/channellive/channel112694/playlist.m3u8
 
 西藏,#genre#
-西藏卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xztv.js?id=0&v=2
-西藏藏语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xztv.js?id=1&v=2
-西藏影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xztv.js?id=2&v=2
+西藏卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xztv.js?id=0
+西藏藏语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xztv.js?id=1
+西藏影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xztv.js?id=2
 拉萨综合,rtmp://tv.lasatv.cn/channellive/lszhpd
 拉萨藏语,rtmp://tv.lasatv.cn/channellive/lszypd
 拉萨文旅,rtmp://tv.lasatv.cn/channellive/lswlpd
@@ -1185,12 +1185,12 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 陕西都市青春,http://222.90.21.30:9901/hls/21/index.m3u8
 陕西新闻资讯,http://222.90.21.30:9901/hls/20/index.m3u8
 
-陕西银龄,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909362&v=2
-陕西都市青春,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909358&v=2
-陕西体育休闲,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909356&v=2
-陕西秦腔,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909303&v=2
-陕西新闻资讯,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909289&v=2
-农林卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956904896&v=2
+陕西银龄,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909362
+陕西都市青春,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909358
+陕西体育休闲,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909356
+陕西秦腔,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909303
+陕西新闻资讯,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956909289
+农林卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956904896
 
 
 陕西新闻资讯,http://gxlive.snrtv.com:80/sx1-SD.m3u8
@@ -1220,29 +1220,29 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 
 甘肃,#genre#
-甘肃卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv1&v=2
-甘肃影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv2&v=2
-甘肃移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv3&v=2
-甘肃少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv4&v=2
-甘肃科教,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv5&v=2
-甘肃公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv6&v=2
+甘肃卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv1
+甘肃影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv2
+甘肃移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv3
+甘肃少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv4
+甘肃科教,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv5
+甘肃公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gstv.js?id=gstv6
 
 
 
 青海,#genre#
-青海经视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qhbtv.js?id=786227316454875136&v=2
-青海都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qhbtv.js?id=786227009616371712&v=2
+青海经视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qhbtv.js?id=786227316454875136
+青海都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qhbtv.js?id=786227009616371712
 青海经视,webview://https://h5.qhbtv.com.cn/front-cloudlive-manage-h5/index.html?id=786227316454875136&company_id=1075
 青海都市,webview://https://h5.qhbtv.com.cn/front-cloudlive-manage-h5/index.html?id=786227009616371712&company_id=1075
 西宁新闻综合,webview://https://www.xntv.tv/xnxwpd
 西宁生活服务,webview://https://www.xntv.tv/xnshpd
 
 宁夏,#genre#
-宁夏卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxws1M&v=2
-宁夏公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxgg1M&v=2
-宁夏经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxjj1M&v=2
-宁夏文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxwl1M&v=2
-宁夏少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxse1M&v=2
+宁夏卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxws1M
+宁夏公共,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxgg1M
+宁夏经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxjj1M
+宁夏文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxwl1M
+宁夏少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxse1M
 银川公共,webview://https://www.ycen.com.cn/zzgn/zhibo/
 银川公共,webview://https://www.qukanvideo.com/cloud/h5/1731639141671136
 银川生活,webview://https://www.qukanvideo.com/cloud/h5/1731638744888001
@@ -1251,13 +1251,13 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 新疆,#genre#
 
-新疆卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjws&v=2
-新疆维语新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjwyzh&v=2
-新疆哈语新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjhyzh&v=2
-新疆汉语综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjzy&v=2
-新疆维语影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjwyys&v=2
-新疆体育健康,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjtyjk&v=2
-新疆少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjse&v=2
+新疆卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjws
+新疆维语新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjwyzh
+新疆哈语新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjhyzh
+新疆汉语综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjzy
+新疆维语影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjwyys
+新疆体育健康,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjtyjk
+新疆少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xjtv.js?id=xjse
 
 
 
