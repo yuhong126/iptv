@@ -178,7 +178,7 @@ function mgAbsolutize(body, base){
   return out.join('\n');
 }
 
-/* 解析到最终媒体清单（带真实 ts 的 m3u8 文本） */
+/* 解析到最终可直接 GET 的 m3u8 URL（播放器契约：main() 必须返回 URL，不是 m3u8 文本） */
 function mgResolve(pid){
   var api=mgApiUrl(pid);
   var resp='';
@@ -211,26 +211,32 @@ function mgResolve(pid){
       }
     }
     if(!best) return null;
+    // gslb 负载均衡节点的变体常返回空；先换成稳定 hlsz 节点
+    if(/gslb[a-z]*\.miguvideo\.com/i.test(best)){
+      var alt=best.replace(/gslb[a-z]*\.miguvideo\.com(?::\d+)?/i,'hlsztemgsplive.miguvideo.com:8080');
+      var probe='';
+      try { probe=mytv.get(alt)||''; } catch(e){}
+      if(/^#EXTM3U/.test(probe.replace(/^\uFEFF/,''))) best=alt;
+    }
+    // 确认这个 URL 能拿到真 m3u8（带 ts 分片）；失败则回退原 best
     var variant='';
     try { variant=mytv.get(best)||''; } catch(e){ variant=''; }
-    // gslb 负载均衡节点常返回空/403；换成稳定 hlsz 节点重试
-    if(!/^#EXTM3U/.test(variant.replace(/^\uFEFF/,''))
-       && /gslb[a-z]*\.miguvideo\.com/i.test(best)){
-      var alt=best.replace(/gslb[a-z]*\.miguvideo\.com(?::\d+)?/i,'hlsztemgsplive.miguvideo.com:8080');
-      try { variant=mytv.get(alt)||''; } catch(e){}
-      if(/^#EXTM3U/.test(variant.replace(/^\uFEFF/,''))) best=alt;
+    if(!/^#EXTM3U/.test(variant.replace(/^\uFEFF/,''))){
+      try { variant=mytv.get(best,['User-Agent: Mozilla/5.0'])||''; } catch(e){}
     }
     if(!/^#EXTM3U/.test(variant.replace(/^\uFEFF/,''))) return null;
-    return mgAbsolutize(variant, best);
+    // 播放器契约：返回可直接 GET 的 m3u8 URL（不是文本本身）
+    return best;
   }
-  return mgAbsolutize(master, base);
+  // 单层 master：直接返回其 URL（跟随 302 后的最终地址用 base 兜底）
+  return base;
 }
 
 function main(item){
   var id = item && item.id ? String(item.id) : '';
   if(MG_ALIAS[id]) id=MG_ALIAS[id];
   if(!MG_CH[id]){
-    return '#EXTM3U\n#EXTINF:-1,咪咕源-未知id:'+id+'\n';
+    return null;
   }
   var name=MG_CH[id][0], pid=MG_CH[id][1];
   var pl=mgResolve(pid);
