@@ -27,7 +27,7 @@
  */
 /* 频道表版本号：本地播放器用它判断 Remote(GitHub) 那份是不是旧表，
  * 远程版本低于本地时自动改用本地表（订阅地址不用改）。改表请递增。 */
-var MG_TABLE_VER = 2026121203;
+var MG_TABLE_VER = 2026121204;
 
 var MG_USER_ID = '';
 var MG_USER_TOKEN = '';
@@ -371,8 +371,57 @@ function mgIsPid(s){
   return true;
 }
 
+/* 从任意字符串里抠 ?id= / &id= 的值（App 可能只把整条 URL 传进来） */
+function mgParamId(s){
+  if(!s) return '';
+  var m = /[?&]id=([^&#\s]+)/i.exec(String(s));
+  if(!m) return '';
+  var v = m[1];
+  try { v = decodeURIComponent(v); } catch(e) {}
+  return v;
+}
+
+/* 按频道名反查编号：去掉「咪咕」「高清」「频道」等干扰后再双向包含比对 */
+function mgByName(name){
+  if(!name) return '';
+  var raw = String(name);
+  var n = raw.replace(/^咪咕/, '').replace(/频道$/, '').replace(/高清$/, '').trim();
+  if(!n) return '';
+  var hit = '';
+  for(var k in MG_CH){
+    var cn = (MG_CH[k][0] || '').replace(/频道$/, '').replace(/高清$/, '');
+    if(!cn) continue;
+    if(cn === n) return k;                       // 完全相同，最高优先
+    if(!hit && (cn.indexOf(n) >= 0 || n.indexOf(cn) >= 0)) hit = k;
+  }
+  return hit;
+}
+
+/* 多路取 id：item.id -> item里任一字段的 ?id= -> 频道名反查。
+ * 手机 App 有时不把 ?id= 传进 item.id（青海两台都播成经视就是这么来的），
+ * 所以这里把 url/link/name 全试一遍。 */
+function mgPickId(item){
+  if(!item) return '';
+  if(item.id !== undefined && item.id !== null && item.id !== ''){
+    var a = String(item.id);
+    var pa = mgParamId(a);
+    return pa || a;
+  }
+  var keys = ['url','URL','link','playUrl','source','path'];
+  for(var i=0;i<keys.length;i++){
+    var pa2 = mgParamId(item[keys[i]]);
+    if(pa2) return pa2;
+  }
+  var nameKeys = ['name','title','channelName','tvgName','tvg-name','displayName'];
+  for(var j=0;j<nameKeys.length;j++){
+    var b = mgByName(item[nameKeys[j]]);
+    if(b) return b;
+  }
+  return '';
+}
+
 function main(item){
-  var id = item && item.id ? String(item.id) : '';
+  var id = mgPickId(item);
   if(MG_ALIAS[id]) id=MG_ALIAS[id];
   if(MG_CH[id]){
     var p = MG_CH[id][1];
