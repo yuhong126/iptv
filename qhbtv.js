@@ -121,6 +121,7 @@ function qhResolve(tid) {
 }
 
 function main(item) {
+  try { console.log('qhbtv warmup'); } catch(e) {}
   var who = qhPick(item);
   if (!who) return null;                       // 识别不出就不播，绝不默认播经视
   var tid = QH_CH[who] ? QH_CH[who].tid : who; // who 是 18 位 tid 时直接用
