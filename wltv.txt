@@ -177,6 +177,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 延边卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227536/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 安多卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/adws.js?id=anduo
 人间卫视,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u8
+农林卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=43
 农林卫视,webview://http://live.snrtv.com/nl
 大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
 大湾区卫视,webview://https://www.gdtv.cn/tvChannelDetail/51
@@ -1184,6 +1185,14 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 陕西都市青春,http://222.90.21.30:9901/hls/21/index.m3u8
 陕西新闻资讯,http://222.90.21.30:9901/hls/20/index.m3u8
 
+陕西银龄,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=70
+陕西都市青春,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=71
+陕西体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=72
+陕西秦腔,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=73
+陕西新闻资讯,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=74
+农林卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=43
+
+
 陕西新闻资讯,http://gxlive.snrtv.com:80/sx1-SD.m3u8
 陕西都市青春,http://gxlive.snrtv.com:80/sx2-SD.m3u8
 陕西银龄,http://gxlive.snrtv.com:80/sx3-SD.m3u8
@@ -1221,6 +1230,8 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 
 青海,#genre#
+青海经视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qhbtv.js?id=786227316454875136
+青海都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/qhbtv.js?id=786227009616371712
 青海经视,webview://https://h5.qhbtv.com.cn/front-cloudlive-manage-h5/index.html?id=786227316454875136&company_id=1075
 青海都市,webview://https://h5.qhbtv.com.cn/front-cloudlive-manage-h5/index.html?id=786227009616371712&company_id=1075
 西宁新闻综合,webview://https://www.xntv.tv/xnxwpd
