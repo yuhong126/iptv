@@ -27,10 +27,10 @@
  */
 /* 频道表版本号：本地播放器用它判断 Remote(GitHub) 那份是不是旧表，
  * 远程版本低于本地时自动改用本地表（订阅地址不用改）。改表请递增。 */
-var MG_TABLE_VER = 2026121202;
+var MG_TABLE_VER = 2026121203;
 
-var MG_USER_ID = '966845902';
-var MG_USER_TOKEN = 'nlps8378FF2D138F612C5538';
+var MG_USER_ID = '';
+var MG_USER_TOKEN = '';
 
 /* 目标清晰度：4=蓝光1080P(需钻石会员)  3=高清720P */
 var MG_RATE = 4;
@@ -361,6 +361,16 @@ function mgResolve(pid){
   return mgResolveFree(pid);
 }
 
+/* 9 位纯数字判断：不用 /^\d{9}$/，避免精简 JS 引擎不支持 {n} 量词 */
+function mgIsPid(s){
+  if(!s || s.length!==9) return false;
+  for(var i=0;i<9;i++){
+    var c=s.charCodeAt(i);
+    if(c<48 || c>57) return false;
+  }
+  return true;
+}
+
 function main(item){
   var id = item && item.id ? String(item.id) : '';
   if(MG_ALIAS[id]) id=MG_ALIAS[id];
@@ -369,6 +379,6 @@ function main(item){
     if(!p) return null;                     // 该 id 已下线，不串台
     return mgResolve(p);
   }
-  if(/^\d{9}$/.test(id)) return mgResolve(id);   // 也可直接传 9 位 pid 试台
+  if(mgIsPid(id)) return mgResolve(id);   // 也可直接传 9 位 pid 试台
   return null;
 }
