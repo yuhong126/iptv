@@ -390,6 +390,15 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 辽宁,#genre#
+辽宁卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnws
+辽宁都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnds
+辽宁影视剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnys
+辽宁教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnjy
+辽宁生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnsh
+辽宁体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnty
+辽宁北方,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnbf
+
+
 辽宁都市,http://10.255.128.136/PLTV/88888888/224/3221226258/10000100000000060000000000801420_0.smil/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 辽宁都市,http://10.255.128.136/PLTV/88888888/224/3221225680/10000100000000060000000000000217_0.smil/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 辽宁影视剧,http://10.255.128.136/PLTV/88888888/224/3221226272/10000100000000060000000000801423_0.smil/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
@@ -404,13 +413,6 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 辽宁体育休闲,http://10.255.128.136/PLTV/88888888/224/3221225682/10000100000000060000000000000219_0.smil/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 辽宁经济,http://10.255.128.136/PLTV/88888888/224/3221225784/10000100000000060000000000000321_0.smil/index.m3u8?fmt=ts2hls&socks5://175.6.31.207:20002
 
-辽宁卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnws
-辽宁都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnds
-辽宁影视剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnys
-辽宁教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnjy
-辽宁生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnsh
-辽宁体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnty
-辽宁北方,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnbf
 
 
 吉林,#genre#
@@ -1159,12 +1161,13 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 贵州,#genre#
 
-贵州公共,https://qnhi-hls.gzstv.com:443/livegztv-hi/CH02_hi.m3u8
-贵州影视,https://qnhi-hls.gzstv.com:443/livegztv-hi/CH03_hi.m3u8
-
-贵州乡村,https://qnhi-hls.gzstv.com:443/livegztv-hi/CH05_hi.m3u8
-贵州科教,https://qnhi-hls.gzstv.com:443/livegztv-hi/CH06_hi.m3u8
-贵州移动,https://qnhi-hls.gzstv.com:443/livegztv-hi/CH13_hi.m3u8
+贵州公共,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gztv.js?id=gzgg
+贵州影视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gztv.js?id=gzys
+贵州生活,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gztv.js?id=gzsh
+贵州乡村,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gztv.js?id=gzxc
+贵州科教,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gztv.js?id=gzkj
+贵州7,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gztv.js?id=gz7
+贵州移动,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gztv.js?id=gzyd
 
 贵州公共,webview://https://www.gzstv.com/tv/ch02
 贵州影视,webview://https://www.gzstv.com/tv/ch03
