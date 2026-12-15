@@ -327,7 +327,6 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 北京财经,http://103.72.172.253:8041/hls/358948176/index.m3u8
 北京生活,http://103.72.172.253:8041/hls/366415771/index.m3u8
 北京新闻,http://103.72.172.253:8041/hls/382837277/index.m3u8
-
 北京文艺,http://103.72.172.253:8041/hls/346478234/index.m3u8
 
 北京淘剧场,http://36.110.54.118:866/hls/20/index.m3u8
@@ -339,6 +338,16 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 天津,#genre#
+
+天津卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/tjtv.js?id=tjws
+天津卫视4K,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/tjtv.js?id=tjws4k
+天津新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/tjtv.js?id=tjxw
+天津文艺,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/tjtv.js?id=tjwy
+天津影视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/tjtv.js?id=tjys
+天津都市,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/tjtv.js?id=tjds
+天津体育,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/tjtv.js?id=tjty
+天津教育,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/tjtv.js?id=tjjy
+
 
 天津新闻,http://60.26.63.238:8000/udp/225.1.1.130:5002
 天津文艺,http://60.26.63.238:8000/udp/225.1.1.131:5002
