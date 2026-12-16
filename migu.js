@@ -27,7 +27,7 @@
  */
 /* 频道表版本号：本地播放器用它判断 Remote(GitHub) 那份是不是旧表，
  * 远程版本低于本地时自动改用本地表（订阅地址不用改）。改表请递增。 */
-var MG_TABLE_VER = 2026121204;
+var MG_TABLE_VER = 2026121601;
 
 var MG_USER_ID = '';
 var MG_USER_TOKEN = '';
@@ -170,7 +170,8 @@ var MG_ALIAS = {
 };
 
 /* 免登录链路参数 */
-var MG_V = '2600034600';
+/* 2026-12-16: 服务端拉黑 2600034600(BLACK_APP_OR_TERMINAL)，换同算法可用构建号 */
+var MG_V = '2600034699';
 var MG_SALT_KEY = '2cac4f2c6c3346a5b34e085725ef7e33migu';
 /* 登录链路参数（新版客户端） */
 var MG_V_LOGIN = '2600037000';
