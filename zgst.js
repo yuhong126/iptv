@@ -167,288 +167,242 @@ function stvSign(url, params, timeMs) {
   return stvAesB64(payload, STV_KEY);
 }
 
-/* ------- token ------- */
-var STV_TOKEN = '+QjgPPc9VyLlysZVmMjUElYl7nXEiExGECVRcJigGjE=';
-function stvToken() {
-  var tok = stvCacheGet('stv_token_v1');
-  if (tok) return tok;
-  // 内置游客 token（App 抓取，长期有效）
-  if (STV_TOKEN) return STV_TOKEN;
-  var u = STV_API + '/web/user/getVisitor';
-  var t = stvNow();
-  var s = stvSign(u, '', t);
-  var r = stvReq(u, 'POST', { 'Content-Type': 'application/json', 'headers': '1.1.3', 'sign': s }, '{}', false);
-  var j = stvJson(r.body);
-  if (j && j.data && j.data.token) {
-    tok = j.data.token;
-    stvCacheSet('stv_token_v1', tok, 24 * 3600 * 1000);
-    return tok;
-  }
-  return '';
-}
-
-/* ------- 频道列表（按分类，缓存 10 分钟） ------- */
-function stvColumn(cid) {
-  var key = 'stv_col_' + cid + '_v1';
-  var cached = stvCacheGet(key);
-  if (cached) { var cj = stvJson(cached); if (cj) return cj; }
-  var tok = stvToken();
-  if (!tok) return null;
-  var u = STV_API + '/column/getColumnAllList';
-  var params = 'cityId=0&columnId=' + cid + '&provinceId=0&token=' + stvEncode(tok) + '&version=1.1.4';
-  var s = stvSign(u, params, stvNow());
-  var r = stvReq(u, 'POST', {
-    'Content-Type': 'application/x-www-form-urlencoded',
-    'User-Agent': 'okhttp/3.11.0',
-    'headers': '1.1.3',
-    'sign': s
-  }, params, false);
-  var j = stvJson(r.body);
-  if (j && j.data && j.data.length) {
-    stvCacheSet(key, JSON.stringify(j.data), 10 * 60 * 1000);
-    return j.data;
-  }
-  return null;
-}
-
-/* ------- geHuaLive 302 -> 真实 m3u8 ------- */
-function stvResolve(code) {
-  var u = STV_API + '/storage/geHuaLive?code=' + code;
-  var s = stvSign(u, '', stvNow());
-  var r = stvReq(u, 'GET', { 'sign': s, 'User-Agent': 'okhttp/3.11.0' }, '', true);
-  var finalUrl = (r && r.url) ? r.url : '';
-  if (finalUrl && /^https?:\/\//i.test(finalUrl) && finalUrl.indexOf('geHuaLive') < 0) return finalUrl;
-  // 有些实现把跳转放在 header
-  var hs = (r && r.headers) ? r.headers : {};
-  var loc = hs['Location'] || hs['location'] || '';
-  if (loc && /^https?:\/\//i.test(loc)) return loc;
-  return '';
-}
-
-/* ------- 频道表：[名称, columnId, 分类] ------- */
+/* ------- 频道表：[名称, 类型(g=geHuaLive签发/u=直连), code或URL, 分类] ------- */
 var STV_CHANS = [
-['北京卫视',33,0,'卫视'],
-['天津卫视',33,1,'卫视'],
-['河北卫视',33,2,'卫视'],
-['山西卫视',33,3,'卫视'],
-['内蒙古卫视',33,4,'卫视'],
-['辽宁卫视',33,5,'卫视'],
-['吉林卫视',33,6,'卫视'],
-['黑龙江卫视',33,7,'卫视'],
-['东方卫视',33,8,'卫视'],
-['江苏卫视',33,9,'卫视'],
-['浙江卫视',33,10,'卫视'],
-['安徽卫视',33,11,'卫视'],
-['东南卫视',33,12,'卫视'],
-['江西卫视',33,13,'卫视'],
-['山东卫视',33,14,'卫视'],
-['河南卫视',33,15,'卫视'],
-['湖北卫视',33,16,'卫视'],
-['湖南卫视',33,17,'卫视'],
-['广东卫视',33,18,'卫视'],
-['广西卫视',33,19,'卫视'],
-['海南卫视',33,20,'卫视'],
-['重庆卫视',33,21,'卫视'],
-['四川卫视',33,22,'卫视'],
-['贵州卫视',33,23,'卫视'],
-['云南卫视',33,24,'卫视'],
-['西藏卫视',33,25,'卫视'],
-['陕西卫视',33,26,'卫视'],
-['甘肃卫视',33,27,'卫视'],
-['青海卫视',33,28,'卫视'],
-['宁夏卫视',33,29,'卫视'],
-['新疆卫视',33,30,'卫视'],
-['兵团卫视',33,31,'卫视'],
-['深圳卫视',33,32,'卫视'],
-['厦门卫视',33,33,'卫视'],
-['三沙卫视',33,34,'卫视'],
-['金鹰卡通',33,35,'卫视'],
-['CETV-1',34,0,'教育'],
-['山东教育卫视',34,1,'教育'],
-['经济生活',35,0,'地面'],
-['都市',35,1,'地面'],
-['文旅体育',35,2,'地面'],
-['少儿科教',35,3,'地面'],
-['三农',35,4,'地面'],
-['吕梁新闻综合',35,5,'地面'],
-['朔州新闻综合',35,6,'地面'],
-['朔州生活娱乐',35,7,'地面'],
-['晋中新闻综合',35,8,'地面'],
-['内蒙古蒙古语卫视',35,9,'地面'],
-['内蒙古广播电视台新闻综合频道',35,10,'地面'],
-['内蒙古广播电视台少儿频道',35,11,'地面'],
-['内蒙古广播电视台蒙古语文化频道',35,12,'地面'],
-['内蒙古广播电视台文体娱乐频道',35,13,'地面'],
-['内蒙古广播电视台农牧频道',35,14,'地面'],
-['内蒙古广播电视台经济生活频道',35,15,'地面'],
-['呼和浩特台新闻综合',35,16,'地面'],
-['包头台新闻综合',35,17,'地面'],
-['呼伦贝尔台新闻综合',35,18,'地面'],
-['兴安盟台新闻综合',35,19,'地面'],
-['通辽台新闻综合',35,20,'地面'],
-['赤峰台新闻综合',35,21,'地面'],
-['锡林郭勒盟台新闻综合',35,22,'地面'],
-['乌兰察布台新闻综合',35,23,'地面'],
-['鄂尔多斯台新闻综合',35,24,'地面'],
-['巴彦淖尔台新闻综合',35,25,'地面'],
-['乌海台新闻综合',35,26,'地面'],
-['阿拉善盟台新闻综合',35,27,'地面'],
-['吉林都市频道',35,28,'地面'],
-['吉林生活频道',35,29,'地面'],
-['吉林影视频道',35,30,'地面'],
-['吉林乡村频道',35,31,'地面'],
-['吉林综艺文化频道',35,32,'地面'],
-['长春综合频道',35,33,'地面'],
-['吉林新闻综合频道',35,34,'地面'],
-['延边卫视',35,35,'地面'],
-['四平新闻综合频道',35,36,'地面'],
-['辽源新闻综合频道',35,37,'地面'],
-['白城新闻综合频道',35,38,'地面'],
-['通化新闻综合频道',35,39,'地面'],
-['白山新闻综合频道',35,40,'地面'],
-['黑龙江文体频道',35,41,'地面'],
-['黑龙江影视频道',35,42,'地面'],
-['黑龙江新闻法治频道',35,43,'地面'],
-['黑龙江都市频道',35,44,'地面'],
-['黑龙江农业・科教频道',35,45,'地面'],
-['齐齐哈尔新闻综合频道',35,46,'地面'],
-['七台河新闻综合频道',35,47,'地面'],
-['鹤岗新闻综合频道',35,48,'地面'],
-['黑河新闻综合频道',35,49,'地面'],
-['大兴安岭新闻综合频道',35,50,'地面'],
-['江苏城市频道',35,51,'地面'],
-['江苏综艺频道',35,52,'地面'],
-['江苏影视频道',35,53,'地面'],
-['江苏新闻频道',35,54,'地面'],
-['江苏体育休闲频道',35,55,'地面'],
-['江苏优漫卡通频道',35,56,'地面'],
-['常州新闻综合频道',35,57,'地面'],
-['钱江都市',35,58,'地面'],
-['经济生活',35,59,'地面'],
-['教科影视',35,60,'地面'],
-['公共新闻',35,61,'地面'],
-['民生休闲',35,62,'地面'],
-['浙江少儿',35,63,'地面'],
-['之江记录',35,64,'地面'],
-['浙江国际',35,65,'地面'],
-['杭州电视台综合频道',35,66,'地面'],
-['温州新闻综合',35,67,'地面'],
-['衢州新闻综合',35,68,'地面'],
-['安徽公共频道',35,69,'地面'],
-['安徽国际频道',35,70,'地面'],
-['安徽经济生活频道',35,71,'地面'],
-['安徽农业科教频道',35,72,'地面'],
-['安徽影视频道',35,73,'地面'],
-['安徽综艺体育频道',35,74,'地面'],
-['淮北新闻综合',35,75,'地面'],
-['亳州综合频道',35,76,'地面'],
-['蚌埠新闻',35,77,'地面'],
-['芜湖新闻综合',35,78,'地面'],
-['宣城综合',35,79,'地面'],
-['黄山新闻综合',35,80,'地面'],
-['宿州新闻综合',35,81,'地面'],
-['江西都市频道',35,82,'地面'],
-['江西经济·生活频道',35,83,'地面'],
-['江西公共·农业频道',35,84,'地面'],
-['江西少儿频道',35,85,'地面'],
-['江西新闻频道',35,86,'地面'],
-['南昌市广播电视台',35,87,'地面'],
-['九江市广播电视台',35,88,'地面'],
-['景德镇市广播电视台',35,89,'地面'],
-['萍乡市广播电视台',35,90,'地面'],
-['新余市广播电视台',35,91,'地面'],
-['鹰潭市广播电视台',35,92,'地面'],
-['宜春市广播电视台',35,93,'地面'],
-['上饶市广播电视台',35,94,'地面'],
-['吉安市广播电视台',35,95,'地面'],
-['抚州市广播电视台',35,96,'地面'],
-['黄冈新闻综合',35,97,'地面'],
-['黄石新闻综合',35,98,'地面'],
-['荆门新闻综合',35,99,'地面'],
-['随州综合',35,100,'地面'],
-['随州农村',35,101,'地面'],
-['襄阳经济生活',35,102,'地面'],
-['孝感新闻综合',35,103,'地面'],
-['孝感生活',35,104,'地面'],
-['宜昌新闻综合',35,105,'地面'],
-['宜昌旅游生活',35,106,'地面'],
-['长沙新闻综合',35,107,'地面'],
-['长沙政法',35,108,'地面'],
-['长沙文旅',35,109,'地面'],
-['长沙移动电视',35,110,'地面'],
-['郴州新闻',35,111,'地面'],
-['常德新闻综合',35,112,'地面'],
-['广州综合',35,113,'地面'],
-['珠海新闻综合',35,114,'地面'],
-['韶关新闻综合',35,115,'地面'],
-['河源综合',35,116,'地面'],
-['梅州综合',35,117,'地面'],
-['惠州新闻综合',35,118,'地面'],
-['汕尾新闻综合',35,119,'地面'],
-['东莞新闻综合',35,120,'地面'],
-['中山综合',35,121,'地面'],
-['江门综合',35,122,'地面'],
-['阳江综合',35,123,'地面'],
-['湛江新闻综合',35,124,'地面'],
-['茂名综合',35,125,'地面'],
-['潮州新闻综合',35,126,'地面'],
-['重庆新闻',35,127,'地面'],
-['巴中综合频道',35,128,'地面'],
-['德宏新闻综合频道',35,129,'地面'],
-['文山综合频道',35,130,'地面'],
-['红河综合频道',35,131,'地面'],
-['临沧新闻综合频道',35,132,'地面'],
-['昭通综合频道',35,133,'地面'],
-['楚雄新闻频道',35,134,'地面'],
-['大理新闻综合频道',35,135,'地面'],
-['丽江新闻综合频道',35,136,'地面'],
-['玉溪新闻综合频道',35,137,'地面'],
-['迪庆新闻综合频道',35,138,'地面'],
-['怒江新闻综合频道',35,139,'地面'],
-['保山综合频道',35,140,'地面'],
-['曲靖综合频道',35,141,'地面'],
-['藏语卫视',35,142,'地面'],
-['拉萨汉语综合',35,143,'地面'],
-['日喀则汉语',35,144,'地面'],
-['日喀则藏语',35,145,'地面'],
-['宁夏公共频道',35,146,'地面'],
-['宁夏经济频道',35,147,'地面'],
-['宁夏文旅频道',35,148,'地面'],
-['宁夏少儿频道',35,149,'地面'],
-['CCTV-1综合',36,0,'央视'],
-['CCTV-2财经',36,1,'央视'],
-['CCTV-7国防军事',36,2,'央视'],
-['CCTV-10科教',36,3,'央视'],
-['CCTV-13新闻',36,4,'央视'],
-['CCTV-17农业农村',36,5,'央视'],
-['CGTN-中国国际电视台',36,6,'央视'],
-['北京卫视4K超高清',350,0,'4K'],
-['东方卫视4K超高清',350,1,'4K'],
-['江苏卫视4K超高清',350,2,'4K'],
-['浙江卫视4K超高清',350,3,'4K'],
-['山东卫视4K超高清',350,4,'4K'],
-['湖南卫视4K超高清',350,5,'4K'],
-['广东卫视4K超高清',350,6,'4K'],
-['四川卫视4K超高清',350,7,'4K'],
-['深圳卫视4K超高清',350,8,'4K']
+["北京卫视","g","27747","卫视"],
+["天津卫视","g","92430","卫视"],
+["河北卫视","g","20738","卫视"],
+["山西卫视","g","60028","卫视"],
+["内蒙古卫视","g","60023","卫视"],
+["辽宁卫视","g","77636","卫视"],
+["吉林卫视","g","32104","卫视"],
+["黑龙江卫视","g","92429","卫视"],
+["东方卫视","g","31325","卫视"],
+["江苏卫视","g","27744","卫视"],
+["浙江卫视","g","27750","卫视"],
+["安徽卫视","g","77635","卫视"],
+["东南卫视","g","18375","卫视"],
+["江西卫视","g","47542","卫视"],
+["山东卫视","g","92426","卫视"],
+["河南卫视","g","18439","卫视"],
+["湖北卫视","g","92427","卫视"],
+["湖南卫视","g","27745","卫视"],
+["广东卫视","g","92428","卫视"],
+["广西卫视","g","35230","卫视"],
+["海南卫视","g","32103","卫视"],
+["重庆卫视","g","77637","卫视"],
+["四川卫视","g","16968","卫视"],
+["贵州卫视","g","81916","卫视"],
+["云南卫视","g","73304","卫视"],
+["西藏卫视","g","60035","卫视"],
+["陕西卫视","g","9304","卫视"],
+["甘肃卫视","g","60001","卫视"],
+["青海卫视","g","60027","卫视"],
+["宁夏卫视","g","60034","卫视"],
+["新疆卫视","g","60030","卫视"],
+["兵团卫视","g","60031","卫视"],
+["深圳卫视","g","92431","卫视"],
+["厦门卫视","g","60037","卫视"],
+["三沙卫视","g","60013","卫视"],
+["金鹰卡通","g","98915","卫视"],
+["CETV-1","g","42634","教育"],
+["山东教育卫视","g","99087","教育"],
+["经济生活","u","https://s1.pull.hebrts.cn/a7f3/m7p3.m3u8","地面"],
+["都市","u","https://s1.pull.hebrts.cn/a7f3/f5q8.m3u8","地面"],
+["文旅体育","u","https://s1.pull.hebrts.cn/a7f3/z1w4.m3u8","地面"],
+["少儿科教","u","https://s1.pull.hebrts.cn/a7f3/r6t2.m3u8","地面"],
+["三农","u","https://s1.pull.hebrts.cn/a7f3/a9s7.m3u8","地面"],
+["吕梁新闻综合","u","https://live.llxw.cn:8088/rftlive/b8786a5cba024cd0938dbd3268b058f5/b8786a5cba024cd0938dbd3268b058f5.m3u8","地面"],
+["朔州新闻综合","u","rtmp://124.167.237.85:9935/live/xwzh2_sb","地面"],
+["朔州生活娱乐","u","rtmp://124.167.233.234:9935/live/shyl_sd","地面"],
+["晋中新闻综合","u","https://live.jztvnews.cn/lsdream/40Xc057/1000/live.m3u8","地面"],
+["内蒙古蒙古语卫视","u","http://play1-qk.nmtv.cn/live/1769652018126032.m3u8","地面"],
+["内蒙古广播电视台新闻综合频道","u","http://play1-qk.nmtv.cn/live/1769652054950003.m3u8","地面"],
+["内蒙古广播电视台少儿频道","u","http://play1-qk.nmtv.cn/live/1769652083789030.m3u8","地面"],
+["内蒙古广播电视台蒙古语文化频道","u","http://play1-qk.nmtv.cn/live/1769652109096027.m3u8","地面"],
+["内蒙古广播电视台文体娱乐频道","u","http://play1-qk.nmtv.cn/live/1769652136365000.m3u8","地面"],
+["内蒙古广播电视台农牧频道","u","http://play1-qk.nmtv.cn/live/1769652168071023.m3u8","地面"],
+["内蒙古广播电视台经济生活频道","u","http://play1-qk.nmtv.cn/live/1769652200508020.m3u8","地面"],
+["呼和浩特台新闻综合","u","http://play1-qk.nmtv.cn/live/1735545967595013.m3u8","地面"],
+["包头台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546150395017.m3u8","地面"],
+["呼伦贝尔台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546791130040.m3u8","地面"],
+["兴安盟台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546886977046.m3u8","地面"],
+["通辽台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546745882037.m3u8","地面"],
+["赤峰台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546697341033.m3u8","地面"],
+["锡林郭勒盟台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546994821050.m3u8","地面"],
+["乌兰察布台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546836103043.m3u8","地面"],
+["鄂尔多斯台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546299241021.m3u8","地面"],
+["巴彦淖尔台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546423467029.m3u8","地面"],
+["乌海台新闻综合","u","http://play1-qk.nmtv.cn/live/1735546358166026.m3u8","地面"],
+["阿拉善盟台新闻综合","u","http://play1-qk.nmtv.cn/live/1735547046115053.m3u8","地面"],
+["吉林都市频道","u","https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/7e8474e6daea44ccaa5aa2300191439e/index.m3u8","地面"],
+["吉林生活频道","u","https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/0a76740c72b74fabae611845aa21e06a/index.m3u8","地面"],
+["吉林影视频道","u","https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/906341e6f19b4c4bacdc89941eb85d12/index.m3u8","地面"],
+["吉林乡村频道","u","https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/3ffc4824dce54b92be185555923ce382/index.m3u8","地面"],
+["吉林综艺文化频道","u","https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/b3925adaf01e41f287f482f0aea3d233/index.m3u8","地面"],
+["长春综合频道","u","http://stream2.jlntv.cn/jlcc/sd/live.m3u8?_upt=62fc42641745340902","地面"],
+["吉林新闻综合频道","u","http://stream2.jlntv.cn/jilin1/sd/live.m3u8?_upt=fc747c681743410988","地面"],
+["延边卫视","u","https://srs.iyb983.cn/video/CYS/index.m3u8","地面"],
+["四平新闻综合频道","u","http://stream2.jlntv.cn/sptv/sd/live.m3u8?_upt=f27750421743154598","地面"],
+["辽源新闻综合频道","u","http://stream2.jlntv.cn/liaoyuan1/sd/live.m3u8?_upt=4394dd011743349040","地面"],
+["白城新闻综合频道","u","http://stream2.jlntv.cn/baicheng1/sd/live.m3u8?_upt=38fb03bc1743340233","地面"],
+["通化新闻综合频道","u","http://lsfb.avap.jilintv.cn/zqvk7vpj/channel/43ea5771aa44421591f9dfd2b71f1b9b/index.m3u8","地面"],
+["白山新闻综合频道","u","http://stream2.jlntv.cn/baishan1/sd/live.m3u8?_upt=76b153931743154677","地面"],
+["黑龙江文体频道","u","https://idclive.hljtv.com:4430/live/hljwy_hd.m3u8","地面"],
+["黑龙江影视频道","u","https://idclive.hljtv.com:4430/live/hljys_hd.m3u8","地面"],
+["黑龙江新闻法治频道","u","https://idclive.hljtv.com:4430/live/hljxw_hd.m3u8","地面"],
+["黑龙江都市频道","u","https://idclive.hljtv.com:4430/live/dushi_hd.m3u8","地面"],
+["黑龙江农业・科教频道","u","https://idclive.hljtv.com:4430/live/hljgg_hd.m3u8","地面"],
+["齐齐哈尔新闻综合频道","u","https://rmplive.hljtv.com/live/qiqihaer.m3u8","地面"],
+["七台河新闻综合频道","u","https://rmplive.hljtv.com/live/qitaihe.m3u8","地面"],
+["鹤岗新闻综合频道","u","https://rmplive.hljtv.com/live/hegang.m3u8","地面"],
+["黑河新闻综合频道","u","https://rmplive.hljtv.com/live/heihe.m3u8","地面"],
+["大兴安岭新闻综合频道","u","https://rmplive.hljtv.com/live/daxinganling.m3u8","地面"],
+["江苏城市频道","u","https://zjcn-live-play-encrypted.jstv.com/live/jscs_live.m3u8?txSecret=770ea6468e56969adb536344a078cef0&txTime=6B21565C","地面"],
+["江苏综艺频道","u","https://zjcn-live-play-encrypted.jstv.com/live/jszy_live.m3u8?txSecret=e35eaa5dc0bcb9f52df182cf07acad8f&txTime=6B21565C","地面"],
+["江苏影视频道","u","https://zjcn-live-play-encrypted.jstv.com/live/jsys_live.m3u8?txSecret=dc0cae5cdc49225dd123ee1cb14bf697&txTime=6B21565C","地面"],
+["江苏新闻频道","u","https://zjcn-live-play-encrypted.jstv.com/live/jsxw_live.m3u8?txSecret=f97ebe38d438b5eae2b21bc1674513fd&txTime=6B21565C","地面"],
+["江苏体育休闲频道","u","https://zjcn-live-play-encrypted.jstv.com/live/jsxx_live.m3u8?txSecret=54f10ee55c99aac5c733ccfa8dd595e4&txTime=6B21565C","地面"],
+["江苏优漫卡通频道","u","https://zjcn-live-play-encrypted.jstv.com/live/ymkt_live.m3u8?txSecret=a90d30efbe9d9653eb6a6dcfb0de542c&txTime=6B21565C","地面"],
+["常州新闻综合频道","u","https://zjcn-live-play-encrypted.jstv.com/live/changzhou.m3u8?txSecret=2393ccad1bd6cf8ca40b841384677d80&txTime=6B21565C","地面"],
+["钱江都市","u","rtmp://splay-qukan.cztv.com/live/1792059352668052?auth_key=1886667371-a351173879224e5fbbb4412bf9f96eff-0-de13c2186941a507a27a3438213d2169","地面"],
+["经济生活","u","rtmp://splay-qukan.cztv.com/live/1792060094123056?auth_key=1886668326-379148691825438db322fe5c1545be6b-0-ae4e25174445c06889d2da4cf99c48af","地面"],
+["教科影视","u","rtmp://splay-qukan.cztv.com/live/1792059848292249?auth_key=1886667907-3d9b01248b784f0dad521e451a627376-0-810b24f67775043e86a4337d9660392c","地面"],
+["公共新闻","u","rtmp://splay-qukan.cztv.com/live/1792055074527257?auth_key=1886663369-fc62324b8394423eb881cb2abeabc517-0-a618ee233fa7c69a5d1ae05df5e3a26c","地面"],
+["民生休闲","u","rtmp://splay-qukan.cztv.com/live/1792059771757250?auth_key=1886667772-951bbd2034684d73940470ed3eebc32a-0-adc4291abba5c186e3ead67a1683e790","地面"],
+["浙江少儿","u","rtmp://splay-qukan.cztv.com/live/1792055184232041?auth_key=1886663369-8067bfcb3c684fe98dc7e8ab4b018582-0-3adb461e15e39f56e7a75b9b7f80377d","地面"],
+["之江记录","u","rtmp://splay-qukan.cztv.com/live/1792059569549053?auth_key=1886667570-0a0495d59acc4c91b40c880e197d70a3-0-c404a473fc7679b6d4ec8c9a12d32de0","地面"],
+["浙江国际","u","rtmp://splay-qukan.cztv.com/live/1792059683719054?auth_key=1886667684-6bebe556fb6245eeb08862e05abed32d-0-69820bc48e534f31474841aebbc09102","地面"],
+["杭州电视台综合频道","u","rtmp://play.htv-1.com/tv/htv1","地面"],
+["温州新闻综合","u","http://play-qk.wzrb.com.cn/live/1728463192330572.m3u8?auth_key=2109032891-727f77061cb64723a1ace13b32355fe2-0-7ecddffead7bbd1662bf36bced4845cf","地面"],
+["衢州新闻综合","u","https://hls.quklive.com/live/play-sh-21.quklive.com/1786269336829351.m3u8?auth_key=2108373975-c392e694efa24b488019f727154c3e3b-0-e9e4f6061d8c7f8764d17ff27f67ef9b","地面"],
+["安徽公共频道","u","https://live.ahcartv.dev.geek-zoo.cn/live/ggtv.m3u8?txSecret=dc4b32e3220de934aa38e3f8e9cfe15d&txTime=6B35F8C0","地面"],
+["安徽国际频道","u","https://live.ahcartv.dev.geek-zoo.cn/live/gjtv.m3u8?txSecret=d17de021288dc173063072db72501f73&txTime=6B35F8C0","地面"],
+["安徽经济生活频道","u","https://live.ahcartv.dev.geek-zoo.cn/live/jjshtv.m3u8?txSecret=002c5d36f8956d31be1c550b8561a1a7&txTime=6B35F8C0","地面"],
+["安徽农业科教频道","u","https://live.ahcartv.dev.geek-zoo.cn/live/nykjtv.m3u8?txSecret=566cb22da0c8663bf5f0bca469b1f0bf&txTime=6B35F8C0","地面"],
+["安徽影视频道","u","https://live.ahcartv.dev.geek-zoo.cn/live/ystv.m3u8?txSecret=f965f3cc315e5d517a91f300228cc7cb&txTime=6B35F8C0","地面"],
+["安徽综艺体育频道","u","https://live.ahcartv.dev.geek-zoo.cn/live/zytytv.m3u8?txSecret=a851730068d441dec1a5bcf3c0210b29&txTime=6B35F8C0","地面"],
+["淮北新闻综合","u","https://live.ahcartv.dev.geek-zoo.cn/live/hbds.m3u8?txSecret=ea62b957fe7309a56efe0793c9a6b7fb&txTime=6B35F8C0","地面"],
+["亳州综合频道","u","http://zbbf2.ahbztv.com/live/416.m3u8","地面"],
+["蚌埠新闻","u","https://live.ahcartv.dev.geek-zoo.cn/live/bbtv.m3u8?txSecret=68fd9d29cac0f83d282a45158ec61fb3&txTime=6B35F8C0","地面"],
+["芜湖新闻综合","u","https://live.ahcartv.dev.geek-zoo.cn/live/whpd.m3u8?txSecret=41713449ef0d5922f1506c590b1bea1c&txTime=6B35F8C0","地面"],
+["宣城综合","u","https://live.ahcartv.dev.geek-zoo.cn/live/xctv.m3u8?txSecret=f4e8522e5438381bd1674c92bf369298&txTime=6B35F8C0","地面"],
+["黄山新闻综合","u","http://hslive.hsnewsnet.com/lsdream/hve9Wjs/1000/live.m3u8","地面"],
+["宿州新闻综合","u","rtmp://live.ahsz.tv/video?token=5ee5b1c3db702657f412ed18d270cdb7/s10001-szzh","地面"],
+["江西都市频道","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv2.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["江西经济·生活频道","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv3.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["江西公共·农业频道","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv5.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["江西少儿频道","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv6.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["江西新闻频道","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv7.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["南昌市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_nanchang.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["九江市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_jiujiang.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["景德镇市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_jingdezhen.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["萍乡市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_pingxiang.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["新余市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_xinyu.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["鹰潭市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_yingtan.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["宜春市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_yichun.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["上饶市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_shangrao.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["吉安市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_jian.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["抚州市广播电视台","u","https://play-live-hls.jxtvcn.com.cn/live-city/tv_fuzhou.m3u8?uid=0&time=1797343308&sign=23e9262feb8ba2349abbb1793bd7c32a","地面"],
+["黄冈新闻综合","u","https://p8.vzan.com/22461/665183782701132405/live.m3u8?zbid=22461&tpid=149921269","地面"],
+["黄石新闻综合","u","https://44721.hlsplay.aodianyun.com/tv_radio_44721/tv_channel_3031.m3u8?auth_key=3310696673-0-0-0a89119fd258cfc80ef8db3cbfc3e790&extra_key=OjVlA1M6NXaBp27VgwrWdnxkTx34iJChrdCA4wi2Rjq-VPDl85HsFAzyfCWsVw2SAwwrnpWzYlr8ckaC18qwAy7gCtg_rEnLiP0ti5JA9q32a6po3sDHlmrd9pUrSjQ2VoAGLXZmD_EA8_YXrUoHnnDfxDjRjzUclg6yWSDe8JE","地面"],
+["荆门新闻综合","u","https://stream.jmtv.com.cn/xwzh/sd/live.m3u8?_upt=341f4b8e1791883036","地面"],
+["随州综合","u","https://34766.hlsplay.aodianyun.com/guangdianyun_34766/tv_channel_304.m3u8?auth_key=1823568925-0-0-029e91e2989e58e0887f81afe4485b1a&extra_key=Kte7zJT-asFsiEaJRPj90F13NOjoog1bU1eoSk1doXMfDUXg4tTzwE8KlfXNEx_zPaRNs4sgJ3FgjdflPwCmt5MyVCQRYTdqGtndqcnvN4ZjoCuzp2ndEuL5yI0xAfhen_Y1HVaEYCuCFDbo02J-5J2OWTzAKcanI2fiBxa3UWU","地面"],
+["随州农村","u","https://34766.hlsplay.aodianyun.com/guangdianyun_34766/tv_channel_305.m3u8?auth_key=1823568978-0-0-7c0ec8815d2245aa2e13412fc6160e28&extra_key=fAvoillCleDVd7SvVo9lUcPACyOi-_Nn_JzNKPkrnKWHgh5SvX_PM7J0T63piuntXLcDoAhh9BiE6HGuYBx8pr6QLyHeC_KfI-eOT8aR6nZeA0_BLY7fUXUSNVSSwuvWy8Bw1SzUGEZ-9t_CHCj7HeLX--0LhqX76kvVJzMISKo","地面"],
+["襄阳经济生活","u","https://34911-live.hlsplay.aodianyun.com/tv_radio_34911/tv_channel_2675.m3u8?auth_key=1886573920-0-0-0c874626dbcfee156191d58656a2a594&extra_key=V0tf7CZxSXJnBfZiWdYR5wB7Th40anxBp9AAfWzI0Uw4a52A9VbbaWRUR0gZyO1M7jJIFlKk56UjPdNmxrd2BRZmEBr9wylt_FxPfoMbs3t6YZyY2vToTuhS9tbzf-ELFyYHPTJxRQ7vcpy427YK17z3hxJHnQuT0aNlNtJqInE","地面"],
+["孝感新闻综合","u","https://31176-live.hlsplay.aodianyun.com/lms_31176/tv_channel_64.m3u8?auth_key=3368833476-0-0-a2352eafd864983abbfcc43b5f718703&extra_key=xZGBuyU_BXzBldgqatf-hgUnD3UNs2YrgwOuUZs1PL7EueCQ6XUAz3bPuJYzxAwwnLwpw714Zcism8ET38mn91OwKUTwy9h9OrGYzZbXpOOsx5UuPi5mZvmUjMIJ4utbUe-rgInp51W8-FVedcC_MwrrMbmMq-f-ADw4R8kS5DE","地面"],
+["孝感生活","u","https://31176-live.hlsplay.aodianyun.com/tv_radio_31176/tv_channel_3683.m3u8?auth_key=3368833511-0-0-e5a071c942c8a2b4247a08569e0584ba&extra_key=9-iHjLWOWOCgPQbSb5Z2-fEtor0DBejR5SIP_qPC18-yloSmqWHdiMb6btNjQ-MBAwp2dxm5Y5VWKDQx3LcTYw2l8ub8vkHlVOBp8pyilm6r7cb9b9FG4Xk2xDCEpQqFO6cHXUMzvB1qYA_nPWvCm5ZlKK7mMTzqW0xuMs1IyfM","地面"],
+["宜昌新闻综合","u","https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8","地面"],
+["宜昌旅游生活","u","https://liveplay.ycrmt.cn/sxgd/lysh.m3u8","地面"],
+["长沙新闻综合","u","https://35848-live.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_346.m3u8?auth_key=1827562249-0-0-3d20ddee1ec840d7460ac6e3a9cb32e2&extra_key=fOKBT4wd6Ly9yyWc2DnUZK9Ki3jOG8lMk2JyW3IB3Vw2Qz0n2GmuEDSAwOXwT1MQep7g8bjXc48HDDQRGQYbrCBTwhc3JvN3RvVVvNll6R0V0XR8XapWcdErfz_T8Oen711krdRrOjqh-TsA5tzmoGXmgSo1mGkqM6UUtZsAilo","地面"],
+["长沙政法","u","https://35848-live.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_348.m3u8?auth_key=1827562234-0-0-3a3362dd1bca568e5559d54214246b2d&extra_key=L5knV2eac1t9qWpBm7xrAnivXAkS6PPtFET3cVPD1uJ9CNJVagjyqkbvFCi261BeJL1hcFhLqBQSMyYb6-cXhEUTjcnI21o0QsWJpQeCib2FBvBy8ArTooN5Pn5uwsYRXNN8MmQtxmjGfTQI24x69QMi3zE3YhoxAOaz5nWy8GA","地面"],
+["长沙文旅","u","https://35848-live.hlsplay.aodianyun.com/tv_radio_35848/tv_channel_3830.m3u8?auth_key=1827562193-0-0-5f84487c9b0ee9dadc58dd27c9c110ce&extra_key=6Bvehay02VjVUAe5OxqRUCrgjQILhBx-5L0hloNUNvNvD82Rxm9YD86UdE3RCAnu5dqYoXSz4K-qO-SmV7lG4tH2cw0yOncEzGI2n3ow6ZsOFw-krgf5Dbtn2JNQiuihZaZsDu4jdq2XiOGud1NpM9OUGHLFtjbNkOjwAZ0Bpng","地面"],
+["长沙移动电视","u","https://35848-live.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_356.m3u8?auth_key=1827562216-0-0-9f677e25bb81772bb2a03a6131bb75c2&extra_key=G_VcVY1pWkoRTaHq0duvQ0rQKmSAK1qIUqq8nZtTEaJxhVdix-FmzP_cDVb2dnPxkwScECaFuD3AZ-1SS6mcA78u0laXoaSfWuz20wVeSjmyA_pHJrV_8xoKwjEf4nL5sxNl3GSbVi8bo6jbk_Kv2MzpWyoSCdJvtu1W9RQxLws","地面"],
+["郴州新闻","u","https://pull2.ngcz.tv/SXRM/CZ20261211.m3u8?auth_key=1796953744-0-0-88d487466e26d2d4fefe0c4d34bd143c","地面"],
+["常德新闻综合","u","https://live.changdejia.com/cdtv-pdzb/xwzh-zgst.m3u8?auth_key=1791936989-0-0-e52380b72a3ee3c60a41a8904121a166","地面"],
+["广州综合","u","https://tencentplaybusiness.gztv.com/live/zonghes.m3u8","地面"],
+["珠海新闻综合","u","https://publive.zhrct.com/zhtv1/zhtv1.m3u8?auth_key=1846377627-0-0-0299971d8df328389d66143f799797aa","地面"],
+["韶关新闻综合","u","https://live.sgmsw.cn/hls/lhx1FUeZg/playlist.m3u8","地面"],
+["河源综合","u","http://tmpstream.hyrtv.cn/xwzh/sd/live.m3u8","地面"],
+["梅州综合","u","https://livepull.hellohakka.cn/live/ch_zonghe.m3u8","地面"],
+["惠州新闻综合","u","http://b.hzrtvbackup1.hztvmg.com/AppName/StreamName.m3u8","地面"],
+["汕尾新闻综合","u","https://iswtv.swrtv.com/live/xwzhpd.m3u8","地面"],
+["东莞新闻综合","u","https://stream.sun0769.com/dgrtv1/mp4tv1_1500/index.m3u8","地面"],
+["中山综合","u","https://v.zsbtv.com.cn/lsdream/qTl38me/1000/live.m3u8","地面"],
+["江门综合","u","http://tidelive.jmtv.cn/lsdream/BRXH74E/800/z7ddRgH.m3u8","地面"],
+["阳江综合","u","https://yangjiang-live2.itouchtv.cn/tv/yjzh.m3u8?auth_key=1792723300-0-0-d9816e4d3fe9b1d9da2ff0cb93dc703f","地面"],
+["湛江新闻综合","u","https://gbtv-hls-wjq.zjwtv.com/zjtv/zhpd.m3u8","地面"],
+["茂名综合","u","https://maoming-live2.itouchtv.cn/tv/mmzh.m3u8?auth_key=1792723085-0-0-343016f6b6a8d375a36d06513d516fd6","地面"],
+["潮州新闻综合","u","http://livezhpd.czbtv.com:38880/live/ctvzhpd.m3u8?secret=czbtv20260101","地面"],
+["重庆新闻","u","https://lwhtest.cbgcloud.cn/live/cbg_cqnews.m3u8","地面"],
+["巴中综合频道","u","https://bzrmtlive.bzitv.cn/live/240726Bztv001001.live.flv","地面"],
+["德宏新闻综合频道","u","https://hwapi.yntv.net/ew265l/d919nz.m3u8","地面"],
+["文山综合频道","u","https://hwapi.yntv.net/ew265l/29vf20.m3u8","地面"],
+["红河综合频道","u","https://hwapi.yntv.net/ew265l/b4v0s0.m3u8","地面"],
+["临沧新闻综合频道","u","https://hwapi.yntv.net/6tt654/1i495z.m3u8","地面"],
+["昭通综合频道","u","https://hwapi.yntv.net/ew265l/5fkqnm.m3u8","地面"],
+["楚雄新闻频道","u","https://hwapi.yntv.net/ew265l/848y54.m3u8","地面"],
+["大理新闻综合频道","u","https://hwapi.yntv.net/ew265l/n944fg.m3u8","地面"],
+["丽江新闻综合频道","u","https://hwapi.yntv.net/ew265l/ke88o9.m3u8","地面"],
+["玉溪新闻综合频道","u","https://hwapi.yntv.net/r5fc3f/4kzlat_hd.m3u8","地面"],
+["迪庆新闻综合频道","u","https://hwapi.yntv.net/ew265l/d543pi.m3u8","地面"],
+["怒江新闻综合频道","u","https://hwapi.yntv.net/s5xpv2/9r4ei4.m3u8","地面"],
+["保山综合频道","u","https://hwapi.yntv.net/7y80ii/7672o4.m3u8","地面"],
+["曲靖综合频道","u","https://hwapi.yntv.net/ew265l/9gp7eg.m3u8","地面"],
+["藏语卫视","u","https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8","地面"],
+["拉萨汉语综合","u","https://live.lasatv.cn/HYZH/20260114.m3u8?auth_key=1823328676-0-0-f010726bb255eac8c0aa85d86992d9dd","地面"],
+["日喀则汉语","u","https://consolestream.rkzrm.cn:20323/4.m3u8","地面"],
+["日喀则藏语","u","https://consolestream.rkzrm.cn:20323/8.m3u8","地面"],
+["宁夏公共频道","u","https://hls.ningxiahuangheyun.com/live/nxgg1M.m3u8","地面"],
+["宁夏经济频道","u","https://hls.ningxiahuangheyun.com/live/nxjj1M.m3u8","地面"],
+["宁夏文旅频道","u","https://hls.ningxiahuangheyun.com/live/nxwl1M.m3u8","地面"],
+["宁夏少儿频道","u","https://hls.ningxiahuangheyun.com/live/nxse1M.m3u8","地面"],
+["CCTV-1综合","g","27748","央视"],
+["CCTV-2财经","g","42623","央视"],
+["CCTV-7国防军事","g","42629","央视"],
+["CCTV-10科教","g","42631","央视"],
+["CCTV-13新闻","g","58473","央视"],
+["CCTV-17农业农村","g","49695","央视"],
+["CGTN-中国国际电视台","g","8418","央视"],
+["北京卫视4K超高清","u","https://visual-play.v.btime.com/live/btv_shiting_s110.m3u8?txSecret=7c0b37e48cc64c28b5ebf50756281dfb&txTime=6B21551C","4K"],
+["东方卫视4K超高清","u","https://dfaudiovisual-pull.netapitest.com/smg/dtv4k08.m3u8?txSecret=791b27a1b5f7e50454ec7ec6129673c3&txTime=6B21551C","4K"],
+["江苏卫视4K超高清","u","https://zjcn-live-play-encrypted.jstv.com/4klive/jsws4kpro.m3u8?txSecret=63aeef7b7364f3104d196b42f130c9d8&txTime=6B21551C","4K"],
+["浙江卫视4K超高清","u","rtmp://splay-qukan.cztv.com/live/1772245522241227?auth_key=1866869312-dee0397caa6b476fad677a3b60bf3d1d-0-c88c1af0498a18f731da9aab70eaf45c","4K"],
+["山东卫视4K超高清","u","https://alivealone302.litenews.cn/21/c43e2c9a802f42dbb432d30f60cb86f2/playlist.m3u8?k=857551730e7d47ed532fcede3c1a0105&t=1797342220","4K"],
+["湖南卫视4K超高清","u","http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8","4K"],
+["广东卫视4K超高清","u","https://chinaaudiovisual.gdtv.cn/live/gdws4k.m3u8?txSecret=7e0e0b2542977b6e1d32faea621f2a69&txTime=6B21551C","4K"],
+["四川卫视4K超高清","u","https://hcmmslivef.scgczm.com/live/4ksctv1.m3u8?auth_key=1797346588-0-0-d22455ede969f57f9c368c5e9b469897","4K"],
+["深圳卫视4K超高清","u","http://livepull-vidchina.sztv.com.cn/live/4KBack.m3u8?txSecret=6155cc14bd08c3378520b177844cc839&txTime=6AE5AECB","4K"],
 ];
 
 function stvFind(id) {
   id = String(id || '').replace(/^\s+|\s+$/g, '');
   if (!id) return STV_CHANS[0];
-  // 数字编号 1-based
   if (/^\d+$/.test(id)) {
     var n = parseInt(id, 10) - 1;
     if (n >= 0 && n < STV_CHANS.length) return STV_CHANS[n];
   }
-  // 名称精确 / 包含
-  for (var i = 0; i < STV_CHANS.length; i++) {
-    if (STV_CHANS[i][0] === id) return STV_CHANS[i];
-  }
-  for (var j = 0; j < STV_CHANS.length; j++) {
-    if (STV_CHANS[j][0].indexOf(id) >= 0) return STV_CHANS[j];
-  }
+  for (var i = 0; i < STV_CHANS.length; i++) if (STV_CHANS[i][0] === id) return STV_CHANS[i];
+  for (var j = 0; j < STV_CHANS.length; j++) if (STV_CHANS[j][0].indexOf(id) >= 0) return STV_CHANS[j];
   return null;
+}
+
+/* ------- geHuaLive 302 -> 真实 m3u8（自制 sign，无需 token） ------- */
+function stvResolve(code, optional) {
+  var u = STV_API + '/storage/geHuaLive?code=' + code;
+  var s = stvSign(u, '', stvNow());
+  var r = stvReq(u, 'GET', { 'sign': s, 'User-Agent': 'okhttp/3.11.0' }, '', true);
+  var finalUrl = (r && r.url) ? r.url : '';
+  if (finalUrl && /^https?:\/\//i.test(finalUrl) && finalUrl.indexOf('geHuaLive') < 0) return finalUrl;
+  var hs = (r && r.headers) ? r.headers : {};
+  var loc = hs['Location'] || hs['location'] || '';
+  if (loc && /^https?:\/\//i.test(loc)) return loc;
+  // 兜底：部分 runner 把 302 目标放在 body 或 code 字段
+  if (optional) {
+    var j = stvJson(r.body);
+    if (j && j.url) return j.url;
+  }
+  return '';
 }
 
 function main(item) {
@@ -465,31 +419,13 @@ function main(item) {
   var ch = stvFind(raw);
   if (!ch) return JSON.stringify({ url: '', error: '视听中国：未知频道 ' + raw });
 
-  var name = ch[0], cid = ch[1], cat = ch[2];
-  var data = stvColumn(cid);
-  if (!data) return JSON.stringify({ url: '', error: '视听中国：获取频道列表失败（' + cat + '）' });
-
-  var url = '';
-  for (var i = 0; i < data.length; i++) {
-    var ma = data[i].mediaAsset || {};
-    if ((ma.title || '').replace(/\s+/g, '') === name.replace(/\s+/g, '') || ma.id === undefined) {
-      // 按索引匹配（STV_CHANS 的 index 在表里第二位之后补充）
-    }
-  }
-  // 用名称匹配
-  for (var k = 0; k < data.length; k++) {
-    var m = data[k].mediaAsset || {};
-    var t = (m.title || '').replace(/\s+/g, '');
-    if (t === name.replace(/\s+/g, '')) { url = m.url || ''; break; }
-  }
-  if (!url) return JSON.stringify({ url: '', error: '视听中国：未找到频道 ' + name });
-
+  var name = ch[0], typ = ch[1], payload = ch[2], cat = ch[3];
   var finalUrl = '';
-  if (url.indexOf('geHuaLive') >= 0) {
-    var cm = /code=(\d+)/.exec(url);
-    if (cm) finalUrl = stvResolve(cm[1]);
-  } else if (/^(https?:|rtmp:)/i.test(url)) {
-    finalUrl = url;
+  if (typ === 'g') {
+    finalUrl = stvResolve(payload, true);
+    if (!finalUrl) return JSON.stringify({ url: '', error: '视听中国：' + name + ' 签发失败（code=' + payload + '）' });
+  } else {
+    finalUrl = payload;
   }
   if (!finalUrl) return JSON.stringify({ url: '', error: '视听中国：' + name + ' 解析失败' });
   stvLog(name + ' -> ' + finalUrl.slice(0, 90));
