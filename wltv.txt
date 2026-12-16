@@ -180,7 +180,6 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 海南卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227216/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 兵团卫视,rtsp://183.252.176.54/PLTV/88888888/224/3221226804/48628997.smil
 兵团卫视,http://39.135.55.105:6610/PLTV/88888888/224/3221227168/index.m3u8?servicetype=1
-厦门卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=34
 厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws
 厦门卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221226781/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 海峡卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227198/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
@@ -195,7 +194,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 农林卫视,webview://http://live.snrtv.com/nl
 大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
 大湾区卫视,webview://https://www.gdtv.cn/tvChannelDetail/51
-山东教育卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=38
+
 
 4K频道,#genre#
 CCTV16 4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
@@ -208,6 +207,9 @@ CCTV16 4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162
 深圳卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227489/index.m3u8
 山东卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227568/index.m3u8
 四川卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227427/index.m3u8
+
+四川卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227427/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+山东卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227568/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 
 浙江卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227505/147396573.smil
 湖南卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227530/147396820.smil
@@ -756,7 +758,6 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 福州少儿,http://live.zohi.tv/video/s10001-fztv-4/index.m3u8
 厦视一套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm1
 厦视二套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm2
-厦门卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=34
 厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws
 厦门移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmyd
 
