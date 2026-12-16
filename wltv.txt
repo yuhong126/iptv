@@ -180,6 +180,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 海南卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227216/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 兵团卫视,rtsp://183.252.176.54/PLTV/88888888/224/3221226804/48628997.smil
 兵团卫视,http://39.135.55.105:6610/PLTV/88888888/224/3221227168/index.m3u8?servicetype=1
+厦门卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=34
 厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws
 厦门卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221226781/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 海峡卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227198/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
@@ -194,6 +195,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 农林卫视,webview://http://live.snrtv.com/nl
 大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
 大湾区卫视,webview://https://www.gdtv.cn/tvChannelDetail/51
+山东教育卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=38
 
 4K频道,#genre#
 CCTV16 4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
@@ -223,6 +225,10 @@ CCTV16 4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162
 
 凤凰资讯,http://e1.woc.iiiya.cn:18888/rtp/239.61.2.183:9086
 凤凰中文,http://e1.woc.iiiya.cn:18888/rtp/239.61.2.184:9092
+
+凤凰资讯,http://www.zyhfm.com:8088/rtp/239.69.2.19:11268
+凤凰中文,http://www.zyhfm.com:8088/rtp/239.69.2.20:11274
+
 
 凤凰中文,http://221.7.175.154:8445/tsfile/live/1020_1.m3u8?key=txiptv&playlive=1&authid=0
 凤凰资讯,http://221.7.175.154:8445/tsfile/live/1021_1.m3u8?key=txiptv&playlive=1&authid=0
@@ -396,6 +402,13 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 内蒙古农牧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgnm
 内蒙古蒙古语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgmgwh
 
+内蒙古蒙语,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=48
+内蒙古新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=49
+内蒙古少儿,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=50
+内蒙古蒙古语,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=51
+内蒙古文体,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=52
+内蒙古农牧,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=53
+内蒙古经济,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=54
 
 
 辽宁,#genre#
@@ -743,6 +756,7 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 福州少儿,http://live.zohi.tv/video/s10001-fztv-4/index.m3u8
 厦视一套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm1
 厦视二套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm2
+厦门卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=34
 厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws
 厦门移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmyd
 
@@ -822,6 +836,7 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 山东文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=yspd
 山东生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=shpd
 山东综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sdtv.js?id=zypd
+
 
 山东齐鲁,webview://https://v.iqilu.com/live/qlpd/
 山东新闻,webview://https://v.iqilu.com/live/ggpd/
