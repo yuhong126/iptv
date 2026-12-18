@@ -1,5 +1,5 @@
 央视,#genre#
-CCTV4K超高清,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227510/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+CCTV4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227510/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 
 CCTV1,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221225829/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CCTV2,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221225923/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
@@ -197,22 +197,22 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 
 
 4K频道,#genre#
-CCTV4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227488/136427084.smil
+CCTV4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227488/136427084.smil
 CCTV-16(4K),rtsp://112.50.233.148/PLTV/88888888/224/3221227562/167992110.smil
-北京卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227476/135487844.smil
-广东卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227520/152813068.smil
-深圳卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227524/152813040.smil
-东方卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227512/147396182.smil
-江苏卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227526/147396617.smil
-浙江卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227505/147396573.smil
-山东卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227516/147396708.smil
-湖南卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227530/147396820.smil
-四川卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227407/147396849.smil
-贵州卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227544/174975364.smil
-辽宁卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227533/174975449.smil
-重庆卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227566/174980311.smil
-江西卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227552/174980525.smil
-天津卫视4K超高清,rtsp://112.50.233.148/PLTV/88888888/224/3221227560/174983181.smil
+北京卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227476/135487844.smil
+广东卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227520/152813068.smil
+深圳卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227524/152813040.smil
+东方卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227512/147396182.smil
+江苏卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227526/147396617.smil
+浙江卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227505/147396573.smil
+山东卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227516/147396708.smil
+湖南卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227530/147396820.smil
+四川卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227407/147396849.smil
+贵州卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227544/174975364.smil
+辽宁卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227533/174975449.smil
+重庆卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227566/174980311.smil
+江西卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227552/174980525.smil
+天津卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227560/174983181.smil
 
 CCTV-16(4K),http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 湖南卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227549/index.m3u8
@@ -1030,7 +1030,7 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 广东卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1182
 广东珠江,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1183
 大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
-广东4K超高清,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1198
+广东4K,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1198
 广东新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1186
 广东体育,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1184
 广东民生,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1185
