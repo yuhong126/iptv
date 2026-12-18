@@ -129,6 +129,8 @@ CCTV风云音乐,http://ymz.stkeyu.top:8303/udp/239.253.43.29:5146
 CCTV风云音乐,http://ymz.stkeyu.top:8303/udp/239.253.43.6:5146
 CCTV卫生健康,http://ymz.stkeyu.top:8303/udp/239.77.0.212:5146
 
+CCTV中学生,http://live-play.zxstv.com.cn/zhongxuesheng/zhongxuesheng.m3u8
+
 
 CETV-1,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227067/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CETV-1,rtsp://61.135.88.136/PLTV/88888892/224/3221226065/10000100000000060000000000384776_0.smil&http://111.192.28.24:8888
@@ -140,7 +142,7 @@ CETV-4,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227192/in
 CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 
 重温经典,http://8.138.7.223/tv/cwjd.php
-
+重温经典,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/5gtv.js?id=30167
 
 
 卫视,#genre#
@@ -194,6 +196,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 农林卫视,webview://http://live.snrtv.com/nl
 大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
 大湾区卫视,webview://https://www.gdtv.cn/tvChannelDetail/51
+亚洲卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/asiasatv.js
 
 
 4K频道,#genre#
