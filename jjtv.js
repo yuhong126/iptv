@@ -134,16 +134,29 @@ function main(item) {
     { name: '九江三套', activityId: 1776821070594049 }
   ];
 
-  // APP 前端逆向得到的固定签名常量
+  // APP 前端逆向得到的签名常量（2026-12-22 重新抓包校准）
+  // 网关域名已迁移：app.jjntv.cn(官网,已失效) -> appi.jxrmdn.cn(APP 实际接口)
+  var API_HOST = 'appi.jxrmdn.cn';
   var TENANT_ID = '314';
-  var SESSION_ID = '111111111111111111111111';
+  // 2026-12-22 实测：SESSION_ID 是设备绑定稳定值（两次冷启动一致），
+  // 旧脚本写死的 24 位全 1 已被服务端拒绝（签名无效 10102）。
+  var SESSION_ID = '6b2a0e4622e1580019472012';
   var SECRET = 'FR*r!isE5W';
+  // 该 token 为 APP 匿名设备 token（base64 deviceId），随包固定，非登录态
+  var TOKEN = 'MDAwMDAwMDAtNjdkYS05YTdlLWZmZmYtZmZmZmYzMzVlN2E1';
+  var UA = '5.3.5;00000000-67da-9a7e-ffff-fffff335e7a5;Vivo V1923A;Android;9;Release;7.0.0';
   var API_CH = '/api/tvLiveChannel/getChannelByType';
   var API_URL = '/api/quklive/generateTempPlayUrl';
 
-  var hasKu9 = (typeof ku9 !== 'undefined' && ku9);
-  if (!hasKu9 || typeof ku9.request !== 'function') {
-    return { url: '当前播放器不支持 JS 源（缺少 ku9.request），请升级到新版 mytv' };
+  // 统一请求入口：优先 ku9.request，回退 mytv.request（两者在 mytv/酷9 均存在）
+  function httpReq(url, method, headers, body) {
+    if (typeof ku9 !== 'undefined' && ku9 && typeof ku9.request === 'function') {
+      return ku9.request(url, method, headers, body);
+    }
+    if (typeof mytv !== 'undefined' && mytv && typeof mytv.request === 'function') {
+      return mytv.request(url, method, headers, body);
+    }
+    return null;
   }
 
   // ---- 解析 id ----
@@ -164,9 +177,13 @@ function main(item) {
 
   // ---- 构造带签名的请求头（完全复刻 APP 网关）----
   function signedHeaders(path) {
+    // 关键：签名只覆盖"纯路径"，不含 query。
+    // 例：请求 /api/quklive/generateTempPlayUrl?activityId=xxx&minutes=30
+    //     签名原文用 /api/quklive/generateTempPlayUrl（2026-12-22 抓包证实）
+    var sigPath = (path + '').split('?')[0];
     var rid = jjUuid();
     var ts = String((new Date()).getTime());
-    var raw = path + '&&' + SESSION_ID + '&&' + rid + '&&' + ts + '&&' + SECRET + '&&' + TENANT_ID;
+    var raw = sigPath + '&&' + SESSION_ID + '&&' + rid + '&&' + ts + '&&' + SECRET + '&&' + TENANT_ID;
     var sha = (typeof ku9.sha256 === 'function') ? ku9.sha256(raw) : jjSha256(raw);
     return {
       'X-REQUEST-ID': rid,
@@ -174,27 +191,24 @@ function main(item) {
       'X-SIGNATURE': sha,
       'X-SESSION-ID': SESSION_ID,
       'X-TENANT-ID': TENANT_ID,
-      'User-Agent': 'Mozilla/5.0',
+      'User-Agent': UA,
+      'token': TOKEN,
       'Referer': 'https://app.jjntv.cn/'
     };
   }
 
-  // ---- 第二步：用 activity_id 换 30 分钟有效的 m3u8（带 1 次重试）----
+  // ---- 用 activity_id 换 30 分钟有效的 m3u8 ----
+  // 注意：该网关对短时间高频请求有风控（连续请求会返回 50505），
+  // 故只发 1 次，不做连续重试；用户切台本身是低频操作，实测稳定。
   var m3u8 = '', lastBody = '';
-  for (var attempt = 0; attempt < 2 && !m3u8; attempt++) {
-    var res = null;
-    try {
-      res = ku9.request(
-        'https://app.jjntv.cn' + API_URL + '?activityId=' + ch.activityId + '&minutes=30',
-        'GET',
-        signedHeaders(API_URL),
-        null
-      );
-    } catch (e) {
-      lastBody = String(e);
-      continue;
-    }
-    if (!res || !res.body) continue;
+  var url = 'https://' + API_HOST + API_URL + '?activityId=' + ch.activityId + '&minutes=30';
+  var res = null;
+  try {
+    res = httpReq(url, 'GET', signedHeaders(API_URL), null);
+  } catch (e) {
+    lastBody = String(e);
+  }
+  if (res && res.body) {
     lastBody = String(res.body);
     try {
       var o = JSON.parse(res.body);
