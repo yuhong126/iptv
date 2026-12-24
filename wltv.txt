@@ -344,6 +344,16 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 北京新闻,rtsp://61.135.88.136/PLTV/88888892/224/3221226092/10000100000000060000000000804251_0.smil&http://111.194.14.207:7890
 北京国际,rtsp://61.135.88.136/PLTV/88888892/224/3221225804/10000100000000060000000000025033_0.smil&http://111.194.14.207:7890
 
+
+北京文艺,http://210.13.15.233/PLTV/88888892/224/3221225868/10000100000000060000000000025097_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890$高清
+北京纪实科教,http://210.13.15.238/PLTV/88888892/224/3221226143/10000100000000060000000001010594_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890$高清
+北京影视,http://210.13.15.237/PLTV/88888892/224/3221226094/10000100000000060000000000804258_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890$高清
+北京财经,http://210.13.15.238/PLTV/88888892/224/3221226134/10000100000000060000000001010593_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890$高清
+北京生活,http://210.13.15.238/PLTV/88888892/224/3221226141/10000100000000060000000001010592_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890$高清
+北京卡酷少儿,http://210.13.15.238/PLTV/88888892/224/3221226133/10000100000000060000000000943150_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890$高清
+北京新闻,http://210.13.15.237/PLTV/88888892/224/3221226092/10000100000000060000000000804251_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890$高清
+北京国际,http://210.13.15.236/PLTV/88888892/224/3221225804/10000100000000060000000000025033_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
+
 北京卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=573ib1kp5nk92irinpumbo9krlb
 北京卫视4K,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=5755n511tbk8flo40l4c71l0sdf
 北京文艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=54db6gi5vfj8r8q1e6r89imd64s
@@ -363,6 +373,11 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 北京生活,http://103.72.172.253:8041/hls/366415771/index.m3u8
 北京新闻,http://103.72.172.253:8041/hls/382837277/index.m3u8
 北京文艺,http://103.72.172.253:8041/hls/346478234/index.m3u8
+
+淘剧场,http://210.13.15.237/PLTV/88888892/224/3221226005/10000100000000060000000000285122_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
+淘电影,http://210.13.15.234/PLTV/88888892/224/3221225965/10000100000000060000000000157832_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
+淘娱乐,http://210.13.15.233/PLTV/88888892/224/3221226073/10000100000000060000000000405013_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
+淘Baby,http://210.13.15.233/PLTV/88888892/224/3221226053/10000100000000060000000000362332_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
 
 淘电影,rtsp://61.135.88.136/PLTV/88888892/224/3221225965/10000100000000060000000000157832_0.smil&http://111.194.14.207:7890
 淘BABY,rtsp://61.135.88.136/PLTV/88888892/224/3221226053/10000100000000060000000000362332_0.smil&http://111.194.14.207:7890
@@ -426,6 +441,17 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 内蒙古,#genre#
+内蒙古蒙古语,rtsp://10.11.43.21/PLTV/88888912/224/3221226086/10000100000000060000000000663216_0.smil&socks5://110.16.92.230:18107
+内蒙古经济,rtsp://10.11.43.21/PLTV/88888912/224/3221226113/10000100000000060000000000784886_0.smil&socks5://110.16.92.230:18107
+内蒙古文体,rtsp://10.11.43.21/PLTV/88888912/224/3221226111/10000100000000060000000000784888_0.smil&socks5://110.16.92.230:18107
+内蒙古农牧,rtsp://10.11.43.21/PLTV/88888912/224/3221226112/10000100000000060000000000784887_0.smil&socks5://110.16.92.230:18107
+内蒙古新闻,rtsp://10.11.43.21/PLTV/88888912/224/3221226109/10000100000000060000000000784890_0.smil&socks5://110.16.92.230:18107
+内蒙古蒙语,rtsp://10.11.43.21/PLTV/88888912/224/3221226110/10000100000000060000000000784889_0.smil&socks5://110.16.92.230:18107
+内蒙古少儿,rtsp://10.11.43.21/PLTV/88888912/224/3221226108/10000100000000060000000000784891_0.smil&socks5://110.16.92.230:18107
+鄂尔多斯蒙古语,rtsp://10.11.43.21/PLTV/88888912/224/3221226593/10000100000000060000000001126370_0.smil&socks5://110.16.92.230:18107
+鄂尔多斯新闻,rtsp://10.11.43.21/PLTV/88888912/224/3221226624/10000100000000060000000001126373_0.smil&socks5://110.16.92.230:18107
+鄂尔多斯经济,rtsp://10.11.43.21/PLTV/88888912/224/3221226591/10000100000000060000000001126372_0.smil&socks5://110.16.92.230:18107
+
 
 内蒙古卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgws
 内蒙古蒙语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgmyws
@@ -553,6 +579,65 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 江苏,#genre#
+江苏新闻,http://223.110.253.4:80/wh7f454c46tw3251021334_131825573/ott.mobaibox.com/PLTV/3/224/3221225925/index.m3u8?icpid=3&RTS=1795754847&from=32&hms_devid=367&online=1795754847&vqe=1&http://120.195.134.250:1087
+江苏城市,http://223.110.253.5:80/wh7f454c46tw3357779461_1110512661/ott.mobaibox.com/PLTV/3/224/3221225929/index.m3u8?icpid=3&RTS=1795754954&from=32&ocs=2_223.110.253.10_80&hms_devid=367&online=1795754954&vqe=3&http://120.195.134.250:1087
+江苏影视,http://223.105.254.3:80/wh7f454c46tw3354705501_908479200/ott.mobaibox.com/PLTV/3/224/3221228728/index.m3u8?icpid=3&RTS=1795754950&from=32&hms_devid=2386&online=1795754950&vqe=3&http://120.195.134.250:1087
+江苏教育,http://223.110.236.5:80/wh7f454c46tw3249062310_-1474190523/ott.mobaibox.com/PLTV/3/224/3221229034/index.m3u8?icpid=3&RTS=1795754845&from=32&hms_devid=2051&prioritypopid=32&online=1795754845&vqe=3&http://120.195.134.250:1087
+江苏综艺,http://223.110.253.10:80/wh7f454c46tw3329334929_190272063/ott.mobaibox.com/PLTV/3/224/3221225931/index.m3u8?icpid=3&RTS=1795754925&from=32&hms_devid=365&online=1795754925&vqe=1&http://120.195.134.250:1087
+江苏休闲体育,http://223.110.253.10:80/wh7f454c46tw3353930025_356289760/ott.mobaibox.com/PLTV/3/224/3221225935/index.m3u8?icpid=3&RTS=1795754950&from=32&ocs=2_223.110.253.5_80&hms_devid=365&online=1795754950&vqe=3&http://120.195.134.250:1087
+南京教科,http://223.110.253.2:80/wh7f454c46tw3288181404_374106444/ott.mobaibox.com/PLTV/3/224/3221227194/index.m3u8?icpid=3&RTS=1795754884&from=32&hms_devid=368&online=1795754884&vqe=1&http://120.195.134.250:1087
+南京十八生活,http://223.110.253.10:80/wh7f454c46tw3356895705_1959080128/ott.mobaibox.com/PLTV/3/224/3221227178/index.m3u8?icpid=3&RTS=1795754953&from=32&ocs=2_223.110.235.4_80&hms_devid=365&online=1795754953&vqe=1&http://120.195.134.250:1087
+南京文旅纪录,http://223.110.235.17:80/wh7f454c46tw3273651972_-1213360677/ott.mobaibox.com/PLTV/3/224/3221227722/index.m3u8?icpid=3&RTS=1795754869&from=32&hms_devid=2110&prioritypopid=32&online=1795754869&vqe=3&http://120.195.134.250:1087
+南京新闻综合,http://223.110.253.9:80/wh7f454c46tw3345163628_-644800441/ott.mobaibox.com/PLTV/3/224/3221227213/index.m3u8?icpid=3&RTS=1795754941&from=32&ocs=2_223.110.236.21_80&hms_devid=366&online=1795754941&vqe=1&http://120.195.134.250:1087
+镇江新闻综合,http://223.110.253.24:80/wh7f454c46tw3272430797_-2078041852/ott.mobaibox.com/PLTV/3/224/3221228246/index.m3u8?icpid=3&RTS=1795754868&from=32&ocs=2_223.110.235.34_80&hms_devid=1976&online=1795754868&vqe=3&http://120.195.134.250:1087
+镇江教育民生,http://223.110.253.6:80/wh7f454c46tw3305543012_-39754086/ott.mobaibox.com/PLTV/3/224/3221227325/index.m3u8?icpid=3&RTS=1795754901&from=32&ocs=2_223.110.235.8_80&hms_devid=364&online=1795754901&vqe=3&http://120.195.134.250:1087
+常州新闻综合,http://223.110.236.12:80/wh7f454c46tw3282722980_-523701109/ott.mobaibox.com/PLTV/3/224/3221227752/index.m3u8?icpid=3&RTS=1795754878&from=32&hms_devid=2054&prioritypopid=32&online=1795754878&vqe=1&http://120.195.134.250:1087
+常州都市,http://223.110.236.12:80/wh7f454c46tw3303144265_429031377/ott.mobaibox.com/PLTV/3/224/3221227755/index.m3u8?icpid=3&RTS=1795754899&from=32&hms_devid=2054&prioritypopid=32&online=1795754899&vqe=3&http://120.195.134.250:1087
+常州生活,http://223.110.236.22:80/wh7f454c46tw3289242729_1415990729/ott.mobaibox.com/PLTV/3/224/3221227816/index.m3u8?icpid=3&RTS=1795754885&from=32&hms_devid=2151&prioritypopid=32&online=1795754885&vqe=1&http://120.195.134.250:1087
+金坛综合,http://223.110.236.57:80/wh7f454c46tw3322505263_-41663332/ott.mobaibox.com/PLTV/3/224/3221228846/index.m3u8?icpid=3&RTS=1795754918&from=32&hms_devid=2631&prioritypopid=32&online=1795754918&vqe=3&http://120.195.134.250:1087
+铜山综合,http://223.110.236.5:80/wh7f454c46tw3247997035_-1931304449/ott.mobaibox.com/PLTV/3/224/3221228152/index.m3u8?icpid=3&RTS=1795754844&from=32&ocs=2_223.110.235.20_80&hms_devid=2051&prioritypopid=32&online=1795754844&vqe=3&http://120.195.134.250:1087
+铜山三农,http://223.110.235.7:80/wh7f454c46tw3259762255_1770801806/ott.mobaibox.com/PLTV/3/224/3221228081/index.m3u8?icpid=3&RTS=1795754856&from=32&hms_devid=2036&prioritypopid=32&online=1795754856&vqe=1&http://120.195.134.250:1087
+泰州新闻综合,http://223.110.236.23:80/wh7f454c46tw3254313083_290396709/ott.mobaibox.com/PLTV/3/224/3221228209/index.m3u8?icpid=3&RTS=1795754850&from=32&hms_devid=2151&prioritypopid=32&online=1795754850&vqe=3&http://120.195.134.250:1087
+泰州经济生活,http://223.110.235.16:80/wh7f454c46tw3308486025_415937692/ott.mobaibox.com/PLTV/3/224/3221228212/index.m3u8?icpid=3&RTS=1795754904&from=32&hms_devid=2110&prioritypopid=32&online=1795754904&vqe=1&http://120.195.134.250:1087
+泰州影视娱乐,http://223.110.236.23:80/wh7f454c46tw3321953234_1903742545/ott.mobaibox.com/PLTV/3/224/3221228100/index.m3u8?icpid=3&RTS=1795754918&from=32&hms_devid=2151&prioritypopid=32&online=1795754918&vqe=3&http://120.195.134.250:1087
+南通新闻综合,http://223.110.235.33:80/wh7f454c46tw3323296239_-1613077568/ott.mobaibox.com/PLTV/3/224/3221228462/index.m3u8?icpid=3&RTS=1795754919&from=32&hms_devid=2290&prioritypopid=32&online=1795754919&vqe=1&http://120.195.134.250:1087
+南通社教,http://223.110.235.35:80/wh7f454c46tw3292546712_467487390/ott.mobaibox.com/PLTV/3/224/3221228448/index.m3u8?icpid=3&RTS=1795754888&from=32&hms_devid=2291&prioritypopid=32&online=1795754888&vqe=3&http://120.195.134.250:1087
+南通公共崇川,http://223.110.235.34:80/wh7f454c46tw3312015659_-1971792227/ott.mobaibox.com/PLTV/3/224/3221228451/index.m3u8?icpid=3&RTS=1795754908&from=32&hms_devid=2291&prioritypopid=32&online=1795754908&vqe=1&http://120.195.134.250:1087
+宝应新闻综合,http://223.110.235.11:80/wh7f454c46tw3254190732_742285461/ott.mobaibox.com/PLTV/3/224/3221228007/index.m3u8?icpid=3&RTS=1795754850&from=32&hms_devid=2038&prioritypopid=32&online=1795754850&vqe=3&http://120.195.134.250:1087
+扬州江都台,http://223.110.236.3:80/wh7f454c46tw3330180106_-1837360325/ott.mobaibox.com/PLTV/3/224/3221228323/index.m3u8?icpid=3&RTS=1795754926&from=32&hms_devid=2053&prioritypopid=32&online=1795754926&vqe=3&http://120.195.134.250:1087
+新沂综合,http://223.110.253.8:80/wh7f454c46tw3343967514_-986464652/ott.mobaibox.com/PLTV/3/224/3221227289/index.m3u8?icpid=3&RTS=1795754940&from=32&ocs=2_223.110.235.8_80&hms_devid=366&online=1795754940&vqe=3&http://120.195.134.250:1087
+江阴新闻综合,http://223.110.236.4:80/wh7f454c46tw3286174976_339925977/ott.mobaibox.com/PLTV/3/224/3221228980/index.m3u8?icpid=3&RTS=1795754882&from=32&hms_devid=2051&prioritypopid=32&online=1795754882&vqe=1&http://120.195.134.250:1087
+沭阳综合,http://223.110.235.14:80/wh7f454c46tw3310572711_1266884429/ott.mobaibox.com/PLTV/3/224/3221228812/index.m3u8?icpid=3&RTS=1795754906&from=32&ocs=2_223.110.236.58_80&hms_devid=2111&prioritypopid=32&online=1795754906&vqe=3&http://120.195.134.250:1087
+苏州4K频道,https://live-auth.51kandianshi.com/szgd/csztv4k_4k.m3u8
+昆山新闻综合,http://223.110.236.9:80/wh7f454c46tw3257385542_2051319880/ott.mobaibox.com/PLTV/4/224/3221229029/index.m3u8?icpid=4&RTS=1795754853&from=32&hms_devid=2052&prioritypopid=32&online=1795754853&vqe=3&http://120.195.134.250:1087
+无锡新闻综合,http://223.110.235.35:80/wh7f454c46tw3358138660_-1945254755/ott.mobaibox.com/PLTV/3/224/3221228853/index.m3u8?icpid=3&RTS=1795754954&from=32&hms_devid=2291&prioritypopid=32&online=1795754954&vqe=3&http://120.195.134.250:1087
+无锡都市资讯,http://223.110.235.9:80/wh7f454c46tw3350843127_-1861854417/ott.mobaibox.com/PLTV/1/224/3221228914/index.m3u8?icpid=1&RTS=1795754947&from=32&hms_devid=2037&prioritypopid=32&online=1795754947&vqe=1&http://120.195.134.250:1087
+射阳新闻综合,http://223.110.235.32:80/wh7f454c46tw3267256217_-29463530/ott.mobaibox.com/PLTV/4/224/3221229044/index.m3u8?icpid=4&RTS=1795754863&from=32&hms_devid=2290&prioritypopid=32&online=1795754863&vqe=1&http://120.195.134.250:1087
+射阳经济生活,http://223.110.235.33:80/wh7f454c46tw3345586993_143754268/ott.mobaibox.com/PLTV/4/224/3221229015/index.m3u8?icpid=4&RTS=1795754941&from=32&hms_devid=2290&prioritypopid=32&online=1795754941&vqe=1&http://120.195.134.250:1087
+淮安综合,http://223.105.254.7:80/wh7f454c46tw3333462181_-114281151/ott.mobaibox.com/PLTV/3/224/3221228834/index.m3u8?icpid=3&RTS=1795754929&from=32&hms_devid=2385&online=1795754929&vqe=1&http://120.195.134.250:1087
+淮安公共,http://223.105.254.3:80/wh7f454c46tw3313998062_2070369085/ott.mobaibox.com/PLTV/3/224/3221228840/index.m3u8?icpid=3&RTS=1795754910&from=32&hms_devid=2386&online=1795754910&vqe=1&http://120.195.134.250:1087
+淮安影视娱乐,http://223.105.254.6:80/wh7f454c46tw3296383057_2044947089/ott.mobaibox.com/PLTV/3/224/3221228837/index.m3u8?icpid=3&RTS=1795754892&from=32&hms_devid=2385&online=1795754892&vqe=1&http://120.195.134.250:1087
+连云港新闻,http://223.110.235.15:80/wh7f454c46tw3304048960_527076436/ott.mobaibox.com/PLTV/3/224/3221227758/index.m3u8?icpid=3&RTS=1795754900&from=32&hms_devid=2111&prioritypopid=32&online=1795754900&vqe=3&http://120.195.134.250:1087
+连云港生活,http://223.110.236.23:80/wh7f454c46tw3333407571_-580719692/ott.mobaibox.com/PLTV/3/224/3221227819/index.m3u8?icpid=3&RTS=1795754929&from=32&hms_devid=2151&prioritypopid=32&online=1795754929&vqe=3&http://120.195.134.250:1087
+东海综合,http://223.110.236.14:80/wh7f454c46tw3289863570_541007023/ott.mobaibox.com/PLTV/3/224/3221227792/index.m3u8?icpid=3&RTS=1795754886&from=32&hms_devid=2156&prioritypopid=32&online=1795754886&vqe=3&http://120.195.134.250:1087
+赣榆综合,http://223.110.236.17:80/wh7f454c46tw3299466161_76358592/ott.mobaibox.com/PLTV/3/224/3221228317/index.m3u8?icpid=3&RTS=1795754895&from=32&hms_devid=2153&prioritypopid=32&online=1795754895&vqe=1&http://120.195.134.250:1087
+盐城新闻综合,http://223.110.235.35:80/wh7f454c46tw3356055400_-321166927/ott.mobaibox.com/PLTV/3/224/3221228435/index.m3u8?icpid=3&RTS=1795754952&from=32&hms_devid=2291&prioritypopid=32&online=1795754952&vqe=1&http://120.195.134.250:1087
+盐城教育民生,http://223.110.235.34:80/wh7f454c46tw3336626192_-1852764624/ott.mobaibox.com/PLTV/3/224/3221228433/index.m3u8?icpid=3&RTS=1795754932&from=32&hms_devid=2291&prioritypopid=32&online=1795754932&vqe=1&http://120.195.134.250:1087
+宿迁公共,http://223.110.236.26:80/wh7f454c46tw3291646721_-478408597/ott.mobaibox.com/PLTV/3/224/3221226939/index.m3u8?icpid=3&RTS=1795754887&from=32&hms_devid=2152&prioritypopid=32&online=1795754887&vqe=1&http://120.195.134.250:1087
+宿迁综合,http://223.110.236.27:80/wh7f454c46tw3330390926_-144719626/ott.mobaibox.com/PLTV/3/224/3221226944/index.m3u8?icpid=3&RTS=1795754926&from=32&hms_devid=2152&prioritypopid=32&online=1795754926&vqe=1&http://120.195.134.250:1087
+灌云新闻综合,http://223.110.235.32:80/wh7f454c46tw3295029391_1982662995/ott.mobaibox.com/PLTV/4/224/3221229039/index.m3u8?icpid=4&RTS=1795754891&from=32&hms_devid=2290&prioritypopid=32&online=1795754891&vqe=1&http://120.195.134.250:1087
+灌南新闻综合,http://223.110.236.10:80/wh7f454c46tw3326195901_355391385/ott.mobaibox.com/PLTV/4/224/3221228725/index.m3u8?icpid=4&RTS=1795754922&from=32&hms_devid=2055&prioritypopid=32&online=1795754922&vqe=1&http://120.195.134.250:1087
+睢宁综合,http://223.110.235.3:80/wh7f454c46tw3270742908_1929655518/ott.mobaibox.com/PLTV/3/224/3221227706/index.m3u8?icpid=3&RTS=1795754867&from=32&hms_devid=2039&prioritypopid=32&online=1795754867&vqe=3&http://120.195.134.250:1087
+睢宁三农,http://223.110.236.9:80/wh7f454c46tw3279991223_-103435883/ott.mobaibox.com/PLTV/3/224/3221227709/index.m3u8?icpid=3&RTS=1795754876&from=32&hms_devid=2052&prioritypopid=32&online=1795754876&vqe=3&http://120.195.134.250:1087
+沛县新闻综合,http://223.110.236.19:80/wh7f454c46tw3265471843_-2120868308/ott.mobaibox.com/PLTV/3/224/3221227678/index.m3u8?icpid=3&RTS=1795754861&from=32&hms_devid=2154&prioritypopid=32&online=1795754861&vqe=1&http://120.195.134.250:1087
+沛县经济生活,http://223.110.236.18:80/wh7f454c46tw3345822635_146640186/ott.mobaibox.com/PLTV/3/224/3221227611/index.m3u8?icpid=3&RTS=1795754942&from=32&hms_devid=2154&prioritypopid=32&online=1795754942&vqe=1&http://120.195.134.250:1087
+徐州新闻综合,http://223.110.236.22:80/wh7f454c46tw3263314275_1797566917/ott.mobaibox.com/PLTV/3/224/3221225945/index.m3u8?icpid=3&RTS=1795754859&from=32&hms_devid=2151&prioritypopid=32&online=1795754859&vqe=1&http://120.195.134.250:1087
+徐州经济生活,http://223.110.235.20:80/wh7f454c46tw3339420523_-385315635/ott.mobaibox.com/PLTV/3/224/3221225947/index.m3u8?icpid=3&RTS=1795754935&from=32&hms_devid=2115&prioritypopid=32&online=1795754935&vqe=3&http://120.195.134.250:1087
+徐州文艺影视,http://223.110.235.20:80/wh7f454c46tw3283234315_394114031/ott.mobaibox.com/PLTV/3/224/3221225949/index.m3u8?icpid=3&RTS=1795754879&from=32&hms_devid=2115&prioritypopid=32&online=1795754879&vqe=3&http://120.195.134.250:1087
+邳州综合,http://223.110.235.8:80/wh7f454c46tw3332220968_-613655720/ott.mobaibox.com/PLTV/4/224/3221227576/index.m3u8?icpid=4&RTS=1795754928&from=32&hms_devid=2037&prioritypopid=32&online=1795754928&vqe=1&http://120.195.134.250:1087
+盱眙综合,http://223.105.254.3:80/wh7f454c46tw3313751927_-577184119/ott.mobaibox.com/PLTV/4/224/3221228847/index.m3u8?icpid=4&RTS=1795754910&from=32&hms_devid=2386&online=1795754910&vqe=3&http://120.195.134.250:1087
+宜兴新闻综合,http://223.110.235.15:80/wh7f454c46tw3351595903_-317879356/ott.mobaibox.com/PLTV/3/224/3221229047/index.m3u8?icpid=3&RTS=1795754947&from=32&ocs=2_223.110.236.58_80&hms_devid=2111&prioritypopid=32&online=1795754947&vqe=3&http://120.195.134.250:1087
+
 江苏城市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=3
 江苏综艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=4
 江苏影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jstv.js?id=5
@@ -1174,6 +1259,13 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 
 四川,#genre#
+四川经济,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227415/index.m3u8&http://119.6.178.65:15789 
+四川文旅体育,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227413/index.m3u8&http://119.6.178.65:15789 
+四川新闻,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227411/index.m3u8&http://119.6.178.65:15789 
+四川影视文艺,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227409/index.m3u8&http://119.6.178.65:15789 
+四川妇女儿童,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227405/index.m3u8&http://119.6.178.65:15789 
+四川科教,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227936/index.m3u8&http://119.6.178.65:15789 
+四川乡村,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227403/index.m3u8&http://119.6.178.65:15789 
 
 四川卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016553
 四川新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1844567123037646849
@@ -1184,6 +1276,7 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 四川乡村,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016560
 康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561
 
+峨眉电影,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227942/index.m3u8&http://119.6.178.65:15789
 
 峨眉电影,http://118.122.144.115:8888/newlive/live/hls/32/live.m3u8
 四川文旅体育,http://118.122.144.115:8888/newlive/live/hls/35/live.m3u8
