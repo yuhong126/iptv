@@ -186,6 +186,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 厦门卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221226781/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 海峡卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227198/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 三沙卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227172/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+康巴卫视,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227629/index.m3u8&http://119.6.178.65:15789 
 康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561
 康巴卫视,http://39.135.55.105:6610/PLTV/88888888/224/3221225856/index.m3u8?servicetype=1
 延边卫视,https://srs.iyb983.cn/video/CYS/index.m3u8
@@ -377,7 +378,7 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 淘剧场,http://210.13.15.237/PLTV/88888892/224/3221226005/10000100000000060000000000285122_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
 淘电影,http://210.13.15.234/PLTV/88888892/224/3221225965/10000100000000060000000000157832_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
 淘娱乐,http://210.13.15.233/PLTV/88888892/224/3221226073/10000100000000060000000000405013_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
-淘Baby,http://210.13.15.233/PLTV/88888892/224/3221226053/10000100000000060000000000362332_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
+淘BABY,http://210.13.15.233/PLTV/88888892/224/3221226053/10000100000000060000000000362332_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
 
 淘电影,rtsp://61.135.88.136/PLTV/88888892/224/3221225965/10000100000000060000000000157832_0.smil&http://111.194.14.207:7890
 淘BABY,rtsp://61.135.88.136/PLTV/88888892/224/3221226053/10000100000000060000000000362332_0.smil&http://111.194.14.207:7890
@@ -513,6 +514,15 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 白城新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812380
 松原新闻综合,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812382
 延边卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/jltv.js?id=812244
+
+
+吉林乡村,http://61.138.128.226:29901/tsfile/live/1003_1.m3u8?key=txiptv&playlive=1&authid=0
+吉林都市,http://61.138.128.226:29901/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0
+吉林生活,http://61.138.128.226:29901/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0
+吉林影视,http://61.138.128.226:29901/tsfile/live/1001_1.m3u8?key=txiptv&playlive=1&authid=0
+吉林综艺文化,http://61.138.128.226:29901/tsfile/live/1005_1.m3u8?key=txiptv&playlive=1&authid=0
+吉林教育,http://61.138.128.226:29901/tsfile/live/1009_1.m3u8?key=txiptv&playlive=1&authid=0
+
 
 延边朝鲜语综,https://srs.iyb983.cn/video/ybtv1/index.m3u8
 延边汉语综合,https://srs.iyb983.cn/video/ybtv2/index.m3u8
@@ -1267,6 +1277,8 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 四川科教,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227936/index.m3u8&http://119.6.178.65:15789 
 四川乡村,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227403/index.m3u8&http://119.6.178.65:15789 
 
+康巴卫视,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227629/index.m3u8&http://119.6.178.65:15789 
+
 四川卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016553
 四川新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1844567123037646849
 四川经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016554
@@ -1282,6 +1294,9 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 四川文旅体育,http://118.122.144.115:8888/newlive/live/hls/35/live.m3u8
 四川文旅体育,http://118.122.144.115:8888/newlive/live/hls/34/live.m3u8
 四川乡村,http://118.122.144.115:8888/newlive/live/hls/36/live.m3u8
+
+成都新闻,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227495/index.m3u8&http://119.6.178.65:15789 
+成都公共,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227587/index.m3u8&http://119.6.178.65:15789 
 
 
 德阳文旅,rtmp://scdytv.cn:1935/live/m_ggpd_livevideo
@@ -1497,6 +1512,8 @@ CHC家庭影院,http://iptv.ahhmzn.top:2025/rtp/238.1.79.22:4288
 CHC影迷电影,http://183.237.95.108:9901/tsfile/live/1008_1.m3u8?key=txiptv&playlive=0&authid=0
 CHC动作电影,http://183.237.95.108:9901/tsfile/live/1006_1.m3u8?key=txiptv&playlive=0&authid=0
 CHC家庭影院,http://183.237.95.108:9901/tsfile/live/1007_1.m3u8?key=txiptv&playlive=0&authid=0
+
+长影频道,http://61.138.128.226:29901/tsfile/live/1010_1.m3u8?key=txiptv&playlive=1&authid=0
 
 iHOT,#genre#
 爱院线,http://39.134.13.35:6610/000000001000/2000000004000000034/1.m3u8?channel-id=hnbblive&Contentid=2000000004000000034&livemode=1&stbId=lzz123&socks5://120.226.188.73:44230
