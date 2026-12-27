@@ -1,5 +1,4 @@
 央视,#genre#
-CCTV4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227510/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CCTV1,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221225829/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CCTV2,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221225923/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CCTV2,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221225800/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
@@ -194,12 +193,25 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 人间卫视,http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u8
 农林卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/migu.js?id=956904896&v=4
 农林卫视,webview://http://live.snrtv.com/nl
+大湾区卫视,http://cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221225748/index.m3u8?servicetype=1&http://117.141.102.68:7890
 大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
 大湾区卫视,webview://https://www.gdtv.cn/tvChannelDetail/51
 亚洲卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/asiasatv.js
 
 
 4K频道,#genre#
+CCTV4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227510/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+CCTV-16(4K),http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+湖南卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227549/index.m3u8
+浙江卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227564/index.m3u8
+江苏卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227423/index.m3u8
+东方卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227570/index.m3u8
+北京卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227514/index.m3u8
+广东卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227391/index.m3u8
+深圳卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227489/index.m3u8
+山东卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227568/index.m3u8
+四川卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227427/index.m3u8
+
 CCTV4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227488/136427084.smil
 CCTV-16(4K),rtsp://112.50.233.148/PLTV/88888888/224/3221227562/167992110.smil
 北京卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227476/135487844.smil
@@ -217,16 +229,7 @@ CCTV-16(4K),rtsp://112.50.233.148/PLTV/88888888/224/3221227562/167992110.smil
 江西卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227552/174980525.smil
 天津卫视4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227560/174983181.smil
 
-CCTV-16(4K),http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-湖南卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227549/index.m3u8
-浙江卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227564/index.m3u8
-江苏卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227423/index.m3u8
-东方卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227570/index.m3u8
-北京卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227514/index.m3u8
-广东卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227391/index.m3u8
-深圳卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227489/index.m3u8
-山东卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227568/index.m3u8
-四川卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227427/index.m3u8
+
 
 
 CCTV-16(4K),http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
@@ -247,6 +250,14 @@ CCTV4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227510/inde
 凤凰香港,http://223.110.235.35:80/wh7f454c46tw3300394404_1312449343/ott.mobaibox.com/PLTV/3/224/3221228530/index.m3u8?icpid=3&R&http://120.195.134.250:1087
 凤凰中文,http://223.110.236.54:80/wh7f454c46tw3340206432_-939231942/ott.mobaibox.com/PLTV/3/224/3221228527/index.m3u8?icpid=3&http://120.195.134.250:1087
 凤凰资讯,http://223.110.236.23:80/wh7f454c46tw3257509907_-35762034/ott.mobaibox.com/PLTV/3/224/3221228524/index.m3u8?icpid=3&http://120.195.134.250:1087
+
+凤凰中文,http://cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226331/index.m3u8?servicetype=1&http://117.141.102.68:7890&http://139.9.215.192:10088
+凤凰资讯,http://cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226324/index.m3u8?servicetype=1&http://117.141.102.68:7890&http://139.9.215.192:10088
+凤凰香港,http://cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226321/index.m3u8?servicetype=1&http://117.141.102.68:7890&http://139.9.215.192:10088
+
+
+凤凰资讯,http://27.148.240.185/PLTV/88888888/224/3221226976/1.m3u8&socks5://218.5.173.181:12005&http://139.9.215.192:10088
+凤凰中文,http://27.148.240.185/PLTV/88888888/224/3221226980/1.m3u8&socks5://218.5.173.181:12005&http://139.9.215.192:10088
 
 
 凤凰资讯,http://e1.woc.iiiya.cn:18888/rtp/239.61.2.183:9086
@@ -409,6 +420,11 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 广西,#genre#
+广西综艺旅游,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226409/index.m3u8?servicetype=1&http://117.141.102.68:7890
+广西都市,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226335/index.m3u8?servicetype=1&http://117.141.102.68:7890
+广西新闻,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226407/index.m3u8?servicetype=1&http://117.141.102.68:7890
+广西影视,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226336/index.m3u8?servicetype=1&http://117.141.102.68:7890
+
 广西旅游,webview://https://tv.gxtv.cn/channel/channelivePlay_f3335975f9fe11e88bcfe41f13b60c62.html
 广西都市,webview://https://tv.gxtv.cn/channel/channelivePlay_fdbaf085f9fe11e88bcfe41f13b60c62.html
 广西影视,webview://https://tv.gxtv.cn/channel/channelivePlay_5e923d82058e11e9ba67e41f13b60c62.html
@@ -1071,7 +1087,7 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 洞头综合,http://l.cztvcloud.com/channels/lantian/SXdongtou1/720p.m3u8
 
 广东,#genre#
-
+广东珠江,http://cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221225717/index.m3u8?servicetype=1&http://117.141.102.68:7890
 广东珠江,http://linlian123.top:4022/udp/239.77.0.1:5146
 广东新闻,http://linlian123.top:4022/udp/239.77.0.173:5146
 广东民生,http://linlian123.top:4022/udp/239.77.0.225:5146
