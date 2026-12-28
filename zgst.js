@@ -1,6 +1,7 @@
 /**
- * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.1-fix
+ * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.2-fix
  *
+ * v1.2（2026-12-28）：补全 卫视频道(36) / 央视频道(7) / 教育频道(2)，与原有 4K(14)+地方(150) 共 209 路官方 ID
  * 列表订阅：  js://zgst.js            （不带 id 也出列表）
  *            js://zgst.js?id=list
  *            js://zgst.js?fmt=m3u     （输出 m3u8 格式）
@@ -210,7 +211,70 @@ var CH_LOCAL = {
 };
 
 
-var GROUPS = [['4K超高清', CH_4K], ['地方频道', CH_LOCAL]];
+/* 卫视频道（官方 mediaAsset.id，columnId=33，geHuaLive 签发） */
+var CH_WS = {
+    1523: '北京卫视',
+    2221: '天津卫视',
+    1535: '河北卫视',
+    1532: '山西卫视',
+    2193: '内蒙古卫视',
+    1530: '辽宁卫视',
+    3125: '吉林卫视',
+    3247: '黑龙江卫视',
+    2198: '东方卫视',
+    2150: '江苏卫视',
+    2157: '浙江卫视',
+    2204: '安徽卫视',
+    2203: '东南卫视',
+    3248: '江西卫视',
+    2159: '山东卫视',
+    1536: '河南卫视',
+    1525: '湖北卫视',
+    1524: '湖南卫视',
+    3250: '广东卫视',
+    3249: '广西卫视',
+    2187: '海南卫视',
+    1533: '重庆卫视',
+    1534: '四川卫视',
+    1528: '贵州卫视',
+    3253: '云南卫视',
+    3254: '西藏卫视',
+    1531: '陕西卫视',
+    1527: '甘肃卫视',
+    1529: '青海卫视',
+    10091: '宁夏卫视',
+    2177: '新疆卫视',
+    3511: '兵团卫视',
+    10084: '深圳卫视',
+    10095: '厦门卫视',
+    10097: '三沙卫视',
+    10096: '金鹰卡通'
+};
+
+/* 央视频道（官方 mediaAsset.id，columnId=36，geHuaLive 签发） */
+var CH_CCTV = {
+    1455: 'CCTV-2财经',
+    1457: 'CCTV-7国防军事',
+    1458: 'CCTV-10科教',
+    1521: 'CCTV-1综合',
+    3123: 'CCTV-13新闻',
+    3229: 'CCTV-17农业农村',
+    3244: 'CGTN-中国国际电视台'
+};
+
+/* 教育频道（官方 mediaAsset.id，columnId=34，geHuaLive 签发） */
+var CH_EDU = {
+    10103: 'CETV-1',
+    10330: '山东教育卫视'
+};
+
+var GROUPS = [
+    ['4K超高清', CH_4K],
+    ['卫视频道', CH_WS],
+    ['央视频道', CH_CCTV],
+    ['教育频道', CH_EDU],
+    ['地方频道', CH_LOCAL]
+];
 
 var channelFlat = {};
 (function () {
@@ -222,8 +286,17 @@ var channelFlat = {};
     }
 })();
 
-/* 需要拉取的分类 columnId */
-var COLUMNS = ['350', '35'];
+/* 需要拉取的分类 columnId：350=4K  33=卫视  349=地方补充(含卫视)  36=央视  34=教育  35=地方 */
+var COLUMNS = ['350', '33', '349', '36', '34', '35'];
+
+/* 每个分组优先拉取的分类（命中即止，避免每次播放都拉 6 个分类） */
+var GROUP_COLS = {
+    '4K超高清': ['350'],
+    '卫视频道': ['33', '349'],
+    '央视频道': ['36'],
+    '教育频道': ['34'],
+    '地方频道': ['35', '349']
+};
 
 /* =========================================================
  * 工具
@@ -334,11 +407,12 @@ function getToken(force) {
 }
 
 /* 拉一次列表（不缓存！上游地址带 txTime，缓存就会拿到过期地址） */
-function fetchChannels(token) {
+function fetchChannels(token, cols) {
     var out = {};
+    var list = (cols && cols.length) ? cols : COLUMNS;
 
-    for (var i = 0; i < COLUMNS.length; i++) {
-        var col = COLUMNS[i];
+    for (var i = 0; i < list.length; i++) {
+        var col = list[i];
         /* 关键：token 里的 + / = 必须 URL 编码后再签名，签名和 body 必须是同一串 */
         var params = 'cityId=0&columnId=' + col + '&provinceId=0&token=' +
                      encodeURIComponent(token) + '&version=1.1.4';
@@ -370,10 +444,19 @@ function fetchChannels(token) {
 }
 
 /* 取某个频道的新鲜地址；token 失效会自动换 token 重试一次 */
+function groupCols(targetId) {
+    var key = String(targetId);
+    for (var g = 0; g < GROUPS.length; g++) {
+        if (GROUPS[g][1][key] !== undefined && GROUP_COLS[GROUPS[g][0]]) return GROUP_COLS[GROUPS[g][0]];
+    }
+    return COLUMNS;
+}
+
 function resolveUrl(targetId) {
+    var cols = groupCols(targetId);
     var token = getToken(false);
     if (token) {
-        var m = fetchChannels(token);
+        var m = fetchChannels(token, cols);
         if (m[String(targetId)]) return { url: m[String(targetId)], token_ok: true };
     }
 
@@ -381,7 +464,7 @@ function resolveUrl(targetId) {
     token = getToken(true);
     if (!token) return { error: '游客接口不可用（同一 IP 调用过频，返回"错误"），请稍后重试或换网络' };
 
-    var m2 = fetchChannels(token);
+    var m2 = fetchChannels(token, cols);
     if (m2[String(targetId)]) return { url: m2[String(targetId)], token_ok: true };
 
     return { error: '上游未返回该频道地址（频道可能已下架或列分类变化）' };
