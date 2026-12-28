@@ -1,6 +1,7 @@
 /**
- * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.3-fix（v1.1-fix 原逻辑 + 仅补齐 卫视频道36/央视频道7/教育频道2）
+ * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.4-fix
  *
+ * v1.2（2026-12-28）：补全 卫视频道(36) / 央视频道(7) / 教育频道(2)，与原有 4K(14)+地方(150) 共 209 路官方 ID
  * 列表订阅：  js://zgst.js            （不带 id 也出列表）
  *            js://zgst.js?id=list
  *            js://zgst.js?fmt=m3u     （输出 m3u8 格式）
@@ -288,6 +289,15 @@ var channelFlat = {};
 /* 需要拉取的分类 columnId：350=4K  33=卫视  349=地方补充(含卫视)  36=央视  34=教育  35=地方 */
 var COLUMNS = ['350', '33', '349', '36', '34', '35'];
 
+/* 每个分组优先拉取的分类（命中即止，避免每次播放都拉 6 个分类） */
+var GROUP_COLS = {
+    '4K超高清': ['350'],
+    '卫视频道': ['33', '349'],
+    '央视频道': ['36'],
+    '教育频道': ['34'],
+    '地方频道': ['35', '349']
+};
+
 /* =========================================================
  * 工具
  * ========================================================= */
@@ -397,11 +407,12 @@ function getToken(force) {
 }
 
 /* 拉一次列表（不缓存！上游地址带 txTime，缓存就会拿到过期地址） */
-function fetchChannels(token) {
+function fetchChannels(token, cols) {
     var out = {};
+    var list = (cols && cols.length) ? cols : COLUMNS;
 
-    for (var i = 0; i < COLUMNS.length; i++) {
-        var col = COLUMNS[i];
+    for (var i = 0; i < list.length; i++) {
+        var col = list[i];
         /* 关键：token 里的 + / = 必须 URL 编码后再签名，签名和 body 必须是同一串 */
         var params = 'cityId=0&columnId=' + col + '&provinceId=0&token=' +
                      encodeURIComponent(token) + '&version=1.1.4';
@@ -433,10 +444,19 @@ function fetchChannels(token) {
 }
 
 /* 取某个频道的新鲜地址；token 失效会自动换 token 重试一次 */
+function groupCols(targetId) {
+    var key = String(targetId);
+    for (var g = 0; g < GROUPS.length; g++) {
+        if (GROUPS[g][1][key] !== undefined && GROUP_COLS[GROUPS[g][0]]) return GROUP_COLS[GROUPS[g][0]];
+    }
+    return COLUMNS;
+}
+
 function resolveUrl(targetId) {
+    var cols = groupCols(targetId);
     var token = getToken(false);
     if (token) {
-        var m = fetchChannels(token);
+        var m = fetchChannels(token, cols);
         if (m[String(targetId)]) return { url: m[String(targetId)], token_ok: true };
     }
 
@@ -444,10 +464,65 @@ function resolveUrl(targetId) {
     token = getToken(true);
     if (!token) return { error: '游客接口不可用（同一 IP 调用过频，返回"错误"），请稍后重试或换网络' };
 
-    var m2 = fetchChannels(token);
+    var m2 = fetchChannels(token, cols);
     if (m2[String(targetId)]) return { url: m2[String(targetId)], token_ok: true };
 
     return { error: '上游未返回该频道地址（频道可能已下架或列分类变化）' };
+}
+
+/* =========================================================
+ * geHuaLive 签发（模拟 APP：带 sign 请求 302 -> 真实 m3u8）
+ * 裸 geHuaLive?code=xxx 直连会被 WAF 403；
+ * 带 sign（AES-256-ECB，所有 code 通用）+ UA okhttp/3.11.0 才返回 302。
+ * 第一跳 yun.gehua.net.cn:8088 -> 第二跳 audiovisual.vsd.gehua.net.cn
+ * ========================================================= */
+function pickLoc(hs) {
+    if (!hs) return '';
+    if (typeof hs === 'string') {
+        var m = /(?:^|[\r\n])location:\s*(\S+)/i.exec(hs);
+        return m ? m[1] : '';
+    }
+    return hs['Location'] || hs['location'] || hs['LOCATION'] || '';
+}
+
+function redirectOnce(url, headers) {
+    /* 只取单跳 302 的 Location，不跟随；兼容 ku9.location / mytv.request / ku9.request */
+    try {
+        if (typeof ku9 !== 'undefined' && ku9 && typeof ku9.location === 'function') {
+            var l = ku9.location(url, headers || {});
+            if (l && /^https?:\/\//i.test(String(l))) return String(l);
+        }
+    } catch (e) {}
+    try {
+        if (typeof mytv !== 'undefined' && mytv && typeof mytv.request === 'function') {
+            var rm = mytv.request(url, 'GET', headers || {}, '', false);
+            var lm = pickLoc(rm && rm.headers);
+            if (lm && /^https?:\/\//i.test(lm)) return lm;
+            var um = (rm && (rm.url || rm.furl)) || '';
+            if (um && um.indexOf('geHuaLive') < 0 && /^https?:\/\//i.test(um)) return um;
+        }
+    } catch (e1) {}
+    try {
+        if (typeof ku9 !== 'undefined' && ku9 && typeof ku9.request === 'function') {
+            var r = ku9.request(url, 'GET', headers || {}, '', false);
+            if (r) {
+                var loc = pickLoc(r.headers);
+                if (loc && /^https?:\/\//i.test(loc)) return loc;
+                var u = r.url || r.furl || '';
+                if (u && u.indexOf('geHuaLive') < 0 && /^https?:\/\//i.test(u)) return u;
+            }
+        }
+    } catch (e2) {}
+    return '';
+}
+
+function resolveGehua(url) {
+    var s = makeSign(url, '', Date.now());
+    if (!s) return '';
+    var u1 = redirectOnce(url, { 'User-Agent': UA_API, 'sign': s });
+    if (!u1) return '';
+    var u2 = redirectOnce(u1, { 'User-Agent': UA_API });
+    return u2 || u1;
 }
 
 /* =========================================================
@@ -517,15 +592,23 @@ function main(item) {
     var r = resolveUrl(targetId);
     if (r.error) return { url: '', msg: r.error };
 
-    var scheme = String(r.url).split(':')[0].toLowerCase();
+    var playUrl = String(r.url);
+    var isGehua = playUrl.indexOf('geHuaLive') >= 0;
+    if (isGehua) {
+        var realUrl = resolveGehua(playUrl);
+        if (!realUrl) return { url: '', msg: 'geHuaLive 签发失败（302 未返回真实地址）' };
+        playUrl = realUrl;
+    }
+
+    var scheme = playUrl.split(':')[0].toLowerCase();
     if (scheme !== 'http' && scheme !== 'https') {
-        return { url: r.url };
+        return { url: playUrl };
     }
 
     return {
-        url: r.url,
+        url: playUrl,
         headers: {
-            'User-Agent': UA_PLAY,
+            'User-Agent': isGehua ? UA_API : UA_PLAY,
             'Referer': REFERER
         }
     };
