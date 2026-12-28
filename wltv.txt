@@ -180,6 +180,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 海南卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227216/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 兵团卫视,rtsp://183.252.176.54/PLTV/88888888/224/3221226804/48628997.smil
 兵团卫视,http://39.135.55.105:6610/PLTV/88888888/224/3221227168/index.m3u8?servicetype=1
+厦门卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=10095
 厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws
 厦门卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221226781/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 海峡卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227198/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
@@ -197,6 +198,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 大湾区卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gdtv_itouch.js?id=1197
 大湾区卫视,webview://https://www.gdtv.cn/tvChannelDetail/51
 亚洲卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/asiasatv.js
+山东教育,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=10330
 
 
 4K频道,#genre#
@@ -425,7 +427,7 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 广西新闻,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226407/index.m3u8?servicetype=1&http://117.141.102.68:7890
 广西影视,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226336/index.m3u8?servicetype=1&http://117.141.102.68:7890
 
-广西旅游,webview://https://tv.gxtv.cn/channel/channelivePlay_f3335975f9fe11e88bcfe41f13b60c62.html
+广西综艺旅游,webview://https://tv.gxtv.cn/channel/channelivePlay_f3335975f9fe11e88bcfe41f13b60c62.html
 广西都市,webview://https://tv.gxtv.cn/channel/channelivePlay_fdbaf085f9fe11e88bcfe41f13b60c62.html
 广西影视,webview://https://tv.gxtv.cn/channel/channelivePlay_5e923d82058e11e9ba67e41f13b60c62.html
 广西新闻,webview://https://tv.gxtv.cn/channel/channelivePlay_9dfd8600075811e9ba67e41f13b60c62.html
@@ -460,14 +462,13 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 内蒙古农牧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgnm
 内蒙古蒙古语,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nmtv.js?id=nmgmgwh
 
-内蒙古蒙语,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=48
-内蒙古新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=49
-内蒙古少儿,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=50
-内蒙古蒙古语,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=51
-内蒙古文体,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=52
-内蒙古农牧,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=53
-内蒙古经济,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=54
-
+内蒙古蒙语,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=88288
+内蒙古新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=88289
+内蒙古少儿,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=88290
+内蒙古蒙古语,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=88291
+内蒙古文体,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=88292
+内蒙古农牧,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=88293
+内蒙古经济,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=88294
 
 辽宁,#genre#
 北方影视,http://36.129.204.120:1096/hls/87/index.m3u8
