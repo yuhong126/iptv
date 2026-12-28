@@ -1,7 +1,6 @@
 /**
- * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.2-fix
+ * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.3-fix（v1.1-fix 原逻辑 + 仅补齐 卫视频道36/央视频道7/教育频道2）
  *
- * v1.2（2026-12-28）：补全 卫视频道(36) / 央视频道(7) / 教育频道(2)，与原有 4K(14)+地方(150) 共 209 路官方 ID
  * 列表订阅：  js://zgst.js            （不带 id 也出列表）
  *            js://zgst.js?id=list
  *            js://zgst.js?fmt=m3u     （输出 m3u8 格式）
@@ -29,7 +28,7 @@ var REFERER     = 'https://api.chinaaudiovisual.cn/';
 var UA_PLAY     = 'aliplayer';
 var UA_API      = 'okhttp/3.11.0';
 
-var TOKEN_TTL   = 30 * 60 * 1000;   /* token 缓存 30 分钟，够久又不会无限拖 */
+var TOKEN_TTL   = 6 * 60 * 60 * 1000;   /* token 缓存 6 小时：getVisitor 有 IP 频控，尽量少碰 */
 
 /* ---------------- 频道别名 ---------------- */
 var channelAlias = {
@@ -289,15 +288,6 @@ var channelFlat = {};
 /* 需要拉取的分类 columnId：350=4K  33=卫视  349=地方补充(含卫视)  36=央视  34=教育  35=地方 */
 var COLUMNS = ['350', '33', '349', '36', '34', '35'];
 
-/* 每个分组优先拉取的分类（命中即止，避免每次播放都拉 6 个分类） */
-var GROUP_COLS = {
-    '4K超高清': ['350'],
-    '卫视频道': ['33', '349'],
-    '央视频道': ['36'],
-    '教育频道': ['34'],
-    '地方频道': ['35', '349']
-};
-
 /* =========================================================
  * 工具
  * ========================================================= */
@@ -407,12 +397,11 @@ function getToken(force) {
 }
 
 /* 拉一次列表（不缓存！上游地址带 txTime，缓存就会拿到过期地址） */
-function fetchChannels(token, cols) {
+function fetchChannels(token) {
     var out = {};
-    var list = (cols && cols.length) ? cols : COLUMNS;
 
-    for (var i = 0; i < list.length; i++) {
-        var col = list[i];
+    for (var i = 0; i < COLUMNS.length; i++) {
+        var col = COLUMNS[i];
         /* 关键：token 里的 + / = 必须 URL 编码后再签名，签名和 body 必须是同一串 */
         var params = 'cityId=0&columnId=' + col + '&provinceId=0&token=' +
                      encodeURIComponent(token) + '&version=1.1.4';
@@ -444,19 +433,10 @@ function fetchChannels(token, cols) {
 }
 
 /* 取某个频道的新鲜地址；token 失效会自动换 token 重试一次 */
-function groupCols(targetId) {
-    var key = String(targetId);
-    for (var g = 0; g < GROUPS.length; g++) {
-        if (GROUPS[g][1][key] !== undefined && GROUP_COLS[GROUPS[g][0]]) return GROUP_COLS[GROUPS[g][0]];
-    }
-    return COLUMNS;
-}
-
 function resolveUrl(targetId) {
-    var cols = groupCols(targetId);
     var token = getToken(false);
     if (token) {
-        var m = fetchChannels(token, cols);
+        var m = fetchChannels(token);
         if (m[String(targetId)]) return { url: m[String(targetId)], token_ok: true };
     }
 
@@ -464,7 +444,7 @@ function resolveUrl(targetId) {
     token = getToken(true);
     if (!token) return { error: '游客接口不可用（同一 IP 调用过频，返回"错误"），请稍后重试或换网络' };
 
-    var m2 = fetchChannels(token, cols);
+    var m2 = fetchChannels(token);
     if (m2[String(targetId)]) return { url: m2[String(targetId)], token_ok: true };
 
     return { error: '上游未返回该频道地址（频道可能已下架或列分类变化）' };
