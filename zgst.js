@@ -1,5 +1,5 @@
 /**
- * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.4-fix
+ * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.5-fix
  *
  * v1.2（2026-12-28）：补全 卫视频道(36) / 央视频道(7) / 教育频道(2)，与原有 4K(14)+地方(150) 共 209 路官方 ID
  * 列表订阅：  js://zgst.js            （不带 id 也出列表）
@@ -485,8 +485,28 @@ function pickLoc(hs) {
     return hs['Location'] || hs['location'] || hs['LOCATION'] || '';
 }
 
+function headersToArray(headers) {
+    if (!headers) return [];
+    if (Object.prototype.toString.call(headers) === '[object Array]') {
+        var out = [];
+        for (var i = 0; i < headers.length; i++) if (headers[i]) out.push(String(headers[i]));
+        return out;
+    }
+    var arr = [];
+    for (var k in headers) {
+        if (Object.prototype.hasOwnProperty.call(headers, k)) arr.push(k + ': ' + headers[k]);
+    }
+    return arr;
+}
+
 function redirectOnce(url, headers) {
-    /* 只取单跳 302 的 Location，不跟随；兼容 ku9.location / mytv.request / ku9.request */
+    /* 只取单跳 302 的 Location，不跟随。
+       兼容三种宿主：
+       1) ku9.location(url, headers) -> 直接返回 Location 字符串
+       2) ku9.request(url,'GET',headersArray,'',false) -> 注入包装版/原始桥，返回 headers/furl/url
+       3) mytv.request(...) -> mytv 3.0 原生桥，headers 传数组最稳
+       优先 ku9（注入 JS 包装版会做 headersToArray 与 headersText 解析），mytv 仅兜底。 */
+    var hArr = headersToArray(headers);
     try {
         if (typeof ku9 !== 'undefined' && ku9 && typeof ku9.location === 'function') {
             var l = ku9.location(url, headers || {});
@@ -494,25 +514,27 @@ function redirectOnce(url, headers) {
         }
     } catch (e) {}
     try {
-        if (typeof mytv !== 'undefined' && mytv && typeof mytv.request === 'function') {
-            var rm = mytv.request(url, 'GET', headers || {}, '', false);
-            var lm = pickLoc(rm && rm.headers);
-            if (lm && /^https?:\/\//i.test(lm)) return lm;
-            var um = (rm && (rm.url || rm.furl)) || '';
-            if (um && um.indexOf('geHuaLive') < 0 && /^https?:\/\//i.test(um)) return um;
-        }
-    } catch (e1) {}
-    try {
         if (typeof ku9 !== 'undefined' && ku9 && typeof ku9.request === 'function') {
-            var r = ku9.request(url, 'GET', headers || {}, '', false);
+            var r = ku9.request(url, 'GET', hArr, '', false);
             if (r) {
                 var loc = pickLoc(r.headers);
                 if (loc && /^https?:\/\//i.test(loc)) return loc;
-                var u = r.url || r.furl || '';
+                var u = r.furl || r.url || '';
                 if (u && u.indexOf('geHuaLive') < 0 && /^https?:\/\//i.test(u)) return u;
             }
         }
     } catch (e2) {}
+    try {
+        if (typeof mytv !== 'undefined' && mytv && typeof mytv.request === 'function') {
+            var rm = mytv.request(url, 'GET', hArr, '', false);
+            if (rm) {
+                var lm = pickLoc(rm.headers);
+                if (lm && /^https?:\/\//i.test(lm)) return lm;
+                var um = rm.furl || rm.url || '';
+                if (um && um.indexOf('geHuaLive') < 0 && /^https?:\/\//i.test(um)) return um;
+            }
+        }
+    } catch (e1) {}
     return '';
 }
 
