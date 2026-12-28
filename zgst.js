@@ -1,5 +1,5 @@
 /**
- * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.5-fix
+ * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.6-fix
  *
  * v1.2（2026-12-28）：补全 卫视频道(36) / 央视频道(7) / 教育频道(2)，与原有 4K(14)+地方(150) 共 209 路官方 ID
  * 列表订阅：  js://zgst.js            （不带 id 也出列表）
@@ -30,6 +30,13 @@ var UA_PLAY     = 'aliplayer';
 var UA_API      = 'okhttp/3.11.0';
 
 var TOKEN_TTL   = 6 * 60 * 60 * 1000;   /* token 缓存 6 小时：getVisitor 有 IP 频控，尽量少碰 */
+
+/* 内置备用游客 token：getVisitor 被 IP 频控（返回 {"data":"错误"}）且本地缓存为空时兜底。
+   游客 token 长期有效（实测 13 天仍可用），成功解析后会自动写入缓存。 */
+var FALLBACK_TOKENS = [
+    'XLqyQCXJU5Ul9Dnd+q6TDI8A31O/lcBGBg6pfqIIpM0=',
+    '+QjgPPc9VyLlysZVmMjUElYl7nXEiExGECVRcJigGjE='
+];
 
 /* ---------------- 频道别名 ---------------- */
 var channelAlias = {
@@ -454,20 +461,41 @@ function groupCols(targetId) {
 
 function resolveUrl(targetId) {
     var cols = groupCols(targetId);
-    var token = getToken(false);
-    if (token) {
-        var m = fetchChannels(token, cols);
-        if (m[String(targetId)]) return { url: m[String(targetId)], token_ok: true };
+    var key = String(targetId);
+    var tried = {};
+
+    /* 候选 token：本地缓存 → 内置备用 token（跳过频控，直接可用） */
+    var cands = [];
+    var cached = getToken(false);
+    if (cached) cands.push({ tok: cached, from: 'cache' });
+    for (var i = 0; i < FALLBACK_TOKENS.length; i++) {
+        var ft = FALLBACK_TOKENS[i];
+        if (ft && ft !== cached) cands.push({ tok: ft, from: 'builtin' });
     }
 
-    /* column 失败或没命中 → 换 token 再试一次 */
-    token = getToken(true);
-    if (!token) return { error: '游客接口不可用（同一 IP 调用过频，返回"错误"），请稍后重试或换网络' };
+    for (var c = 0; c < cands.length; c++) {
+        var tk = cands[c].tok;
+        if (!tk || tried[tk]) continue;
+        tried[tk] = 1;
+        var m = fetchChannels(tk, cols);
+        if (m[key]) {
+            /* 内置 token 生效后写入缓存，后续走缓存更快 */
+            if (cands[c].from === 'builtin') cacheSet('zgst_token_v2', tk, TOKEN_TTL);
+            return { url: m[key], token_ok: true, token_from: cands[c].from };
+        }
+    }
 
-    var m2 = fetchChannels(token, cols);
-    if (m2[String(targetId)]) return { url: m2[String(targetId)], token_ok: true };
+    /* 缓存与内置 token 都失效 → 再向官方游客接口要一次新鲜 token */
+    var fresh = getToken(true);
+    if (fresh && !tried[fresh]) {
+        var m2 = fetchChannels(fresh, cols);
+        if (m2[key]) {
+            cacheSet('zgst_token_v2', fresh, TOKEN_TTL);
+            return { url: m2[key], token_ok: true, token_from: 'visitor' };
+        }
+    }
 
-    return { error: '上游未返回该频道地址（频道可能已下架或列分类变化）' };
+    return { error: '游客接口不可用（同一 IP 调用过频，返回"错误"）且内置 token 已失效，请稍后重试' };
 }
 
 /* =========================================================
