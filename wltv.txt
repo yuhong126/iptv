@@ -425,13 +425,35 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 广西都市,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226335/index.m3u8?servicetype=1&http://117.141.102.68:7890
 广西新闻,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226407/index.m3u8?servicetype=1&http://117.141.102.68:7890
 广西影视,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226336/index.m3u8?servicetype=1&http://117.141.102.68:7890
+广西移动,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226338/index.m3u8?servicetype=1&http://117.141.102.68:7890
+
 
 广西综艺旅游,webview://https://tv.gxtv.cn/channel/channelivePlay_f3335975f9fe11e88bcfe41f13b60c62.html
 广西都市,webview://https://tv.gxtv.cn/channel/channelivePlay_fdbaf085f9fe11e88bcfe41f13b60c62.html
 广西影视,webview://https://tv.gxtv.cn/channel/channelivePlay_5e923d82058e11e9ba67e41f13b60c62.html
 广西新闻,webview://https://tv.gxtv.cn/channel/channelivePlay_9dfd8600075811e9ba67e41f13b60c62.html
 广西国际,webview://https://tv.gxtv.cn/channel/channelivePlay_bfa17b64157f11e999f0e41f13b60c62.html
-广西移动电视,webview://https://tv.gxtv.cn/channel/channelivePlay_78dbfd44e6b74ab687204d2d8113cbf5.html
+广西移动,webview://https://tv.gxtv.cn/channel/channelivePlay_78dbfd44e6b74ab687204d2d8113cbf5.html
+
+
+南宁新闻综合,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226341/index.m3u8?servicetype=1&http://117.141.102.68:7890
+南宁影视娱乐,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226337/index.m3u8?servicetype=1&http://117.141.102.68:7890
+南宁文旅生活,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226344/index.m3u8?servicetype=1&http://117.141.102.68:7890
+桂林新闻综合,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226343/index.m3u8?servicetype=1&http://117.141.102.68:7890
+桂林科教旅游,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226339/index.m3u8?servicetype=1&http://117.141.102.68:7890
+
+贵港科教生活,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226424/index.m3u8?servicetype=1&http://117.141.102.68:7890
+贵港新闻综合,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226345/index.m3u8?servicetype=1&http://117.141.102.68:7890
+北海新闻综合,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226346/index.m3u8?servicetype=1&http://117.141.102.68:7890
+北海经济科教,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226431/index.m3u8?servicetype=1&http://117.141.102.68:7890
+柳州新闻,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226348/index.m3u8?servicetype=1&http://117.141.102.68:7890
+梧州新闻,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226349/index.m3u8?servicetype=1&http://117.141.102.68:7890
+贺州综合,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226352/index.m3u8?servicetype=1&http://117.141.102.68:7890
+百色综合,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226353/index.m3u8?servicetype=1&http://117.141.102.68:7890
+玉林新闻,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226354/index.m3u8?servicetype=1&http://117.141.102.68:7890
+河池新闻,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226356/index.m3u8?servicetype=1&http://117.141.102.68:7890
+来宾综合,http://39.135.33.209:80/cdnrrs.gx.chinamobile.com/PLTV/77777777/224/3221226357/index.m3u8?servicetype=1&http://117.141.102.68:7890
+
 
 北海新闻综合,webview://https://res.gxbhxww.cn/html/rft/live.html?channelId=389d764cf13244de97a30bc44161d235&type=1&siteId=c510269b15014be4aaf5aa6d2b92c629&shareAppId=c510269b15014be4aaf5aa6d2b92c629
 北海经济科教,webview://https://res.gxbhxww.cn/html/rft/live.html?channelId=51733cd2fd0548d288c3015ec3d0535b&type=1&siteId=c510269b15014be4aaf5aa6d2b92c629&shareAppId=c510269b15014be4aaf5aa6d2b92c629
@@ -552,9 +574,11 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 上海都市,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.53:5140
 上海新闻,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.57:5140
 上海教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.63:5140
-
 五星体育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.58:5140
 第一财经,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.65:5140
+东方影视,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.55:5140
+
+
 
 
 上海都市,http://www.yyf1991.top:9999/rtp/233.18.204.53:5140
@@ -872,6 +896,7 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 福州少儿,http://live.zohi.tv/video/s10001-fztv-4/index.m3u8
 厦视一套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm1
 厦视二套,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xm2
+厦门卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/zgst.js?id=10095
 厦门卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmws
 厦门移动,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/xmtv.js?id=xmyd
 
