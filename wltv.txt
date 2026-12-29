@@ -83,7 +83,7 @@ CCTV兵器科技,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.178:5140
 CCTV女性时尚,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.180:5140
 CCTV高尔夫网球,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.181:5140
 CCTV央视台球,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.177:5140
-CCTV文化精品,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.186:5140
+CCTV央视文化精品,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.186:5140
 
 
 
@@ -203,6 +203,18 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 4K频道,#genre#
 CCTV4K,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227510/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 CCTV-16(4K),http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+CCTV-16(4K),http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+广东卫视4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227391/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+江苏卫视4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227423/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+四川卫视4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227427/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+深圳卫视4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227489/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+CCTV4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227510/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+北京卫视4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227514/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+湖南卫视4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227549/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+浙江卫视4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227564/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+山东卫视4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227568/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+东方卫视4K,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227570/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+
 湖南卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227549/index.m3u8
 浙江卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227564/index.m3u8
 江苏卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227423/index.m3u8
@@ -212,6 +224,8 @@ CCTV-16(4K),http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/32212271
 深圳卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227489/index.m3u8
 山东卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227568/index.m3u8
 四川卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227427/index.m3u8
+
+
 
 CCTV4K,rtsp://112.50.233.148/PLTV/88888888/224/3221227488/136427084.smil
 CCTV-16(4K),rtsp://112.50.233.148/PLTV/88888888/224/3221227562/167992110.smil
@@ -233,17 +247,7 @@ CCTV-16(4K),rtsp://112.50.233.148/PLTV/88888888/224/3221227562/167992110.smil
 
 
 
-CCTV-16(4K),http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227162/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-广东卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227391/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-江苏卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227423/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-四川卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227427/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-深圳卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227489/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-CCTV4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227510/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-北京卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227514/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-湖南卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227549/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-浙江卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227564/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-山东卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227568/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
-东方卫视4K,http://2409:8087:3428:20:500::1009:6610/PLTV/88888888/224/3221227570/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+
 
 
 
@@ -362,7 +366,6 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 北京卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=573ib1kp5nk92irinpumbo9krlb
 北京卫视4K,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=5755n511tbk8flo40l4c71l0sdf
 北京文艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=54db6gi5vfj8r8q1e6r89imd64s
-北京纪实科教,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=53bn9rlalq08lmb8nf8iadoph0b
 北京影视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=50mqo8t4n4e8gtarqr3orj9l93v
 北京财经,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=50e335k9dq488lb7jo44olp71f5
 北京体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/btime.js?id=54hv0f3pq079d4oiil2k12dkvsc
@@ -372,12 +375,14 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 
 北京文艺,http://103.72.172.253:8041/hls/346478234/index.m3u8
-北京纪实科教,http://103.72.172.253:8041/hls/347295318/index.m3u8
 北京影视,http://103.72.172.253:8041/hls/357945484/index.m3u8
 北京财经,http://103.72.172.253:8041/hls/358948176/index.m3u8
 北京生活,http://103.72.172.253:8041/hls/366415771/index.m3u8
 北京新闻,http://103.72.172.253:8041/hls/382837277/index.m3u8
 北京文艺,http://103.72.172.253:8041/hls/346478234/index.m3u8
+
+北京纪实科教,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221225944/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+
 
 淘剧场,http://210.13.15.237/PLTV/88888892/224/3221226005/10000100000000060000000000285122_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
 淘电影,http://210.13.15.234/PLTV/88888892/224/3221225965/10000100000000060000000000157832_0.smil/index.m3u8?fmt=ts2hls&http://111.194.14.207:7890
@@ -391,10 +396,6 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 淘剧场,http://36.110.54.118:866/hls/20/index.m3u8
 淘电影,http://36.110.54.118:866/hls/21/index.m3u8
-
-
-
-北京纪实科教,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221225944/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 
 
 天津,#genre#
