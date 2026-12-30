@@ -301,6 +301,67 @@ RHK35,http://120.234.44.98:18180/TV00000000000000000045@HHZT
 凤凰资讯,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=info
 凤凰香港,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=hk
 
+
+HOY TV,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=43
+HOY国际财经台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=41
+HOY资讯台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=42
+NOW新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=36
+NOW财经台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=37
+TVB Plus,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=26
+TVBS HD,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=65
+TVB无线新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=25
+TVB明珠台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=27
+TVB翡翠台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=24
+ViuTV,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=38
+ViuTV6,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=39
+三立新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=54
+东森新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=50
+东森财经新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=51
+中天新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=49
+中视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=52
+凤凰卫视中文台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=20
+凤凰卫视资讯台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=21
+华丽翡翠台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=28
+华视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=57
+台视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=53
+寰宇新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=59
+寰宇新闻台湾台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=60
+民视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=56
+港台电视31,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=45
+港台电视32,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=46
+镜电视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=58
+香港有线18台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=30
+香港有线18台(备),javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=31
+香港有线新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=tv&id=29
+HOY TV,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=24
+HOY资讯台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=23
+NOW新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=17
+NOW财经台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=18
+TVB Plus,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=8
+TVBS HD,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=56
+TVB无线新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=6
+TVB明珠台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=9
+TVB翡翠台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=5
+ViuTV,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=19
+ViuTV6,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=20
+三立新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=48
+东森新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=44
+中天新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=43
+中视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=46
+凤凰中文,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=1
+凤凰资讯,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=2
+华视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=51
+台视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=47
+寰宇新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=53
+寰宇新闻台湾台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=54
+民视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=50
+港台电视31,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=26
+港台电视32,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=27
+镜电视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=52
+香港有线18台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=12
+香港有线18台(备),javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=13
+香港有线新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=11
+
 环球电视,http://utv1.hqtvzb.com:9999/hls/world.m3u8
 台湾|唯心WXTV2,http://61.216.67.119:1935/wxtv/wxtv.stream/playlist.m3u8
 生命电视,https://5ddce30eb4b55.streamlock.net/lifetv/lifetv.stream/playlist.m3u8
