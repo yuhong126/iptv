@@ -1,6 +1,8 @@
 /**
- * iptv345.com —— mytv 3.0 原生 JS 版  v1.0
+ * iptv345.com —— mytv 3.0 原生 JS 版  v1.1（修复节点 SSL 握手超时）
  * 2026-12-30 实测生成，仅收录 FLV 实测出流的 64 个频道。
+ * v1.1: 302 会随机落到 t1/t2 等超时节点，实测 t1/t2 三轮 0/3 握手超时；
+ *       同签名可跨节点复用，故强制改写 host 到实测 3/3 稳定的节点池。
  *
  * 订阅行:  js://iptv345.js?tid=ws&id=1
  * 列表示例: js://iptv345.js            （不带 tid/id 出全部有效频道列表）
@@ -281,7 +283,29 @@ function main(item) {
     }
     if (!cands.length) return { url: '', msg: 'iptv345 FLV 签名失败（线路可能全失效）' };
 
-    /* 多节点轮换：iptv200 的 t* 节点偶发 SSL 握手超时，每次随机取一个 */
-    var pick = cands[Math.floor(Math.random() * cands.length)];
-    return { url: pick, headers: { 'User-Agent': UA, 'Referer': REFERER } };
+    /* 取最新签名（sign 前缀为签发时间戳），与 host 无关，可安全换节点 */
+    var best = cands[0], bestTs = -1;
+    for (var j = 0; j < cands.length; j++) {
+        var sm = /[?&]sign=(\d+)-/.exec(cands[j]);
+        var ts = sm ? parseInt(sm[1], 10) : 0;
+        if (ts > bestTs) { bestTs = ts; best = cands[j]; }
+    }
+    var good = forceGoodNode(best);
+    return { url: good, headers: { 'User-Agent': UA, 'Referer': REFERER } };
+}
+
+/* 实测节点池（2026-12-30 三轮 TLS 握手 + FLV 出流）：
+ * t1/t2 稳定握手超时(0/3)，302 落到它们必然失败；
+ * t3/t6/t10/t11/t14 三轮 3/3 稳定出 FLV；t30/t39/t41/t45 偶尔 0 字节；
+ * 同 sign 可跨节点复用，因此强制把 host 改为稳定池，按分钟轮转分散负载。 */
+var GOOD_NODES = ['t3', 't6', 't10', 't11', 't14', 't30', 't39', 't41', 't45'];
+
+function forceGoodNode(url) {
+    var m = /^(https?:\/\/)([^/]+)(\/.*)$/.exec(url || '');
+    if (!m) return url;
+    var host = m[2];
+    if (/^t\d+\.iptv200\.com:8443$/i.test(host) && host.indexOf('t1.') !== 0 && host.indexOf('t2.') !== 0)
+        return url;  /* 原本已是稳定节点，不改动 */
+    var slot = Math.floor(Date.now() / 60000) % 5;  /* 只用前 5 个 3/3 稳定节点 */
+    return m[1] + GOOD_NODES[slot] + '.iptv200.com:8443' + m[3];
 }
