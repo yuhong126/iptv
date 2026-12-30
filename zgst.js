@@ -1,5 +1,5 @@
 /**
- * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.6-fix
+ * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.7-fix
  *
  * v1.2（2026-12-28）：补全 卫视频道(36) / 央视频道(7) / 教育频道(2)，与原有 4K(14)+地方(150) 共 209 路官方 ID
  * 列表订阅：  js://zgst.js            （不带 id 也出列表）
@@ -578,6 +578,49 @@ function resolveGehua(url) {
 /* =========================================================
  * 列表
  * ========================================================= */
+/* =========================================================
+ * geHuaLive 被阿里云 WAF 403 时的直连备用线路（2026-12-30 实测）
+ * 接口 /storage/geHuaLive?code=xxx 整片返回 403 + acw_tc，
+ * 导致 mytv 3.0 报 'JS返回结果缺少url或m3u8字段'。
+ * 优先仍走 geHuaLive；签发失败时按 code 自动切已验证的 GITV/官方直连。
+ * ======================================================== */
+var GEHUA_FALLBACK = {
+    '8248': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGSU-HQ/G_JIANGSU-HQ.m3u8', /* 江苏卫视 */
+    '16968': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8', /* 四川卫视 */
+    '18375': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGNAN-HQ/G_DONGNAN-HQ.m3u8', /* 东南卫视 */
+    '20738': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HEBEI-HQ/G_HEBEI-HQ.m3u8', /* 河北卫视 */
+    '27745': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HUNAN-HQ/G_HUNAN-HQ.m3u8', /* 湖南卫视 */
+    '27747': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_BEIJING-HQ/G_BEIJING-HQ.m3u8', /* 北京卫视 */
+    '27750': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ZHEJIANG-HQ/G_ZHEJIANG-HQ.m3u8', /* 浙江卫视 */
+    '31325': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8', /* 东方卫视 */
+    '32103': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HAINAN-HQ/G_HAINAN-HQ.m3u8', /* 海南卫视 */
+    '32104': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JILIN-HQ/G_JILIN-HQ.m3u8', /* 吉林卫视 */
+    '35230': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGXI-HQ/G_GUANGXI-HQ.m3u8', /* 广西卫视 */
+    '42629': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8', /* CCTV-7国防军事 */
+    '42631': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-10-HQ/G_CCTV-10-HQ.m3u8', /* CCTV-10科教 */
+    '47542': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JIANGXI-HQ/G_JIANGXI-HQ.m3u8', /* 江西卫视 */
+    '60028': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/SXWS/SXWS.m3u8', /* 山西卫视 */
+    '60030': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XINJIANG/G_XINJIANG.m3u8', /* 新疆卫视 */
+    '60031': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_BINGTUAN/G_BINGTUAN.m3u8', /* 兵团卫视 */
+    '60034': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_NINGXIA/G_NINGXIA.m3u8', /* 宁夏卫视 */
+    '60035': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XIZANG/G_XIZANG.m3u8', /* 西藏卫视 */
+    '60037': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XIAMEN/G_XIAMEN.m3u8', /* 厦门卫视 */
+    '77635': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8', /* 安徽卫视 */
+    '77636': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_LIAONING-HQ/G_LIAONING-HQ.m3u8', /* 辽宁卫视 */
+    '77637': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CHONGQING-HQ/G_CHONGQING-HQ.m3u8', /* 重庆卫视 */
+    '92428': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8', /* 广东卫视 */
+    '92430': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_TIANJIN-HQ/G_TIANJIN-HQ.m3u8', /* 天津卫视 */
+    '92431': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8', /* 深圳卫视 */
+    '98915': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_JINYING/G_JINYING.m3u8', /* 金鹰卡通 */
+    '99087': 'http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SDETV/G_SDETV.m3u8', /* 山东教育 10330 */
+};
+
+function gehuaFallback(url) {
+    var m = /[?&]code=([^&#]+)/.exec(url || '');
+    if (!m) return '';
+    return GEHUA_FALLBACK[m[1]] || '';
+}
+
 function buildTxt(base) {
     var out = [];
     for (var i = 0; i < GROUPS.length; i++) {
@@ -646,7 +689,20 @@ function main(item) {
     var isGehua = playUrl.indexOf('geHuaLive') >= 0;
     if (isGehua) {
         var realUrl = resolveGehua(playUrl);
-        if (!realUrl) return { url: '', msg: 'geHuaLive 签发失败（302 未返回真实地址）' };
+        if (!realUrl) {
+            /* WAF 403 时自动切官方直连备用，订阅行不变 */
+            var fb = gehuaFallback(playUrl);
+            if (fb) {
+                return {
+                    url: fb,
+                    headers: {
+                        'User-Agent': UA_PLAY,
+                        'Referer': REFERER
+                    }
+                };
+            }
+            return { url: '', msg: 'geHuaLive 签发失败（302 未返回真实地址）' };
+        }
         playUrl = realUrl;
     }
 
