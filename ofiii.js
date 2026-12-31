@@ -16,10 +16,46 @@
  *   中视,javascript://https://<托管地址>/ofiii.js?channel=4gtv-4gtv040
  *   （后面再带 &socks5://...&https://... 也没关系，脚本只取 channel）
  * 可用 id：channel / code / asset_id 三种参数名都认；缺参时明确报错。
+ *
+ * 本地 Node runner 兼容（JCKS5 本地电视台播放器）：
+ *   该播放器的 mytv_js_runner.js 用 curl 执行 ku9.request，curl 只继承进程环境变量，
+ *   且播放器会把订阅行尾部的 &socks5://... 从 item.url 里剥掉、不传给 JS。
+ *   因此本脚本在 Node 环境下给 curl 指定台湾出口代理（见 OFIII_NODE_PROXY），
+ *   请求完即恢复原环境变量；mytv 3.0 / 酷9 无 process 对象，不受影响。
+ *   代理失效时只需改 OFIII_NODE_PROXY 一行。
  */
 var UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36';
 var REFERER = 'https://www.ofiii.com/';
 var API = 'https://cdi.ofiii.com/ofiii_cdi/video/urls';
+/* 本地 Node runner 兜底台湾出口；订阅行若把 socks5 传进 item，则优先用订阅行的 */
+var OFIII_NODE_PROXY = 'socks5h://203.69.104.17:15025';
+
+function _setupNodeProxy(item) {
+  if (typeof process === 'undefined' || !process.env) return null;
+  var raw = '', m;
+  if (item && typeof item === 'object') raw = String(item.url || item.proxy || item.socks5 || '');
+  else raw = String(item || '');
+  m = /socks5h?:\/\/[A-Za-z0-9._:-]+/i.exec(raw);
+  var proxy = m ? ('socks5h://' + m[0].replace(/^socks5h?:\/\//i, '')) : OFIII_NODE_PROXY;
+  var old = {
+    HTTPS_PROXY: process.env.HTTPS_PROXY,
+    https_proxy: process.env.https_proxy,
+    ALL_PROXY: process.env.ALL_PROXY,
+    all_proxy: process.env.all_proxy
+  };
+  process.env.HTTPS_PROXY = proxy;
+  process.env.https_proxy = proxy;
+  delete process.env.ALL_PROXY;
+  delete process.env.all_proxy;
+  return old;
+}
+function _restoreNodeProxy(old) {
+  if (!old || typeof process === 'undefined' || !process.env) return;
+  ['HTTPS_PROXY', 'https_proxy', 'ALL_PROXY', 'all_proxy'].forEach(function (k) {
+    if (old[k] === undefined) delete process.env[k];
+    else process.env[k] = old[k];
+  });
+}
 
 /* ---------- 参数：兼容 字符串 query / 完整 URL / 酷9 item 对象 ---------- */
 function pickParam(item, name) {
@@ -89,6 +125,7 @@ function httpGet(url, headers) {
 
 /* ---------- 主逻辑 ---------- */
 function main(item) {
+  var _oldProxy = _setupNodeProxy(item);
   try {
     var code = pickParam(item, 'channel') || pickParam(item, 'code') || pickParam(item, 'asset_id');
     if (!code && item && typeof item === 'object' && item.id !== undefined && item.id !== null) {
@@ -134,5 +171,7 @@ function main(item) {
     };
   } catch (e) {
     return { url: '', msg: '异常: ' + (e && e.message ? e.message : e) };
+  } finally {
+    _restoreNodeProxy(_oldProxy);
   }
 }
