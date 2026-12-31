@@ -284,20 +284,6 @@ CCTV-16(4K),rtsp://112.50.233.148/PLTV/88888888/224/3221227562/167992110.smil
 民视新闻,http://211.72.174.95:8117/0.ts&socks5://43.167.220.30:58921
 
 
-凤凰香港,http://120.234.44.98:18180/TV00000000000000000024@HHZT
-翡翠台,http://120.234.44.98:18180/TV00000000000000000032@HHZT
-明珠台,http://120.234.44.98:18180/TV00000000000000000035@HHZT
-无线新闻台,http://120.234.44.98:18180/TV00000000000000000034@HHZT
-有线新闻台,http://120.234.44.98:18180/TV00000000000000000088@HHZT
-viutv,http://120.234.44.98:18180/TV00000000000000000037@HHZT
-viutv6,http://120.234.44.98:18180/TV00000000000000000084@HHZT
-HOY77,http://120.234.44.98:18180/TV00000000000000000036@HHZT
-Viutv,http://120.234.44.98:18180/TV00000000000000000037@HHZT
-RHK31,http://120.234.44.98:18180/TV00000000000000000019@HHZT
-RHK32,http://120.234.44.98:18180/TV00000000000000000017@HHZT
-RHK35,http://120.234.44.98:18180/TV00000000000000000045@HHZT
-
-
 凤凰中文,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=cn
 凤凰资讯,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=info
 凤凰香港,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/fhtv.js?id=hk
@@ -362,6 +348,147 @@ ViuTV6,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhon
 香港有线18台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=12
 香港有线18台(备),javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=13
 香港有线新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/iptv345.js?tid=gt&id=11
+
+中视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv040&socks5://203.69.104.17:15025
+华视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv041&socks5://203.69.104.17:15025
+
+
+中天新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv009&socks5://203.69.104.17:15025
+华视新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv052&socks5://203.69.104.17:15025
+中视新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv074&socks5://203.69.104.17:15025
+三立新闻iNEWS,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=iNEWS&socks5://203.69.104.17:15025
+三立新闻LIVE,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=setnews&socks5://203.69.104.17:15025
+寰宇新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-longturn14&socks5://203.69.104.17:15025
+镜电视新闻台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=mnews&socks5://203.69.104.17:15025
+
+亚洲旅游台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv076&socks5://203.69.104.17:15025
+国会频道1台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv084&socks5://203.69.104.17:15025
+国会频道2台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv085&socks5://203.69.104.17:15025
+
+第1商业台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv104&socks5://203.69.104.17:15025
+寰宇新闻台湾台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv156&socks5://203.69.104.17:15025
+寰宇财经台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=4gtv-4gtv158&socks5://203.69.104.17:15025
+DayStar,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=daystar&socks5://203.69.104.17:15025
+
+好消息,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-ftv16&socks5://203.69.104.17:15025
+好消息2台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-ftv17&socks5://203.69.104.17:15025
+
+龙华卡通台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang01&socks5://203.69.104.17:15025
+龙华洋片台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang02&socks5://203.69.104.17:15025
+龙华电影台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang03&socks5://203.69.104.17:15025
+龙华日韓台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang11&socks5://203.69.104.17:15025
+龙华偶像台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang12&socks5://203.69.104.17:15025
+龙华戏剧台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang18&socks5://203.69.104.17:15025
+Smart知识台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang19&socks5://203.69.104.17:15025
+ELTV生活英语台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang20&socks5://203.69.104.17:15025
+龙华经典台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang21&socks5://203.69.104.17:15025
+台湾戏剧台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/ofiii.js?channel=litv-xinchuang22&socks5://203.69.104.17:15025
+
+中视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=4&asset=4gtv-4gtv040&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+华视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=6&asset=4gtv-4gtv041&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+三立綜合台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=169&asset=4gtv-live207&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+客家電视台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=107&asset=4gtv-4gtv043&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+TVBS精采台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=227&asset=4gtv-4gtv067&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+靖天綜合台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=21&asset=4gtv-4gtv046&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+新唐人亞太台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=223&asset=4gtv-live050&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+ARIRANG阿里郎頻道,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=189&asset=4gtv-4gtv079&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+原住民族電视台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=124&asset=4gtv-4gtv080&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+東森購物二台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=499&asset=4gtv-live049&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+東森購物一台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=173&asset=4gtv-live047&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+東森購物四台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=500&asset=4gtv-live046&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+Nice TV 靖天歡樂台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=119&asset=4gtv-4gtv054&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+韓國娛樂台 KMTV,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=446&asset=4gtv-4gtv016&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+東森購物三台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=287&asset=4gtv-live048&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+INULTRA,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=501&asset=4gtv-4gtv070&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+OUTtv,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=502&asset=4gtv-live140&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+好消息2台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=8&asset=litv-ftv17&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+人間衛视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=210&asset=4gtv-live008&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+音樂綜藝,#genre#
+靖天日本台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=22&asset=4gtv-4gtv047&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+民视綜藝台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=16&asset=4gtv-4gtv004&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+豬哥亮歌廳秀,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=113&asset=4gtv-4gtv006&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+靖天育樂台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=83&asset=4gtv-4gtv062&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+KLT-靖天國際台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=84&asset=4gtv-4gtv063&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+靖天資訊台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=88&asset=4gtv-4gtv065&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+TVBS歡樂台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=184&asset=4gtv-4gtv068&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+灣聲線上音樂廳,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=285&asset=4gtv-live088&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+兒童與青少年,#genre#
+LiveABC互動英語頻道,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=188&asset=4gtv-live030&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+ELTV生活英語台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=490&asset=litv-xinchuang20&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+靖天卡通台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=15&asset=4gtv-4gtv044&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+靖洋卡通Nice Bingo,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=59&asset=4gtv-4gtv057&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+MOMO親子台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=231&asset=4gtv-live107&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+經典卡通台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=202&asset=4gtv-live022&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+精選動漫台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=204&asset=4gtv-live024&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+新聞財經,#genre#
+鏡電视新聞台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=268&asset=4gtv-4gtv075&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+東森新聞台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=292&asset=4gtv-4gtv152&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+华视新聞,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=34&asset=4gtv-4gtv052&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+民视新聞台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=31&asset=litv-ftv13&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+三立新聞iNEWS,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=229&asset=4gtv-live089&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+TVBS新聞,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=473&asset=media-live072&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+東森財經新聞台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=293&asset=4gtv-4gtv153&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+中视新聞,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=33&asset=4gtv-4gtv074&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+寰宇新聞台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=36&asset=litv-longturn14&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+寰宇新聞台灣台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=280&asset=4gtv-4gtv156&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+SBN全球財經台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=224&asset=4gtv-live060&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+寰宇財經台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=281&asset=4gtv-4gtv158&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+TVBS,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=472&asset=media-live073&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+ABC Australia 澳洲公廣頻道,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=498&asset=4gtv-live167&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+NHK WORLD-JAPAN,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=461&asset=4gtv-live168&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+FRANCE24 英文台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=316&asset=4gtv-live146&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+半島國際新聞台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=462&asset=4gtv-live157&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+運動,#genre#
+getwin sport運動台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=93&asset=4gtv-4gtv035&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+博斯高球台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=486&asset=litv-xinchuang05&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+博斯高球二台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=494&asset=litv-xinchuang06&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+博斯運動一台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=487&asset=litv-xinchuang07&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+博斯無限台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=489&asset=litv-xinchuang10&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+博斯網球台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=488&asset=litv-xinchuang09&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+博斯運動二台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=495&asset=litv-xinchuang08&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+博斯魅力台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=493&asset=litv-xinchuang04&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+博斯無限二台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=496&asset=litv-xinchuang13&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+智林體育台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=58&asset=4gtv-4gtv101&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+時尚運動X,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=69&asset=4gtv-4gtv014&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+車迷TV,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=160&asset=4gtv-live201&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+生活旅遊時尚,#genre#
+民视旅遊台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=61&asset=litv-ftv07&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+滾動力rollor,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=249&asset=4gtv-live012&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+亞洲旅遊台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=250&asset=4gtv-4gtv076&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+愛爾達生活旅遊台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=237&asset=4gtv-live120&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+LUXE TV Channel,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=175&asset=4gtv-live121&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+TV5MONDE STYLE HD 生活時尚,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=178&asset=4gtv-live122&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+MagellanTV頻道 (麥哲倫頻道),javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=450&asset=4gtv-live123&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+戲劇、電影與紀錄片,#genre#
+ROCK Xstream搖滾極限頻道,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=485&asset=4gtv-live124&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+公视戲劇,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=7&asset=4gtv-4gtv042&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+民视影劇台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=24&asset=litv-ftv09&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+靖天戲劇台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=116&asset=4gtv-4gtv058&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+靖洋戲劇台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=118&asset=4gtv-4gtv045&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+金光布袋戲,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=236&asset=4gtv-live144&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+靖天映畫,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=42&asset=4gtv-4gtv055&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+靖天電影台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=82&asset=4gtv-4gtv061&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+wedotv Movies,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=503&asset=4gtv-live148&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+My Cinema Europe HD 我的歐洲電影,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=463&asset=litv-ftv10&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+經典電影台,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=201&asset=4gtv-live021&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+國會頻道,#genre#
+國會頻道1,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=170&asset=4gtv-4gtv084&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+國會頻道2,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=171&asset=4gtv-4gtv085&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+大愛電视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/4gtv.js?id=209&asset=4gtv-live007&socks5://61.218.31.99:22080&https://149.129.64.167:5050
+
+
+凤凰香港,http://120.234.44.98:18180/TV00000000000000000024@HHZT
+翡翠台,http://120.234.44.98:18180/TV00000000000000000032@HHZT
+明珠台,http://120.234.44.98:18180/TV00000000000000000035@HHZT
+无线新闻台,http://120.234.44.98:18180/TV00000000000000000034@HHZT
+有线新闻台,http://120.234.44.98:18180/TV00000000000000000088@HHZT
+viutv,http://120.234.44.98:18180/TV00000000000000000037@HHZT
+viutv6,http://120.234.44.98:18180/TV00000000000000000084@HHZT
+HOY77,http://120.234.44.98:18180/TV00000000000000000036@HHZT
+Viutv,http://120.234.44.98:18180/TV00000000000000000037@HHZT
+RHK31,http://120.234.44.98:18180/TV00000000000000000019@HHZT
+RHK32,http://120.234.44.98:18180/TV00000000000000000017@HHZT
+RHK35,http://120.234.44.98:18180/TV00000000000000000045@HHZT
 
 环球电视,http://utv1.hqtvzb.com:9999/hls/world.m3u8
 台湾|唯心WXTV2,http://61.216.67.119:1935/wxtv/wxtv.stream/playlist.m3u8
@@ -1352,25 +1479,10 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 成都都市,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227950/index.m3u8&http://119.6.178.65:15789
 成都少儿,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227953/index.m3u8&http://119.6.178.65:15789
 
-德阳文旅,rtmp://scdytv.cn:1935/live/m_ggpd_livevideo
-德阳新闻,rtmp://scdytv.cn:1935/live/m_xwpd_livevideo
 甘孜综合,http://tv.drs.ganzitv.com:8100/channellive/gztv.flv
 广安公共,http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8
-康定新闻,http://m3u8-kd.channel.ganzitv.com/nmip-media-yajiang/channellive/channel100663/playlist.m3u8
 乐至综合,http://175.155.106.72:89/live1/live1.m3u8
-利州综合,http://tvfile.lzgbdst.com/nmip-media/channellive/channel106876/playlist.m3u8
 
-达州新闻,rtmp://tv.drs.dzxw.net/channellive/xwzhpd-dz1
-达州生活,rtmp://tv.drs.dzxw.net/channellive/ggpd-dz2
-达州通川,rtmp://tv.drs.dzxw.net/channellive/tcpd-dz3
-
-南充综合,rtmp://tv.drs.ncntv.com.cn/channellive/nczhpd
-南充科教,rtmp://tv.drs.ncntv.com.cn/channellive/nckjpd
-
-泸州新闻,http://tvdrs.luzhoubs.com:8100/channellive/lztv1.flv
-泸州科教,http://tvdrs.luzhoubs.com:8100/channellive/lztv3.flv
-泸州科教,rtmp://tvdrs.luzhoubs.com/channellive/lztv3
-泸州新闻,rtmp://tvdrs.luzhoubs.com/channellive/lztv1
 
 贵州,#genre#
 贵州公共,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/gztv.js?id=gzgg
