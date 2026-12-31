@@ -185,6 +185,7 @@ CETV早期教育,http://cloud.sunrisecom.wang:8888/rtp/233.18.204.187:5140
 厦门卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221226781/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 海峡卫视,http://[2409:8087:3428:20:500::100f]:6610/PLTV/88888888/224/3221227198/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
 三沙卫视,http://[2409:8087:3428:20:500::1009]:6610/PLTV/88888888/224/3221227172/index.m3u8?servicetype=1&IASHttpSessionId=RR423820220409134714119178
+康巴卫视,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227629/index.m3u8&http://119.6.178.65:15789 
 康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561
 康巴卫视,http://39.135.55.105:6610/PLTV/88888888/224/3221225856/index.m3u8?servicetype=1
 延边卫视,https://srs.iyb983.cn/video/CYS/index.m3u8
@@ -555,16 +556,15 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 辽宁,#genre#
 北方影视,http://36.129.204.120:1096/hls/87/index.m3u8
-辽宁青少,http://36.129.204.120:1096/hls/88/index.m3u8
+辽宁教育青少,http://36.129.204.120:1096/hls/88/index.m3u8
 辽宁都市,http://36.129.204.120:1096/hls/89/index.m3u8
 辽宁经济,http://36.129.204.120:1096/hls/94/index.m3u8
 辽宁公共,http://36.129.204.120:1096/hls/95/index.m3u8
 辽宁体育休闲,http://36.129.204.120:1096/hls/96/index.m3u8
 
-辽宁卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnws
 辽宁都市,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnds
 辽宁影视剧,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnys
-辽宁教育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnjy
+辽宁教育青少,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnjy
 辽宁生活,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnsh
 辽宁体育休闲,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnty
 辽宁北方,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnbf
@@ -1320,12 +1320,23 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 
 四川,#genre#
+四川经济,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227415/index.m3u8&http://119.6.178.65:15789 
+四川文旅体育,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227413/index.m3u8&http://119.6.178.65:15789 
+四川新闻,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227411/index.m3u8&http://119.6.178.65:15789 
+四川影视文艺,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227409/index.m3u8&http://119.6.178.65:15789 
+四川妇儿,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227405/index.m3u8&http://119.6.178.65:15789 
+四川乡村,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227403/index.m3u8&http://119.6.178.65:15789 
+四川科教,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227936/index.m3u8&http://119.6.178.65:15789
+康巴卫视,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227629/index.m3u8&http://119.6.178.65:15789 
+峨眉电影,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227942/index.m3u8&http://119.6.178.65:15789
+
+
 四川卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016553
 四川新闻,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1844567123037646849
 四川经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016554
 四川文旅体育,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016555
 四川影视文艺,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016557
-四川妇女儿童,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016558
+四川妇儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016558
 四川乡村,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016560
 康巴卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/sctv.js?id=1016561
 
@@ -1336,7 +1347,10 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 成都新闻,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227495/index.m3u8&http://119.6.178.65:15789 
 成都公共,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227587/index.m3u8&http://119.6.178.65:15789 
-
+成都经济,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227949/index.m3u8&http://119.6.178.65:15789
+成都影视,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227951/index.m3u8&http://119.6.178.65:15789
+成都都市,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227950/index.m3u8&http://119.6.178.65:15789
+成都少儿,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227953/index.m3u8&http://119.6.178.65:15789
 
 德阳文旅,rtmp://scdytv.cn:1935/live/m_ggpd_livevideo
 德阳新闻,rtmp://scdytv.cn:1935/live/m_xwpd_livevideo
