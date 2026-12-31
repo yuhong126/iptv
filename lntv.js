@@ -11,6 +11,8 @@
  * 列表行写法：
  *   辽宁卫视,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/lntv.js?id=lnws
  * 可用 id： lnws lnds lnys lnjy lnsh lnty lnbf jtlc
+ *
+ * 2026-12-31 修订：pickId 兼容 字符串/对象/完整URL 三种入参；缺 id 不再静默默认 lnws（辽宁卫视）。
  */
 
 // ---------- 频道表：id -> [官方 domainId, 官方 streamName, 台名] ----------
@@ -136,16 +138,58 @@ function apiOauth(domainId, seconds) {
 }
 
 // ---------- 主逻辑 ----------
+// 解析频道 id：兼容 mytv 3.0 传字符串(query) / 酷9 传 item 对象 / 完整 URL / 全局 item 变量 多种形态。
+// 旧版拿不到 id 时静默默认 lnws，会导致所有频道都播成辽宁卫视；新版改成明确报错。
+var NAME2ID = {
+  '辽宁卫视': 'lnws', '辽宁都市': 'lnds', '辽宁影视剧': 'lnys', '辽宁教育青少': 'lnjy',
+  '辽宁生活': 'lnsh', '辽宁体育休闲': 'lnty', '辽宁北方': 'lnbf', '家庭理财': 'jtlc'
+};
+function nameToId(nm) {
+  nm = String(nm || '').trim();
+  if (!nm) return '';
+  if (NAME2ID[nm]) return NAME2ID[nm];
+  for (var k in NAME2ID) { if (nm.indexOf(k) === 0 || k.indexOf(nm) === 0) return NAME2ID[k]; }
+  return '';
+}
+function pickId(paramstr) {
+  var raw, p, m, nm;
+  if ((paramstr === undefined || paramstr === null || paramstr === '') && typeof globalThis !== 'undefined') {
+    if (globalThis.item !== undefined && globalThis.item !== null) paramstr = globalThis.item;
+    else if (globalThis.data !== undefined && globalThis.data !== null) paramstr = globalThis.data;
+  }
+  raw = paramstr;
+  if (paramstr && typeof paramstr === 'object') {
+    if (paramstr.id !== undefined && paramstr.id !== null && String(paramstr.id) !== '' && String(paramstr.id) !== 'undefined') {
+      return String(paramstr.id).trim();
+    }
+    if (paramstr.params && paramstr.params.id) return String(paramstr.params.id).trim();
+    nm = nameToId(paramstr.name || paramstr.title || (paramstr.params && (paramstr.params.name || paramstr.params.title)));
+    if (nm) return nm;
+    raw = paramstr.url || paramstr.raw || paramstr.data || paramstr.paramstr || '';
+  }
+  raw = String(raw || '');
+  if (!raw) return '';
+  m = /[?&]id=([^&#\s]+)/i.exec(raw);
+  if (m) { try { return decodeURIComponent(m[1]).trim(); } catch (e) { return m[1].trim(); } }
+  try {
+    if (typeof parseItems === 'function') {
+      p = parseItems(raw);
+      if (p && p.id) return String(p.id).trim();
+    }
+  } catch (e2) {}
+  m = /(?:^|[?&])\s*id\s*=\s*([^&#\s]+)/i.exec(raw);
+  if (m) return m[1].trim();
+  m = /[?&]name=([^&#\s]+)/i.exec(raw);
+  if (m) { nm = nameToId(decodeURIComponent(m[1])); if (nm) return nm; }
+  return '';
+}
+
 function main(paramstr) {
   try {
-    var params = (typeof parseItems === 'function') ? parseItems(paramstr) : (function (s) {
-      var o = {}, p = String(s || '').split('&'), i;
-      for (i = 0; i < p.length; i++) { var kv = p[i].split('='); if (kv[0]) o[kv[0]] = decodeURIComponent(kv[1] || ''); }
-      return o;
-    })(paramstr);
-    var id = params.id || 'lnws';
+    var id = pickId(paramstr);
+    if (!id) return JSON.stringify({ error: '缺少频道 id：请在脚本链接后加 ?id=lnds（可用 id: lnws lnds lnys lnjy lnsh lnty lnbf jtlc）' });
     var ch = CHANNELS[id];
-    if (!ch) return JSON.stringify({ error: '未知频道 id: ' + id });
+    if (!ch) return JSON.stringify({ error: '未知频道 id: ' + id + '（可用 id: lnws lnds lnys lnjy lnsh lnty lnbf jtlc）' });
 
     var domainId = ch[0], streamName = ch[1], name = ch[2];
     var seconds = Math.floor(Date.now() / 1000);
