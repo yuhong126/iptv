@@ -21,9 +21,11 @@
  *        - k 必须与 t 严格配套，改 t 不改 k 立刻 403
  *        - .ts 分片完全免签名、免 Referer、免 UA
  *
- *   所以本 JS 每次播放时用本地时间现算 t = now + 1 小时，签名永不过期，
- *   且**完全不需要联网**（不依赖 mytv.request，手机老内核也能跑）。
- *   需要的话可以加 &dyn=1 回源接口取最新地址（接口改了才需要）。
+ *   所以本 JS 每次播放时用本地时间现算 t = now + 1 小时，签名永不过期。
+ *   ★ 2027-01-01 更新：官方 liveKey 会轮换（k5m9p2x8r4b3 -> g35ckd0e3wkl），
+ *   写死 key 会导致全站 403。现在默认每次播放前先回源官网同款接口取最新 liveKey（按 liveUri 匹配，
+ *   匹配不到再按规范化频道名匹配）；接口失败时若 catalogId 变了会抓官网页面自动发现新 catalogId 重试；
+ *   仍失败才回退内置兜底 key。&dyn=0 可跳过回源纯静态。
  *
  * 兼容 mytv（返回 JSON 字符串 + headers 多行）与酷9（返回对象）两种宿主。
  */
@@ -32,9 +34,8 @@ var HB_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
           + '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 var HB_REFERER = 'https://www.hebtv.com/';
 var HB_HOST = 'https://tv.pull.hebtv.com';
-var HB_API = 'https://api.cmc.hebrts.cn/cmsback/api/com/article/getArticleList?catalogId=32557&siteId=1';
 var HB_SKEW = 3600;          // 本地时间 + 1 小时（只需覆盖时钟偏差，不必超前一整年）
-var HB_KEY_DEFAULT = 'k5m9p2x8r4b3';
+var HB_KEY_DEFAULT = 'g35ckd0e3wkl';   // 2027-01-01 接口返回的兜底 key（官方会轮换，默认回源取最新）
 
 // id -> 频道。index 就是官网 ?index= 的下标
 var HB_CH = {
@@ -74,11 +75,19 @@ function hbGetQuery(item, key) {
 }
 
 // ---------- 统一请求（仅 dyn 回源时用，返回 body 字符串）----------
+function hbHeaderList(hsObj) {
+  var arr = [];
+  for (var k in (hsObj || {})) {
+    if (Object.prototype.hasOwnProperty.call(hsObj, k)) arr.push(k + ': ' + hsObj[k]);
+  }
+  return arr;
+}
 function hbRequest(url, method, headers, body) {
   var hsObj = headers || {};
   if (HB_IS_KU9) {
     try {
-      var r = ku9.request(url, method || 'GET', hsObj, body || '');
+      // mytv3 注入层 / 酷9 / 本地 runner 都支持数组头；对象头在酷9 原生桥可能不认
+      var r = ku9.request(url, method || 'GET', hbHeaderList(hsObj), body || '');
       if (r) {
         if (typeof r === 'string') return r;
         if (r.body != null) return String(r.body);
@@ -210,32 +219,103 @@ function hbSign(uri, key) {
   return HB_HOST + uri + '?t=' + t + '&k=' + k;
 }
 
-// ---------- 可选：回源接口刷新频道表（只有接口改了才需要 &dyn=1）----------
-function hbDynMap() {
-  var raw = hbRequest(HB_API, 'POST', {
+// ---------- 回源：动态读取网站最新的 liveKey / liveUri（默认开启，无需再手动改 key）----------
+// 官网页面 https://www.hebrts.cn/19/19js/st/xdszb/index.shtml 自己也是调下面这个接口拿 liveKey 的
+// （页面 JS 里 linkToMd5 用的 liveKey 就来自 getArticleList 返回的 appCustomParams.movie），
+// 所以只要接口不改版，官方怎么轮换 liveKey 都自动跟上。
+var HB_CATALOG = '32557';
+var HB_SITE = '1';
+var HB_PAGE = 'https://www.hebrts.cn/19/19js/st/xdszb/index.shtml?index=0';
+
+function hbApiUrl(cat) {
+  return 'https://api.cmc.hebrts.cn/cmsback/api/com/article/getArticleList?catalogId='
+       + (cat || HB_CATALOG) + '&siteId=' + HB_SITE;
+}
+
+function hbMapHasKey(map) {
+  for (var k in map) {
+    if (Object.prototype.hasOwnProperty.call(map, k) && map[k] && map[k].key) return true;
+  }
+  return false;
+}
+
+// 解析接口返回：主用 JSON；万一站点改了包裹格式导致 JSON.parse 失败，用正则兜底捞 liveUri + liveKey
+function hbParseMap(raw) {
+  var map = {}, i, arr, m;
+  if (!raw) return map;
+  try {
+    var j = JSON.parse(raw);
+    if (j && j.returnCode === '0000' && j.returnData && j.returnData.news) {
+      arr = j.returnData.news;
+      for (i = 0; i < arr.length; i++) {
+        m = arr[i].appCustomParams && arr[i].appCustomParams.movie;
+        if (!m || !m.liveUri) continue;
+        // 按 liveUri 索引：接口 title（如“经济生活”）与本地频道名（“河北经济生活”）不一致，
+        // 不能只按 title 匹配；liveUri 才是稳定标识（2027-01-01 核对 7 台全部一致）。
+        map[m.liveUri] = { uri: m.liveUri, key: m.liveKey || HB_KEY_DEFAULT, title: arr[i].title || '' };
+      }
+    }
+  } catch (e) {}
+  if (!hbMapHasKey(map)) {
+    var re = /"liveUri"\s*:\s*"([^"]+)"[\s\S]{0,800}?"liveKey"\s*:\s*"([^"]+)"/g;
+    while ((m = re.exec(raw))) {
+      if (!map[m[1]]) map[m[1]] = { uri: m[1], key: m[2], title: '' };
+    }
+  }
+  return map;
+}
+
+function hbFetchMap(cat) {
+  var raw = hbRequest(hbApiUrl(cat), 'POST', {
     'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
     'User-Agent': HB_UA,
     'Referer': HB_REFERER
   }, '');
-  var map = {};
+  return hbParseMap(raw);
+}
+
+function hbDynMap() {
+  var map = hbFetchMap(HB_CATALOG);
+  if (hbMapHasKey(map)) return map;
+  // 接口没给数据：可能是 catalogId 换了 —— 抓官网页面，从页面 JS 里找出新的 getArticleList?catalogId=xxxx 再试一次
   try {
-    var j = JSON.parse(raw);
-    if (j && j.returnCode === '0000' && j.returnData && j.returnData.news) {
-      var arr = j.returnData.news;
-      for (var i = 0; i < arr.length; i++) {
-        var m = arr[i].appCustomParams && arr[i].appCustomParams.movie;
-        if (!m || !m.liveUri) continue;
-        map[arr[i].title] = { uri: m.liveUri, key: m.liveKey || HB_KEY_DEFAULT };
-      }
+    var html = hbRequest(HB_PAGE, 'GET', { 'User-Agent': HB_UA, 'Referer': HB_REFERER }, '');
+    var m = /getArticleList\?catalogId=(\d+)/.exec(html || '');
+    if (m && m[1] && m[1] !== HB_CATALOG) {
+      var map2 = hbFetchMap(m[1]);
+      if (hbMapHasKey(map2)) return map2;
     }
   } catch (e) {}
   return map;
 }
 
+// liveUri 对不上时的第二重匹配：去掉“河北 / 频道 / 台”后比对频道名（“三农频道” ↔ “河北三农”）
+function hbNormName(s) {
+  s = String(s || '').replace(/\s+/g, '');
+  s = s.replace(/^河北/, '').replace(/(频道|台)$/, '');
+  return s;
+}
+function hbFindByTitle(map, name) {
+  var want = hbNormName(name);
+  if (!want) return null;
+  for (var k in map) {
+    if (!Object.prototype.hasOwnProperty.call(map, k)) continue;
+    var it = map[k];
+    if (it && it.title && hbNormName(it.title) === want) return it;
+  }
+  return null;
+}
+
 // ---------- 主入口 ----------
 function main(item) {
-  var id = hbGetQuery(item, 'id') || 'jjsh';
+  var id = hbGetQuery(item, 'id');
   var dyn = hbGetQuery(item, 'dyn');
+
+  if (!id) {
+    return HB_IS_KU9
+      ? { url: '', referer: HB_REFERER, userAgent: HB_UA, error: '缺少频道 id（例：?id=jjsh）' }
+      : JSON.stringify({ url: '', error: '缺少频道 id（例：?id=jjsh）' });
+  }
 
   var cid = HB_ALIAS[id] || id;
   var ch = HB_CH[cid];
@@ -247,11 +327,13 @@ function main(item) {
 
   var uri = ch.uri, key = ch.key;
 
-  // dyn=1：回源拿最新 liveUri / liveKey（默认关闭，纯静态最快）
-  if (dyn === '1' || dyn === 'true') {
+  // 默认回源刷新 liveUri / liveKey：官方 liveKey 会轮换（2026-12 => 2027-01 已换过一次），
+  // 写死在静态表里会在轮换后全站 403。现在每次播放前都先问官网接口要最新 key，
+  // 接口失败/超时才回退静态兜底 key。dyn=0 可强制跳过回源（离线/极速场景）。
+  if (dyn !== '0' && dyn !== 'false') {
     var m = hbDynMap();
-    var hit = m[ch.n];
-    if (hit && hit.uri) { uri = hit.uri; key = hit.key; }
+    var hit = m[ch.uri] || hbFindByTitle(m, ch.n);
+    if (hit && hit.key) { uri = hit.uri || ch.uri; key = hit.key; }
   }
 
   var url = hbSign(uri, key);
