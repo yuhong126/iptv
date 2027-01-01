@@ -1,5 +1,14 @@
 /**
- * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.9
+ * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.10
+ *
+ * v1.10（2027-01-01 点击等待优化，链路逻辑与 v1.9 一致）：
+ * 1) 最终播放地址缓存 URL_TTL=20 分钟：实测最终 m3u8 的 auth_key 有效期=签发+30 分钟，
+ *    缓存 20 分钟留 10 分钟余量。重复点击同一频道 0 请求秒开；
+ *    缓存的是带请求头的完整结果，&fresh=1 可跳过缓存强制刷新。
+ * 2) 单台解析改走 APP 同款 mediaasset/load（实测 2027-01-01：
+ *    id=10095/10330 均 success 且直接返回 geHuaLive 地址），
+ *    1 个小请求代替拉 2 个大分类列表；mediaasset 失败自动回退老列表路径。
+ * 3) tryGehua 重试等待 800ms -> 300ms（解锁已由 ensureUnlocked 负责，纯重试无需久等）。
  *
  * v1.9（2027-01-01 实测定位「开 APP 才能播」的真正原因并修复）：
  * 6) 403 的真相：不是 WAF 30 分钟窗口，而是【出口 IP 白名单】。
@@ -46,11 +55,13 @@ var KEY         = '01234567890123450123456789012345';
 var API_VISITOR = 'https://api.chinaaudiovisual.cn/web/user/getVisitor';
 var API_COLUMN  = 'https://api.chinaaudiovisual.cn/column/getColumnList';
 var API_NEWSVER = 'https://api.chinaaudiovisual.cn/version/getNewsVersion';
+var API_MEDIA   = 'https://api.chinaaudiovisual.cn/mediaasset/load';
 var REFERER     = 'https://api.chinaaudiovisual.cn/';
 var UA_PLAY     = 'aliplayer';
 var UA_API      = 'okhttp/3.11.0';
 
 var TOKEN_TTL   = 6 * 60 * 60 * 1000;   /* token 缓存 6 小时：getVisitor 有 IP 频控，尽量少碰 */
+var URL_TTL     = 20 * 60 * 1000;       /* 最终播放地址缓存 20 分钟（实测 auth_key 有效期=签发+30 分钟） */
 
 /* 内置备用游客 token：getVisitor 被 IP 频控（返回 {"data":"错误"}）且本地缓存为空时兜底。
    游客 token 长期有效（实测 13 天仍可用），成功解析后会自动写入缓存。 */
@@ -543,7 +554,7 @@ function fetchChannels(token, cols) {
     return out;
 }
 
-/* 取某个频道的新鲜地址；token 失效会自动换 token 重试一次 */
+/* 每个分组优先拉取的分类（命中即止，避免每次播放都拉 6 个分类） */
 function groupCols(targetId) {
     var key = String(targetId);
     for (var g = 0; g < GROUPS.length; g++) {
@@ -552,10 +563,27 @@ function groupCols(targetId) {
     return COLUMNS;
 }
 
+/* 取某个频道的新鲜地址；token 失效会自动换 token 重试一次
+   v1.10：快路径走 APP 同款 mediaasset/load（1 个小请求），
+   失败再回退到拉分类列表的老路径（两个大请求）。 */
+function mediaAssetUrl(token, id) {
+    /* body 顺序 id&version&token（APP 原样）；sign 里的 params 按 key 字典序排序 */
+    var body = 'id=' + id + '&version=1.1.4&token=' + encodeURIComponent(token);
+    var sign = makeAppSign(API_MEDIA, body, Date.now());
+    if (!sign) return '';
+    var r = httpPost(API_MEDIA, {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'User-Agent': UA_API,
+        'sign': sign
+    }, body);
+    var d = null;
+    try { d = JSON.parse(r.body); } catch (e) { return ''; }
+    if (!d || !d.success || !d.data || !d.data.url) return '';
+    return String(d.data.url);
+}
+
 function resolveUrl(targetId) {
-    var cols = groupCols(targetId);
     var key = String(targetId);
-    var tried = {};
 
     /* 候选 token：本地缓存 → 内置备用 token（跳过频控，直接可用） */
     var cands = [];
@@ -566,21 +594,40 @@ function resolveUrl(targetId) {
         if (ft && ft !== cached) cands.push({ tok: ft, from: 'builtin' });
     }
 
+    /* ---- 快路径：mediaasset/load 单台接口 ---- */
+    var triedM = {};
     for (var c = 0; c < cands.length; c++) {
         var tk = cands[c].tok;
-        if (!tk || tried[tk]) continue;
-        tried[tk] = 1;
-        var m = fetchChannels(tk, cols);
-        if (m[key]) {
+        if (!tk || triedM[tk]) continue;
+        triedM[tk] = 1;
+        var mu = mediaAssetUrl(tk, key);
+        if (mu) {
             /* 内置 token 生效后写入缓存，后续走缓存更快 */
             if (cands[c].from === 'builtin') cacheSet('zgst_token_v2', tk, TOKEN_TTL);
-            return { url: m[key], token_ok: true, token_from: cands[c].from };
+            return { url: mu, token_ok: true, token_from: cands[c].from };
+        }
+    }
+
+    /* ---- 慢路径兜底：拉分类列表（mediaasset 不可用时走这里） ---- */
+    var cols = groupCols(targetId);
+    for (var c2 = 0; c2 < cands.length; c2++) {
+        var tk2 = cands[c2].tok;
+        if (!tk2) continue;
+        var m = fetchChannels(tk2, cols);
+        if (m[key]) {
+            if (cands[c2].from === 'builtin') cacheSet('zgst_token_v2', tk2, TOKEN_TTL);
+            return { url: m[key], token_ok: true, token_from: cands[c2].from };
         }
     }
 
     /* 缓存与内置 token 都失效 → 再向官方游客接口要一次新鲜 token */
     var fresh = getToken(true);
-    if (fresh && !tried[fresh]) {
+    if (fresh && !triedM[fresh]) {
+        var mu2 = mediaAssetUrl(fresh, key);
+        if (mu2) {
+            cacheSet('zgst_token_v2', fresh, TOKEN_TTL);
+            return { url: mu2, token_ok: true, token_from: 'visitor' };
+        }
         var m2 = fetchChannels(fresh, cols);
         if (m2[key]) {
             cacheSet('zgst_token_v2', fresh, TOKEN_TTL);
@@ -680,7 +727,7 @@ function resolveGehua(url) {
 function tryGehua(url) {
     var s = makeSign(url, '', Date.now());
     if (!s) return '';
-    /* 最多 2 次：首次失败等 800ms 再试一次（403 是「IP 未放行」，先靠 ensureUnlocked 解锁） */
+    /* 最多 2 次：首次失败等 300ms 再试一次（IP 未放行由 ensureUnlocked 解锁负责，纯重试无需久等） */
     for (var attempt = 0; attempt < 2; attempt++) {
         var u1 = redirectOnce(url, { 'User-Agent': UA_API, 'sign': s });
         if (u1) {
@@ -688,7 +735,7 @@ function tryGehua(url) {
             if (u2) return u2;
             if (attempt === 1) return u1;
         }
-        if (attempt === 0) busyWait(800);
+        if (attempt === 0) busyWait(300);
     }
     return '';
 }
@@ -756,9 +803,33 @@ function main(item) {
         return { url: '', msg: '频道不存在：' + id };
     }
 
-    /* ---------- 取地址（每次实时拉，保证 txTime 是新鲜的） ---------- */
+    /* ---------- 取地址 ----------
+       v1.10 优化：
+       1) 最终播放地址缓存 URL_TTL=20 分钟（实测 auth_key 有效期=签发+30 分钟，留 10 分钟余量），
+          重复点击同一频道 0 请求秒开；订阅行加 &fresh=1 可跳过缓存强制刷新；
+       2) 单台解析先走 APP 同款 mediaasset/load（1 个小请求），失败回退老列表路径；
+       3) 解锁仍在取地址前做（名单外 IP 连 mediaasset 都回「参数错误」）。 */
+    var urlCacheKey = 'zgst_url_v2_' + targetId;
+    if (pick(url, 'fresh') !== '1') {
+        var cachedUrl = cacheGet(urlCacheKey);
+        if (cachedUrl && typeof cachedUrl === 'string' && cachedUrl.charAt(0) === '{') {
+            try {
+                var co = JSON.parse(cachedUrl);
+                if (co && co.u && /^https?:/i.test(co.u)) {
+                    return {
+                        url: co.u,
+                        headers: {
+                            'User-Agent': co.g ? UA_API : UA_PLAY,
+                            'Referer': REFERER
+                        }
+                    };
+                }
+            } catch (e) {}
+        }
+    }
+
     /* v1.9：先做一次 IP 解锁（等价「先开一次 APP」）——
-       名单外的 IP 连 column 列表接口都会回 {"msg":"参数错误"}，不先解锁整条链都走不通 */
+       名单外的 IP 连 column/mediaasset 接口都会回 {"msg":"参数错误"}，不先解锁整条链都走不通 */
     ensureUnlocked(false);
     var r = resolveUrl(targetId);
     if (r.error) {
@@ -782,6 +853,9 @@ function main(item) {
     if (scheme !== 'http' && scheme !== 'https') {
         return { url: playUrl };
     }
+
+    /* 成功后缓存最终地址（含是否 geHua 标记，决定播放请求头） */
+    cacheSet(urlCacheKey, JSON.stringify({ u: playUrl, g: isGehua ? 1 : 0 }), URL_TTL);
 
     return {
         url: playUrl,
