@@ -1343,10 +1343,19 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 四川乡村,http://118.122.144.115:8888/newlive/live/hls/36/live.m3u8
 
 成都新闻,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227495/index.m3u8&http://119.6.178.65:15789 
-成都公共,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227587/index.m3u8&http://119.6.178.65:15789 
+成都文旅,http://sc.rrs.169ol.com/PLTV/88888888/224/3221227587/index.m3u8&http://119.6.178.65:15789 
 成都经济,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227949/index.m3u8&http://119.6.178.65:15789
 成都都市,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227950/index.m3u8&http://119.6.178.65:15789
 成都少儿,http://sc.rrs.169ol.com:80/PLTV/88888888/224/3221227953/index.m3u8&http://119.6.178.65:15789
+
+成都新闻,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/cdtv.js?id=cdtv1
+成都经济,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/cdtv.js?id=cdtv2
+成都都市,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/cdtv.js?id=cdtv3
+成都文旅,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/cdtv.js?id=cdtv5
+成都少儿,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/cdtv.js?id=cdtv6
+
+成都蓉城先锋,javascript://https://gh-proxy.com/https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/cdtv.js?id=rcxf
+
 
 甘孜综合,http://tv.drs.ganzitv.com:8100/channellive/gztv.flv
 广安公共,http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8
