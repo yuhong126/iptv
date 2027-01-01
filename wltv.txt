@@ -1052,9 +1052,8 @@ Wild Earth,https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 
 青岛新闻综合,webview://http:www.qtv.com.cn/live/tv/index.shtml
 青岛经济生活,webview://http:www.qtv.com.cn/live/tv/tv_qtv2.shtml
-青岛影视,webview://http:www.qtv.com.cn/live/tv/tv_qtv3.shtml
-青岛文化娱乐,webview://http:www.qtv.com.cn/live/tv/tv_qtv4.shtml
-青岛体育休闲,webview://http:www.qtv.com.cn/live/tv/tv_qtv5.shtml
+青岛银色年华,webview://http:www.qtv.com.cn/live/tv/tv_qtv4.shtml
+青岛教育,webview://http:www.qtv.com.cn/live/tv/tv_qtv5.shtml
 
 青州文化旅游,http://sdqz.chinashadt.com:2036/live/stream:3.stream/playlist.m3u8
 烟台公共,http://live.yantaitv.cn/live/e50f104a4ffe4a41b2217cbda534146f/d86092e69df94668b33390278b061700-1.m3u8
@@ -1430,7 +1429,7 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 榆林综合,webview://https://v.ylrb.com/2/2tsp/zb/dszb/336843.shtml
 榆林公共,webview://https://v.ylrb.com/2/2tsp/zb/dszb/336842.shtml
 铜川综合,webview://https://www.tcsrm.cn/tvradio/tczhpd.html
-铜川公共,webview://https://www.tcsrm.cn/tvradio/tcggpd.html
+
 
 
 甘肃,#genre#
@@ -1449,8 +1448,7 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 
 青海经视,webview://https://h5.qhbtv.com.cn/front-cloudlive-manage-h5/index.html?id=786227316454875136&company_id=1075
 青海都市,webview://https://h5.qhbtv.com.cn/front-cloudlive-manage-h5/index.html?id=786227009616371712&company_id=1075
-西宁新闻综合,webview://https://www.xntv.tv/xnxwpd
-西宁生活服务,webview://https://www.xntv.tv/xnshpd
+
 
 宁夏,#genre#
 宁夏卫视,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxws1M
@@ -1458,11 +1456,7 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 宁夏经济,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxjj1M
 宁夏文旅,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxwl1M
 宁夏少儿,javascript://https://raw.githubusercontent.com/yuhong126/iptv/refs/heads/main/nxtv.js?id=nxse1M
-银川公共,webview://https://www.ycen.com.cn/zzgn/zhibo/
-银川公共,webview://https://www.qukanvideo.com/cloud/h5/1731639141671136
-银川生活,webview://https://www.qukanvideo.com/cloud/h5/1731638744888001
-银川文体,webview://https://www.qukanvideo.com/cloud/h5/1728443786945132
-青铜峡公共,http://pili-live-hdl.nxdzsh.com/qtxdst/qtx.m3u8
+
 
 新疆,#genre#
 
@@ -1484,26 +1478,12 @@ CQTV新闻,webview://https://www.cbg.cn/web/list/4918/1.html?5DEFC70C1A4AOD51738
 新疆体育健康,webview://https://www.xjtvs.com.cn/column/tv/434?channelId=21
 新疆少儿,webview://https://www.xjtvs.com.cn/column/tv/434?channelId=23
 
-巴音郭楞州综合,rtmp://tv.loulannews.cn/channellive/ch1
-巴音郭楞州蒙语,rtmp://tv.loulannews.cn/channellive/ch2
-巴音郭楞州维语,rtmp://tv.loulannews.cn/channellive/ch3
-巴音郭楞州教育,rtmp://tv.loulannews.cn/channellive/ch4
-
-
-阿勒泰汉语,http://play-a2.quklive.com/live/1674967735486157.flv
-阿勒泰哈语,http://play-a2.quklive.com/live/1674967786989306.flv
-
 
 石河子新闻,http://124.88.144.73:1935/live/xwzh/playlist.m3u8
-石河子教育,http://124.88.144.73:1935/live/jiaoyu/playlist.m3u8
 
-石河子影视文体,http://124.88.144.73:1935/live/jjsh/playlist.m3u8
-伊犁哈萨克,http://110.153.180.106:55555/out_3/index.m3u8
-伊犁汉语综合,http://110.153.180.106:55555/out_1/index.m3u8
-伊犁维吾尔,http://110.153.180.106:55555/out_2/index.m3u8
 塔城1,http://218.84.35.38:3000/m3u8/live/tctv-1/index.m3u8
 塔城2,http://218.84.35.38:3000/m3u8/live/tctv-2/index.m3u8
-塔城3,http://218.84.35.38:3000/m3u8/live/tctv-3/index.m3u8
+
 
 电影,#genre#
 CHC家庭影院,http://tvgslb.hn.chinamobile.com:8089/180000001002/00000001000000000050000000448840/main.m3u8&socks5://120.226.188.73:44230
