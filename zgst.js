@@ -1,5 +1,17 @@
 /**
- * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.8
+ * 中国视听（chinaaudiovisual）频道解析 —— 酷9 原生 JS 版  v1.9
+ *
+ * v1.9（2027-01-01 实测定位「开 APP 才能播」的真正原因并修复）：
+ * 6) 403 的真相：不是 WAF 30 分钟窗口，而是【出口 IP 白名单】。
+ *    名单外的 IP：geHuaLive 返回 403；column/mediaasset 等 API 返回「参数错误」。
+ *    写名单的动作：APP 启动时调用的 version/getNewsVersion（带 App 同款 sign + token）。
+ *    实测在「干净 403 身份」上只发这一条(getNewsVersion, token 用 FB0/FB1 均可)→ 立刻 302，
+ *    而 getUnReadNum 等其它接口即使 success 也不会解锁。
+ *    所以 v1.9 在取频道地址之前先调一次 ensureUnlocked()（= 发 getNewsVersion），
+ *    等价于「先开一次 APP」的效果，mytv 自己就能解锁，不必再先开 APP。
+ *    签名格式（App 同款，与旧 makeSign 不同）：
+ *      {"time":"<毫秒字符串>","params":"<按 key 字典序排序、= → \\u003d 且 & → \\u0026 的 body>","url":"<url>"}
+ *    main() 里若 resolveUrl 仍失败，会强制解锁一次再重试。
  *
  * v1.2（2026-12-28）：补全 卫视频道(36) / 央视频道(7) / 教育频道(2)，与原有 4K(14)+地方(150) 共 209 路官方 ID
  * 列表订阅：  js://zgst.js            （不带 id 也出列表）
@@ -33,6 +45,7 @@
 var KEY         = '01234567890123450123456789012345';
 var API_VISITOR = 'https://api.chinaaudiovisual.cn/web/user/getVisitor';
 var API_COLUMN  = 'https://api.chinaaudiovisual.cn/column/getColumnList';
+var API_NEWSVER = 'https://api.chinaaudiovisual.cn/version/getNewsVersion';
 var REFERER     = 'https://api.chinaaudiovisual.cn/';
 var UA_PLAY     = 'aliplayer';
 var UA_API      = 'okhttp/3.11.0';
@@ -335,6 +348,78 @@ function makeSign(url, params, timeMillis) {
     return String(enc).replace(/[\r\n]/g, '');
 }
 
+/* ---------- APP 同款签名 ----------
+ * 与 makeSign 的区别（实测抓包 + 逐字节复现得到）：
+ *   1) 字段顺序是 time / params / url，且 time 是字符串；
+ *   2) params 不是 body 原序，而是把 body 的 k=v 按 key 字典序排序后用 & 连接；
+ *   3) JSON 里的 = 与 & 写成 \u003d 与 \u0026（Java org.json 的转义习惯）；
+ *   4) url 里的 / 不转义。
+ * 少任何一条 server 会回 {"code":405,"msg":"请求验证参数错误"}。 */
+function makeAppSign(url, bodyPlain, timeMillis) {
+    var parts = String(bodyPlain || '').split('&');
+    var kv = [];
+    for (var i = 0; i < parts.length; i++) if (parts[i]) kv.push(parts[i]);
+    kv.sort(function (a, b) {
+        var ka = a.split('=')[0], kb = b.split('=')[0];
+        return ka < kb ? -1 : (ka > kb ? 1 : 0);
+    });
+    var ps = kv.join('&').replace(/=/g, '\\u003d').replace(/&/g, '\\u0026');
+    var payload = '{"time":"' + timeMillis + '","params":"' + ps + '","url":"' + url + '"}';
+    var enc = '';
+    try {
+        enc = ku9.opensslEncrypt(payload, 'AES-256-ECB', KEY, 0);
+    } catch (e) {
+        return '';
+    }
+    if (!enc) return '';
+    return String(enc).replace(/[\r\n]/g, '');
+}
+
+/* =========================================================
+ * IP 解锁（v1.9 新增）：等价于「先开一次 APP」
+ * ---------------------------------------------------------
+ * 实测（2027-01-01）：
+ *   403 名单外 IP：geHuaLive=403，column/mediaasset=「参数错误」；
+ *   APP 启动会调 version/getNewsVersion（sign=App 同款, body=type&version&token）；
+ *   在干净 403 身份上只补发这一条 getNewsVersion → geHuaLive 立刻 302；
+ *   而 getUnReadNum 等其它接口即使 success 也不能解锁（已对照）。
+ * 这里用缓存 token + 内置备用 token 发这条请求，把本出口 IP 写进放行名单。
+ * ========================================================= */
+var UNLOCK_TTL = 30 * 60 * 1000;   /* 解锁成功后缓存 30 分钟，少发请求 */
+
+function unlockGehua() {
+    var cands = [];
+    var seen = {};
+    function add(t) { if (t && typeof t === 'string' && !seen[t]) { seen[t] = 1; cands.push(t); } }
+    add(getToken(false));
+    for (var i = 0; i < FALLBACK_TOKENS.length; i++) add(FALLBACK_TOKENS[i]);
+
+    for (var k = 0; k < cands.length; k++) {
+        var body = 'type=1&version=1.1.4&token=' + encodeURIComponent(cands[k]);
+        var sign = makeAppSign(API_NEWSVER, body, Date.now());
+        if (!sign) continue;
+        var r = httpPost(API_NEWSVER, {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'User-Agent': UA_API,
+            'sign': sign
+        }, body);
+        var d = null;
+        try { d = JSON.parse(r.body); } catch (e) { d = null; }
+        if (d && d.success) return true;
+    }
+    return false;
+}
+
+function ensureUnlocked(force) {
+    if (!force) {
+        var c = cacheGet('zgst_unlock_v1');
+        if (c === '1' || c === 1) return true;
+    }
+    var ok = unlockGehua();
+    if (ok) cacheSet('zgst_unlock_v1', '1', UNLOCK_TTL);
+    return ok;
+}
+
 /* 从 url 里取参数：兼容 js:// 协议（ku9.getQuery 对 js:// 不一定可靠） */
 function pick(url, name) {
     var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(url || '');
@@ -509,7 +594,9 @@ function resolveUrl(targetId) {
 /* =========================================================
  * geHuaLive 签发（模拟 APP：带 sign 请求 302 -> 真实 m3u8）
  * 裸 geHuaLive?code=xxx 直连会被 WAF 403；
- * 带 sign（AES-256-ECB，所有 code 通用）+ UA okhttp/3.11.0 才返回 302。
+ * 带 sign（AES-256-ECB，所有 code 通用）+ UA okhttp/3.11.0 才返回 302；
+ * 但 IP 不在放行名单时（v1.9 实测）即使带对 sign 也 403 —— 由 ensureUnlocked()
+ * 先发 version/getNewsVersion 把本出口 IP 写进名单后再签发。
  * 第一跳 yun.gehua.net.cn:8088 -> 第二跳 audiovisual.vsd.gehua.net.cn
  * ========================================================= */
 function pickLoc(hs) {
@@ -580,10 +667,20 @@ function busyWait(ms) {
 }
 
 function resolveGehua(url) {
+    var got = tryGehua(url);
+    if (got) return got;
+    /* 仍失败（例如解锁状态刚过期）→ 再强制解锁一次后重试 */
+    if (ensureUnlocked(true)) {
+        busyWait(300);
+        return tryGehua(url);
+    }
+    return '';
+}
+
+function tryGehua(url) {
     var s = makeSign(url, '', Date.now());
     if (!s) return '';
-    /* 最多 2 次：首次失败（多为 WAF 瞬时 403）等 800ms 再试一次；
-       403 是 WAF 风控（实测可达 30 分钟窗口），不宜高频重试，重试 1 次即可 */
+    /* 最多 2 次：首次失败等 800ms 再试一次（403 是「IP 未放行」，先靠 ensureUnlocked 解锁） */
     for (var attempt = 0; attempt < 2; attempt++) {
         var u1 = redirectOnce(url, { 'User-Agent': UA_API, 'sign': s });
         if (u1) {
@@ -660,7 +757,14 @@ function main(item) {
     }
 
     /* ---------- 取地址（每次实时拉，保证 txTime 是新鲜的） ---------- */
+    /* v1.9：先做一次 IP 解锁（等价「先开一次 APP」）——
+       名单外的 IP 连 column 列表接口都会回 {"msg":"参数错误"}，不先解锁整条链都走不通 */
+    ensureUnlocked(false);
     var r = resolveUrl(targetId);
+    if (r.error) {
+        /* 解锁窗口过期 / 换出口 IP：强制重新解锁一次再试 */
+        if (ensureUnlocked(true)) r = resolveUrl(targetId);
+    }
     if (r.error) return { url: '', msg: r.error };
 
     var playUrl = String(r.url);
